@@ -1,0 +1,26 @@
+{
+  "filename": "Yujian_V24_Visual_Demo_R24.html",
+  "bytes": 29530024,
+  "sha256": "434f3b7c102d56703b9f62b3fc2b0e7ddc2006ef22e7a87f3e892b9fd8f7a524",
+  "git_blob_sha": "9b0250b9cf762495073b4869bd6cfe3c1ccbf498",
+  "parts": [
+    {
+      "file": "Yujian_V24_Visual_Demo_R24.html.part01",
+      "bytes": 10002348,
+      "sha256": "c278d40eddda13c3817ef9e7abf249bcd28fa1acbdef796eb3eb237abf1e774f",
+      "git_blob_sha": "efe7611083d0c7b28fb566e09d6cad09daa0bb98"
+    },
+    {
+      "file": "Yujian_V24_Visual_Demo_R24.html.part02",
+      "bytes": 10000000,
+      "sha256": "244af312252c017a387f136015f27ee6d7b704423b6545d47f00cf3683184600",
+      "git_blob_sha": "937661a4fdaba017ec6bfed372ff559823e0ea16"
+    },
+    {
+      "file": "Yujian_V24_Visual_Demo_R24.html.part03",
+      "bytes": 9527676,
+      "sha256": "503002a324130af63dbba241fe5d1cfb31901f922a65bba2df0710ef44a4e797",
+      "git_blob_sha": "88c97649093fc0f214586517d3b67d011a173633"
+    }
+  ]
+}
