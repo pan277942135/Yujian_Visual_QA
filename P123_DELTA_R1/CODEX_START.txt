@@ -1,0 +1,10 @@
+渔见 AI Android Main ｜ YJ_P123_DELTA_R1 ｜ BASIC_PUSH
+
+接续原 Main 开发会话，执行产品开发。供读取的指令仓为 pan277942135/Yujian_Visual_QA。唯一产品写入仓为 pan277942135/Yujian_App_Aistudio 的 main。
+在启动文件所在 Git 提交的 P123_DELTA_R1 目录获取 CONTRACT.md、P123_Delta_Kit.zip、Cases.csv、SHA256SUMS。若链接为 main，先解析到固定提交并读回启动文件。无需用户再次传文件。可用 raw.githubusercontent.com/pan277942135/Yujian_Visual_QA/<实际40位SHA>/P123_DELTA_R1/<文件名> 或 GitHub Contents API 的原始文件模式。不要下载网页 HTML 作为 ZIP。
+资源包 430559 字节，SHA256 1e7f73d1169b2634f7f7023195e478c48a30e4cc8bb753ce58de6b99072026e0
+在仓外校验 sha256sum -c SHA256SUMS 并解压到新目录。包内合同和审计表与目录外一致。独立文件受限时，校验本指令固定的 ZIP 摘要，使用包内 CONTRACT.md 和 audit/Cases.csv。
+运行 python3 tools/verify.py。完整阅读 CONTRACT.md、audit/Work.csv、audit/Cases.csv 和涉及项的 reference。依主仓准入读取最新 origin/main，执行 python3 tools/verify.py --repo /实际Android根目录 --ref origin/main 核对漂移。基线 3218dc7 已含 720ef68 的 V13.1，禁止重做鱼体补全、转正游动、材质、调度和派生缓存。优先保留基线后已实现内容。
+
+按第 04 节实现仍存在的 20 项范围内增量，按第 05 节处理 6 项风险防护与独立依赖。允许按当前代码消除重复并记录证据，禁止只交计划、演示或空壳。原 P1.1、P2 R2、P3、P3.1 作为设计依据，不重启原验收轮次，不启动 REG01_FIX01 整包。
+本任务明确使用 BASIC_PUSH。按第 07 节做好实际准入、差异检查、受影响模块和调用方编译、定向单测及必要回归。通过后立即提交并正常推送 Android main，确认同一源码的 Android CI 已排队或开始构建 APK，返回提交链接、基础测试实数、运行链接和未测项，立即结束。禁止等 CI 结果、下载 APK、运行模拟器或真机及自动监控。高风险改动不借本模式绕过专项约束。失败或未确认照实报告。
