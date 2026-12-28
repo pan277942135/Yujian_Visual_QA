@@ -1,3 +1,5 @@
+> **已被 [V2.0 · BASIC_PUSH](https://github.com/pan277942135/Yujian_Visual_QA/blob/94b5c4e6895c2187d9b4ef54e53f417c2feba39d/MAIN_EFFICIENCY/V2.0/CODEX_START.md) 取代，停止执行本版。** 本页仅作历史存档。原 Main 开发 Codex 应使用 V2.0，勿恢复 V1.0 的 A/B 实验、CI 等待或 R1 复测。原始 V1.0 见[历史版本](https://github.com/pan277942135/Yujian_Visual_QA/blob/9c9462ed3c65527451dd1e5ce85f7c9b79035640/MAIN_EFFICIENCY/V1.0/CODEX_START.md)。
+
 # 渔见 AI｜开发效率与工程门禁优化 V1.0
 
 Main 开发 Codex 执行指令 · 2026-12-28 · 任务 YJ_MAIN_EFFICIENCY_V1_0
