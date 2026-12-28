@@ -1,0 +1,1 @@
+原 Main 开发 Codex 在 AG_R1 收尾后执行《渔见 AI｜放鱼入境 R2》BASIC_PUSH。按用户给出的固定提交，从 pan277942135/Yujian_Visual_QA 获取整个 POND_R2 目录到产品仓外，按 README.md 运行 python3 restore.py，完整阅读 Contract.md、Audit.md、kit/spec 和原型算法。核对届时最新 Android origin/main，保留 K01–K04，按实际差异接通 P01–P12，结果和详情共用真实鱼体。基础门禁及 T01–T14 通过后提交并正常推送 Android main，回读 SHA，确认对应 APK CI 已触发后即结束。不跑设备，不等 CI，不代签 QA。简报逐项完成状态、测试、六景可达性、降级与阻断、提交和 CI 链接。
