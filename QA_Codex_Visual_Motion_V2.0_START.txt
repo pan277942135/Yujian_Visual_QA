@@ -1,0 +1,197 @@
+QA Codex｜视觉与动效自动验收能力升级 V2.0
+第一轮校准与定位 · REG-06 · 从 A01 登录空态点击“去注册／创建账号”到 A02 注册空态
+
+现在在现有云侧 QA 主机开始执行。先校准，再用这一个场景做实测，最后交付可复核的定位结果和可重跑工具。不要只写方案、重复 REG01 全流程或先等开发修复。先回答“录屏能否看清、系统实际呈现了什么、页面有没有连续移动、最先出现差异的位置和时间”。发现一个问题不替其他项下结论。
+
+一、范围和首轮快报
+
+1. 接续当前 QA 对话，普通用户、umask 077，使用 ~/qa-motion-v2/<run_id>/。run_id 建议 VM20-A01-A02-f8c73099-UTC时间，记录原批次和场景，独立文件锁，先查同任务进程、断点和已交付结果。允许创建本批私有测量脚本、只含图形校准图案的独立测试工具和本批独占 AVD，采集、分析和发布审核后的 QA 证据。恢复时不重复已完成且同条件的试次。
+2. 仅在现有云机内执行。不要升级云机、购买 GPU、开端口、改共享网络、清理他人文件、停止主线任务或共享 ADB。Android、后端、原型及指令仓库只读，不改代码、不提交 Main、不触发 CI、不更改控制面。只允许在 pan277942135/Yujian_QA_Evidence 写本专项脱敏结果及可公开的独立 QA 工具。不要更改 REG01/LATEST.json。先在本地完成校准和实测，再上传真实成果，无试传。
+3. 本场景无需输入凭据、勾选、注册、登录或搭建后端。全程新机离线，不向生产或未知地址发送请求。只有一台本批 AVD 运行，静态与动态配置顺次测试。避开主线编译高峰；不能移动开发任务，遇争用记录并错峰重试。不要因其他设备存在而全局杀进程。
+4. 快速路径按“历史负对照→设备和时钟校准→单次预览→固定参数三次复测→静态补测→报告”推进。首次获得设备有效样本就先在对话发一张简表，列校准状态、最大空档、独立有效帧、系统呈现帧、板顶起止值、当前判断与下一步。目标是尽早定位，不为等整包而延迟反馈，发完继续执行。任何阶段不能以计划冒充完成。
+
+二、唯一基线与快速复用
+
+- 只读复用 ~/qa-reg01/ 已校验的 R1.4 输入及 SDK。Android 源码参照 pan277942135/Yujian_App_Aistudio@f8c730999f13b91f63f1145df0d9e30e14843ae2，应用 com.yujian.ai.uiv2。通过已有回执和签名、ABI、包名、版本、安装后 base.apk 读回核实版本，独立成品测试不在 QA 快照分支申请产品开发任务。
+- 为同条件对照，优先取 R1.4 03 批回环 Debug，SHA-256 8b19193fcb0969ce2507cc56dabd9fdc44a50aca2bcc6a21d03f1cb897a37341。无此包则用同提交原始 CI 的普通 app-debug.apk，SHA-256 c4c778cb0bbec6bab186ca6f06411016c420e4605c2f7a76087fc6978545e40a。必要时只读取 Android CI 52199443396 的制品 18013235385，先核 head_sha 和归档 SHA-256 187f749ea9e356963b53cd4d7f8a7ddb98dbeceb4480724894e2859f25dc7cbe。不同包分账。全程锁定一种，不用当前新 Main 替代。缺少可核验的 APK 时继续独立校准，列出精确阻塞。
+- 设计包 https://raw.githubusercontent.com/pan277942135/Yujian_Visual_QA/dabdd810a963a2f114c14e0a02ffa81645e5e70b/Yujian_QA_REG01_R1.1.zip
+  SHA-256 e903f89540d409d1f25561e3abca7f07bc6cabd3058db873d44841e1ec530b31。优先用匹配缓存，校验路径安全、无链接与越界后解包，验证 SHA256SUMS。只读 refs/P11_reference.md、refs/Anchors.csv、refs/A01.jpg、refs/A02.jpg、refs/Yujian_Account_R3.html、REG01.csv。旧执行指令不生效。图中示例文字与设备空字段分开，不能用整屏像素差判排版失败。
+- 历史证据根目录 https://github.com/pan277942135/Yujian_QA_Evidence/tree/8c5d3713f60ddedf1d3cc8eedf2c5a58392fae6e/REG01/REG01-f8c73099-gcp01-03
+  用该提交的原始文件或经清单校验的同批本地副本，读取 videos/direct-start.pts、keyframes/timeline.csv、keyframes/switch136.jpg、keyframes/switch137.jpg、comparison/Anchors.csv、comparison/motion.md、environment.md。direct-start.pts SHA-256 e36d4630d3cbd9e9b4b94d429d4ee709e4d5fdeff3b8a46eb2293c5198e06fbc。历史视频缺失不阻塞新采集。
+
+三、校准分析程序，再校准当前设备
+
+1. 从本 TXT 末尾两条独立标记之间逐字提取 motion_probe.py，含末尾换行。校验 SHA-256 0141b4670648c98547ee062238f567aaceba29d60889d37ab061ae662662d4b9。校验不一致先复核 LF 换行和原始下载，勿运行不可信内容。脚本是时间戳和板顶边缘辅助工具，不能单独给出动效结论。优先已有 Python 3、numpy、Pillow、ffmpeg、ffprobe、trace_processor。缺依赖用私有环境与可信来源补齐，不修改系统包。只在工作目录执行。可追加独立脚本扩展其他测点与报告，并保留可复查版本。
+2. 历史负对照。用以下命令核对原始时间戳，帧序号从 0 开始，时间单位为秒。
+python3 motion_probe.py pts direct-start.pts --window 13.821622 14.157200
+应得到 136→137、335.578 ms、仅两个边界样本，pts_minimum_met=false。不得将不足一帧间隔内的两个端点当成完整 330 ms 动画，也不能以此认定 App 卡住。再用 still 模式逐一读取两张冻结 JPG 和两张历史关键帧，例如 python3 motion_probe.py still refs/A01.jpg。已复核冻结稿板顶约 414.33→346.33，历史压缩关键帧约 439.94→377.72，均为等比折算坐标。用于确认算法方向和尺度，不写成新机实测。
+3. 本地程序正负对照。用 ffmpeg 生成一段 1 秒 60fps 有连续运动的 360×800 测试图，另用 select 丢弃第 7～25 帧并保留原始 PTS，禁止重排时间戳。运行 movie 模式检查 [0.100,0.430]，正常应约 20 个样本、最大间隔约 16.67 ms；缺帧版应检出约 333.33 ms 空档，判采样不足。再验一段内容完全相同但 PTS 密集的视频，不能把重复画面当作有效运动。合成图仅用于本地工具自检，不上传，不冒充设备或 App。
+4. 当前主机实测。核 CPU/内存/磁盘、KVM、SDK、emulator 版本、实际 GPU 模式、GLES renderer、系统刷新率、编码器、录制方式及实际输出尺寸。采集各试次宿主 CPU、抢占与负载、内存和 I/O，记录并行构建、录屏与渲染进程情况。KVM 只证明虚拟化条件。不要根据机型猜 GPU。R1.3 曾有 SwiftShader 模拟器崩溃，优先已稳定的图形后端，若需换后端只改本批新 AVD。
+5. 优先复用上批建机方法，独立设置 ANDROID_AVD_HOME、ANDROID_EMULATOR_HOME，基于已安装 Android API 36 x86_64 官方镜像创建新空白设备，独立空闲偶数端口，-no-window -no-snapshot -no-audio，按支持情况设 GPU。核 PID、AVD 名和 serial，所有 adb 命令限定 adb -s "$SERIAL"。关备份和恢复，飞行模式、Wi-Fi 与数据关闭，核 IPv4/IPv6 路由、VPN、代理、reverse 和实际出口，不允许可达生产服务。独立命名空间可用则优先。仅限本批虚拟机内配置，不碰他人 AVD。核桌面就绪、无旧账号和应用、中文、竖屏、标准字体、三类动画倍率 1×、无减动、键盘收起。
+6. 动态先用原 720×1600、280 dpi 进行同条件比较。静态另用 1179×2616、480 dpi，理论 393×872 dp。可在同一专用设备顺次改变 wm size/density，等待窗口重新布局并逐次核对实际截图、应用窗口、系统栏与 Insets。若奇数宽度受限制，静态优先截无损 PNG，可选 786×1744、320 dpi 作为同逻辑尺寸备选，明确降级。不可拉伸或以编码器裁边后的尺寸代替窗口。高分辨率不作为动效采集先决条件。
+7. 独立设备正对照。优先在 QA 目录生成单独包名、无网络权限的小型校准应用，用 Choreographer 随 VSYNC 驱动 1 秒高对比移动标记和可解码帧号，记录帧回调与设备单调时间，另留稳定前后段。可追加已知 330 ms 位移。严禁修改产品包、向产品注入校准代码或用回调数代替上屏数。若独立工具确实不可构建，改用本机现成可重复滚动的标准控件并采集系统呈现轨迹，标记校准降级。不可单用主机合成视频证明 AVD 能力。
+8. 同一对照分别执行仅系统追踪、仅录屏、录屏加追踪，其他条件一致。先短测原生 screenrecord，核本机 --help 支持的尺寸与码率，不假定有 --fps。若正对照帧稀疏，按单变量依次试较低编码尺寸（例如 540×1200）、码率、已有可用的独立采集方式或稳定图形后端。替代采集也可能共用同一编码器，要如实注明。选有效帧最密、最大空档小、对系统帧影响小的可复现配置，写入 profile.json。不要追求虚高的标称帧率。不能完整校准时继续可达的真实场景，降低证据等级并写明原因。
+
+四、同步取证与单场景验证
+
+1. 先用 adb -s "$SERIAL" shell perfetto --query 检查数据源，并实测 trace_processor 表有数据。优先 android.surfaceflinger.frametimeline、linux.process_stats，按实际支持追加轻量 gfx、view、input、sched 及频率事件。下面是最小文本配置起点，按实际设备适配。短追踪必须覆盖稳定前、触发、目标落稳及稳定后。
+buffers { size_kb: 32768 fill_policy: RING_BUFFER }
+duration_ms: 12000
+data_sources { config { name: "android.surfaceflinger.frametimeline" } }
+data_sources { config { name: "linux.process_stats" process_stats_config { scan_all_processes_on_start: true } } }
+data_sources { config { name: "linux.ftrace" ftrace_config { atrace_categories: "gfx" atrace_categories: "view" atrace_categories: "input" atrace_apps: "com.yujian.ai.uiv2" } } }
+用唯一设备临时路径，示例 adb -s "$SERIAL" shell perfetto --txt -c - -o "$TRACE_ON_DEVICE" < trace.pbtxt，在主机异步运行并保存 PID。确认启动后触发，不要等命令结束再点击。等追踪正常结束后 pull 对应文件，检查起止、丢失统计及数据源。录屏也独立启动，等待录制就绪，结束优先有序停止本批 screenrecord 并确认 MP4 可解码。避免全局 kill、跨段拼接或录制未就绪就点击。
+2. 对 expected_frame_timeline_slice、actual_frame_timeline_slice 及 process 先查 schema。以下 SQL 仅为实际帧抽取起点，按进程、显示器、层、时间窗和 token 复核，保留数值单位。
+SELECT a.ts,a.dur,a.surface_frame_token,a.display_frame_token,a.layer_name,a.present_type,a.jank_type,a.on_time_finish,p.name FROM actual_frame_timeline_slice a LEFT JOIN process p USING(upid) WHERE p.name='com.yujian.ai.uiv2' OR p.name LIKE '%surfaceflinger%' ORDER BY a.ts;
+区分应用预期、实际提交、合成与显示。关联对应 display_frame_token，排除未完成、丢弃帧和其他层重复，不把 App slice 的结束时间当作实际屏幕显示时间。区分同一画面重复呈现和新内容。若不可用，退到 dumpsys gfxinfo com.yujian.ai.uiv2 framestats、可用的 SurfaceFlinger 统计及 CPU 采样，注明缺少哪一层，不能做唯一归因。参考 https://perfetto.dev/docs/data-sources/frametimeline
+3. 时间统一。用设备侧输入事件标识单击时刻，利用外部可见同步标记或可匹配画面事件对齐设备 trace 与 MP4 PTS。可在专用设备开启显示点按，仅用于同步试次，点按圆所在区域不能计入有效运动；无标记试次保留用于视觉复核。用前后至少两个同步点核偏移和漂移，并用额外事件或帧间隔估计不确定度。记录原始时间、时钟域、换算、残差和事件来源。不得直接相减宿主墙钟与视频时间。对不齐时只报告各自时间范围、缺口与上下界，不能给出毫秒级因果判断。
+4. 通过桌面正常打开指定 APK，空首页头像进入 A01，不把前置导航计入本次切换。A01 账号与密码均空，无焦点、无弹窗，确认真实“去注册”或“创建账号”入口。录制前先定位语义与热区，停止轮询和重操作。保持至少 1 秒稳定后单击一次，直到 A02 昵称行和协议区域稳定后再录至少 1 秒。关键窗内不做截图、UI 树 dump、OCR、压缩或拉取。静帧在前后稳定期独立采集。点击前后屏幕不符立即留证，不盲点或用深链代替。
+5. 首次未预热切换单列，另回到相同空态预热后，用选定配置连续做 3 个独立有效试次。逐次记录输入、采集路径、时钟、帧与负载，保留失败样本，不选择最好的一次。首轮发现空档时必须在同场景补做只追踪不录屏与只录屏不追踪的对照，确认是否由采集本身引起。真实渲染异常属于实测结果，不以“无效试次”删掉。只有弹窗遮挡、误点、采集工具失败等才允许修复后补测。
+
+五、动效判读与定位规则
+
+1. 使用 ffprobe -show_frames 的 best_effort_timestamp_time 依呈现顺序导出逐帧 PTS。原始 MP4、原始 PTS 和逐帧表分开保存，保留变帧率和起始偏移。禁止插帧、补帧、帧率强转、倍速、用平均 FPS 代替有效帧或用同一帧冒充不同阶段。检查负时间、倒序、重复 PTS、重复画面和录制中断，异常时保留原件，单列可分析片段。
+2. 同时分析两个窗口。设计窗口为对齐输入起点至 +330 ms；实际窗口从最后一帧 A01、首个可辨变化到 A02 首次落稳，保留前后至少一帧。若点击起点不可靠，只报告实测窗口及不确定性，禁止硬套时钟。两个窗口分别输出端点覆盖、帧数、最大和 P95 间隔，注明跨边界相邻帧。不要把窗口外静止期间的稀疏编码当作中段卡顿。采样工具示例：
+python3 motion_probe.py movie trial.mp4 --window "$START_S" "$END_S" --csv trial_frames.csv
+窗口值是该视频 PTS 秒数。表中 frame0 从 0 开始。内置探针只用于竖屏无遮挡未旋转源，分析玻璃板亮边候选和完全重复的 ROI。输出 null 即该边缘不可信，不能补成目标值。减小编码抖动误报，依据静止段噪声、板顶、头像中心、文字或透明度变化判别实质新画面。哈希不同不等于新运动。对双边缘、交叉淡入淡出和误识别单独标注，禁止在两个静态板之间人为插值。
+3. 判读画面要同时跟踪背景、标题、头像、板肩、板底、账号行、密码行、昵称行、协议、主按钮。A01→A02 目标总时长 330 ms，玻璃板顶 415→347、底边 831 稳定、头像中心 (307,415)→(307,347) 且半径 38，标题和输入行平移，背景不随切换缩放。昵称相对动效起点延后 95 ms、持续 195 ms；协议延后 126 ms、持续 178 ms。核首动、连续性、双头像、文字纵向缩放、闪白、底部跳变、动效是否缺失。两个开始点只相差 31 ms，若测量区间重叠，不能宣称时序正确或颠倒。分开记录点击到首动延迟与动画时长。
+4. 输出单击、首动、25%、50%、75%、交接前后、落稳的真实帧号与时间，缺帧标欠采样并给相邻范围。以相邻真实帧界定开始和结束时刻，报告持续时间区间及误差。原速优先，慢放只作阅读辅助。每次输出视频帧号 ↔ 时间 ↔ 应用帧 ↔ 显示帧 ↔ 板顶与头像位置的对照表，不可关联项留空并注明原因。
+5. 采集目标优先 60fps，330 ms 设计段力争至少 10 个独立有效运动采样、最大相邻间隔不超过 50 ms。须先在持续运动正对照中检查能力，真实场景若本身没有动画，不得因有效运动帧少而自动归咎录屏。阈值仅用于判断证据能力；满足也不等于产品动效正确。其他场景可复用 480 ms 至少 14 帧、380 ms 至少 11 帧配置，本轮不扩测。三个试次逐条给结果与中位数、最差值，不抹平异常。
+6. 归因采取反证。若系统有连续新呈现且独立采集可看见位移、主录屏缺帧，优先指向录屏。若仅加录屏才出现掉帧，单列采集开销。若无录屏也出现应用超期、主线程或 RenderThread 长任务，优先定位应用绘制；若应用按时、合成或显示超期且与负载相关，标为系统或模拟器嫌疑。若校准稳定、系统按时且多次只见两套界面直接切换或交叉淡化，核对导航与组件是否有共同动画宿主。单一视频空档、源代码常量、KVM 可用、某一条 jank 或无新帧本身均不足以证明根因。可多因并存，证据不够标未定位并给最小下一步。
+7. 只读定位冻结源码 app/src/main/java/com/yujian/ai/ 下 YujianApp.kt 的 NavHost、auth/login 与 register，ui/auth/LoginV2Screen.kt、RegisterV2Screen.kt、AuthV2Components.kt 的 AuthV2Scaffold、animateContentSize、昵称及协议出现逻辑，ui/p1/P1DesignTokens.kt 的 FORM_SWITCH_MS。核实两个目的地是否共享状态与可延续的布局实例，区分页面淡入、子行入场和整板移动。把观察、怀疑和已证实分列；每个发现附路径、具体行、实测帧段及复验方法。禁止现场改产品。
+
+六、视觉测量校准
+
+1. 执行 A01/A02 端点静态校准，另在准备过程中顺取空首页 A16 静态图，不另起动效场景。复制 Anchors.csv，保留 A16 3 项、A01 18 项、A02 20 项。每行给设计值、容差、原始 px、标准化坐标、带符号差值、方法、误差、文件与可判定性。主目标 41/41 有去向；已测数、可估读数和缺失数分别列。不能用目标值填实测。无可靠语义或排版数据时明确缺项，不为凑齐修改 APK。
+2. 截屏用原始无损全窗口 PNG，记录真实窗口原点、旋转、密度、Insets、可见区及键盘状态。393×872 同逻辑尺寸用于精确对照，720×1600 作为旧版适配交叉检查。原点一致时设计单位换算用 393 / 实际全窗宽，纵向同倍率，保留高度余差，不做双向拉伸。另给 dp 及相对底边对照。系统栏和隐私区只做遮罩，不重复扣除。区分素材透明留白、视觉轮廓、布局框和触控热区。
+3. 在冻结稿先校准边缘探针。A01/A02 原稿为 1179×2616，允许边缘抗锯齿造成少量像素估读差。对两态比较板顶、底边、头像、字段和 CTA，校对多条扫描线并抽查原图。上批 34 项可估读、7 项文字基线缺失。若已有获准的 Debug 布局输出，读取 boundsInWindow 或等效全窗位置，文字基线取文字布局原点加 TextLayoutResult.getLineBaseline，考虑真实变换。不能把可见字墨下沿或无障碍框当作文字基线。无此能力时交开发侧最小 Debug 观测需求，本次其他测量继续。参考 https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult
+4. 输出同态并排图、50% 透明叠加、差异热力图和测点编号图。使用同一原点，不自动把待检元素平移对齐。排除动态系统栏、隐私、占位文字差异等非同态区域，标记遮罩范围。冻结 JPG 含示例填写状态，确需填充时仅为独立静态复测输入不具登录能力的虚构占位，禁止提交、点击完成或透露凭据。空态比对只看同态区域。分开报告基准机和适配机，不能把 R1.4 的 23 个参考越差直接当 23 个缺陷。
+
+七、复用、交付与结束条件
+
+1. 保存可重跑的 QA 工具，至少覆盖设备能力盘点、冷启动与页面定位、采集控制、PTS 审计、Perfetto 查询、区域轨迹、锚点对照、证据自检和中文报告。以场景配置提供包名、起止状态、目标时长、测点、证据窗口、采样阈值和隐私遮罩，避免写死设备序列号和历史点击坐标。交 README、环境版本、命令、失败重试记录和一条本地复跑命令。工具只放本批 QA 私有目录或审核通过的证据附件，不修改产品仓库。
+2. 结论分列“设备采集能力、A01→A02 产品表现、视觉测量覆盖、归因把握、下一责任人、交付状态”。第一屏放最早可证偏差、原因和复测办法，再放校准对照、三次数据、最差样本、画面与源码证据。不能用整个 REG01 放行结论代替专项结论。模拟器通过仍保留 HUAWEI_VISUAL_PENDING。
+3. 本地生成 BRIEF.md、REPORT.md、中文 REPORT.pdf、SUMMARY.json、profile.json、trials.csv、frames.csv、anchors.csv、issues.csv、trace_summary.csv、工具与复跑说明、关键帧图组、叠图、热图、原速分段视频及逐文件 SHA256SUMS。私有保留原始采样、完整 Perfetto trace 和必要诊断。报告注明可复核缺口与原件留存范围。结束前检查视频可解码、PTS 对齐、试次和测点完整、截图引用与 PDF 字体分页。仅停止并回收本批新建资源、保留证据和可复跑工具，不关闭 VM。
+4. 公开候选用独立白名单目录。只发布可公开的脱敏报告、应用画面、匿名测量值、脱敏自有工具和证据 ZIP。禁止直接公开原始 trace、日志、设备标识、生产细节、私有设计原图或可还原原稿的叠加图、真实身份、令牌、账户、APK、宿主路径或第三方资料。公开版可替换为对应编号的几何示意与局部差值。遮罩不可逆，视频脱敏后复核帧数和 PTS，若有变化需标注，量测以私有原始时间为准。可公开 ZIP 与私有全量档案明确分开。不为测速上传样本。
+5. 沿用现有 GitHub 授权。仅向 pan277942135/Yujian_QA_Evidence/main 的 MOTION_V2/<run_id>/ 新增轻量报告、表格和可公开的小图。完整脱敏 ZIP 和代表性原速视频放同批唯一 Release，标签 motion-v2-日期-唯一序号。先审核、查重、测 ZIP 与内外清单，再推报告并以其提交创建草稿，逐件上传、回下载、验证摘要后公开，再按正式链接复核。ZIP 超 1 GiB 采用 512 MiB 有序分卷并附合并说明。失败先查远端，禁止覆盖已有材料或强推。验证成功后仅更新 MOTION_V2/LATEST.json 和本批 TRANSFER.json，记录版本、结果、附件、传输、报告与链接。权限不足保留本地清单并标待发布，不影响实测。
+6. 最终用中文直接回答“现有机器能不能测清 330 ms、旧空档能否复现、动效是否连续、先修哪一环”。附真实链接或私有交付位置、三次试验表、帧时间线、测点偏差、最小复跑指令。若受阻，写明已尝试的恢复、准确缺口与剩余步骤。未确认瓶颈前不建议增配云资源。
+
+附录 · 可直接提取的 Python 3 探针
+将本 TXT 存为 task.txt 后可在本批目录中使用下列两行。若临时文件已存在，先核对摘要再决定复用，不能覆盖用户文件。
+awk '/^BEGIN_MOTION_PROBE_PY$/{p=1;next} /^END_MOTION_PROBE_PY$/{p=0;exit} p' task.txt > motion_probe.py
+echo '0141b4670648c98547ee062238f567aaceba29d60889d37ab061ae662662d4b9  motion_probe.py' | sha256sum -c -
+BEGIN_MOTION_PROBE_PY
+"""A01 -> A02 capture audit. No device access, upload, or product verdict."""
+import argparse, bisect, csv, json, math, os, subprocess
+from pathlib import Path
+
+def run(*args):
+    return subprocess.check_output(args)
+
+def window(pts, start, end):
+    if not (len(pts)>=2 and all(map(math.isfinite,pts)) and
+            all(b>a for a,b in zip(pts,pts[1:]))):
+        raise ValueError("need strictly increasing presentation timestamps")
+    if not pts[0] <= start < end <= pts[-1]:
+        raise ValueError("window not fully covered")
+    left = bisect.bisect_right(pts,start)-1
+    right = bisect.bisect_left(pts,end)
+    inside = [i for i in range(left,right+1) if start<=pts[i]<=end]
+    gaps = [(round(1000*(pts[i+1]-pts[i]),6),i,i+1) for i in range(left,right)]
+    worst = max(gaps)
+    ordered = sorted(g[0] for g in gaps)
+    return dict(start_s=start,end_s=end,pts_count=len(inside),
+                bracket_frames0=[left,right],max_gap_ms=worst[0],
+                gap_pair0=list(worst[1:]),p95_gap_ms=ordered[math.ceil(0.95*len(gaps))-1],
+                pts_minimum_met=len(inside)>=10 and worst[0]<=50), inside
+
+def plate(gray):
+    import numpy as np
+    h,w=gray.shape
+    u=w/393.0
+    if not 2.16<h/w<2.28 or w<300:
+        return None
+    # Only for upright full-window A01/A02, keyboard closed. Exclude avatar and title.
+    a,b=round(300*u),round(470*u)
+    med=np.median(gray[:,round(60*u):round(220*u)],axis=1)
+    edge=np.diff(med)
+    y=int(a+np.argmax(edge[a:b])+1)
+    r=max(3,round(5*u))
+    before=float(np.median(med[y-r:y]))
+    after=float(np.median(med[y+1:y+1+r]))
+    if after<205 or after-before<40 or edge[y-1]<15:
+        return None
+    return {'y_px':y,'y_393':round(y/u,3),'contrast':round(after-before,2)}
+
+def movie(path,start,end,table):
+    import numpy as np
+    data=json.loads(run('ffprobe','-v','error','-select_streams','v:0',
+      '-show_entries','stream=width,height:frame=best_effort_timestamp_time','-of','json',path))
+    w,h=[int(data['streams'][0][k]) for k in ('width','height')]
+    pts=[float(f['best_effort_timestamp_time']) for f in data['frames']]
+    info,inside=window(pts,start,end)
+    info.update(width=w,height=h,first_pts_s=pts[0])
+    bounds=info['bracket_frames0']
+    if not 300<=w<=4096 or not 2.16<h/w<2.28:
+        raise ValueError('expected portrait recording without rotation')
+    cmd=['ffmpeg','-v','error','-nostdin','-noautorotate','-i',path,'-map','0:v:0',
+         '-vsync','0','-pix_fmt','gray','-f','rawvideo','pipe:1']
+    seen=set()
+    rows=[]
+    import hashlib
+    with subprocess.Popen(cmd,stdout=subprocess.PIPE) as proc:
+        try:
+            for i,t in enumerate(pts):
+                buf=proc.stdout.read(w*h)
+                if len(buf)!=w*h:
+                    raise ValueError("PTS/decode length mismatch")
+                if bounds[0]<=i<=bounds[1]:
+                    frame=np.frombuffer(buf,dtype=np.uint8).reshape(h,w)
+                    u=w/393.0
+                    roi=frame[round(280*u):round(805*u),round(15*u):round(380*u)]
+                    k=hashlib.sha256(roi.tobytes()).hexdigest()
+                    dup=k in seen
+                    if start<=t<=end:
+                        seen.add(k)
+                    obs=plate(frame) or {}
+                    rows.append([i,t,int(start<=t<=end),int(dup),obs.get('y_px'),
+                                 obs.get('y_393'),obs.get('contrast')])
+            if proc.stdout.read(1) or proc.wait()!=0:
+                raise ValueError("extra frame or decoder error")
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+    with open(table,'x',encoding='utf-8',newline='') as f:
+        out=csv.writer(f)
+        out.writerow(['frame0','pts_s','in_window','roi_exact_repeat','plate_y_px','plate_y_393','contrast'])
+        out.writerows(rows)
+    info.update(roi_hash_count=len(seen),plate_observations=sum(r[2] and r[4] is not None for r in rows),
+                note="PTS and ROI hashes only. Review compression, clock sync and visual transitions.")
+    return info
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("mode",choices=["pts","still","movie"])
+    ap.add_argument("file",type=Path)
+    ap.add_argument("--window",type=float,nargs=2,metavar=("IN_SEC","OUT_SEC"))
+    ap.add_argument("--csv",type=Path)
+    args=ap.parse_args()
+    p=os.fspath(args.file.resolve(strict=True))
+    if args.mode=='still':
+        import numpy as np
+        from PIL import Image
+        with Image.open(p) as im:
+            result=plate(np.asarray(im.convert('L')))
+    else:
+        if not args.window: ap.error('--window is required')
+        if args.mode=='pts':
+            pts=[float(x) for x in Path(p).read_text().splitlines() if x.strip()]
+            result=window(pts,*args.window)[0]
+        else:
+            if not args.csv: ap.error('new --csv path is required')
+            result=movie(p,*args.window,args.csv)
+    print(json.dumps(result,ensure_ascii=False))
+
+if __name__=='__main__':
+    main()
+END_MOTION_PROBE_PY
