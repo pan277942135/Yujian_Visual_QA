@@ -1,0 +1,7 @@
+tap r3_day_2026-12-26 72930 Point(539, 868)
+tap journal_Photo_0 75685 Point(254, 480)
+back 78478
+tap journal_day_2026-12-23 81810 Point(43, 623)
+tap journal_close 83728 Point(664, 84)
+tap r3_peak_envelope 85887 Point(503, 1283)
+scroll=0 viewport=Rect(102, 242 - 711, 1558) row7=null safe=1538.75

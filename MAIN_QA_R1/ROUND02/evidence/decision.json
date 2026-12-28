@@ -1,0 +1,88 @@
+{
+  "task": "YJ_R1_FIX_VERIFICATION",
+  "plan_sha256": "d05886f3393c387d0593328243846f3864926df4e7e9b391f371019c4968b921",
+  "max_rounds": 3,
+  "history": [
+    {
+      "round": 1,
+      "counts": {
+        "PASS": 11,
+        "FAIL": 6,
+        "BLOCKED": 6,
+        "NOT_RUN": 3
+      },
+      "executed": 17,
+      "total": 26,
+      "open_ids": [
+        "INSET",
+        "MENU",
+        "PHOTO",
+        "ROW7"
+      ],
+      "open_count": 4,
+      "by_priority": {
+        "P1": 3,
+        "P0": 1
+      },
+      "delta": null,
+      "new": [
+        "INSET",
+        "MENU",
+        "PHOTO",
+        "ROW7"
+      ],
+      "closed": [],
+      "reopened": [],
+      "persistent": [],
+      "stagnant_comparisons": 0,
+      "stop_reasons": [
+        "P0_GUEST_PHOTO_ZERO_BYTES"
+      ],
+      "decision": "JOINT_DIAGNOSIS"
+    },
+    {
+      "round": 2,
+      "counts": {
+        "PASS": 23,
+        "FAIL": 2,
+        "BLOCKED": 1,
+        "NOT_RUN": 0
+      },
+      "executed": 25,
+      "total": 26,
+      "open_ids": [
+        "AUTH_PHOTO",
+        "ROW7"
+      ],
+      "open_count": 2,
+      "by_priority": {
+        "P1": 2
+      },
+      "delta": -2,
+      "new": [
+        "AUTH_PHOTO"
+      ],
+      "closed": [
+        "INSET",
+        "MENU",
+        "PHOTO"
+      ],
+      "reopened": [],
+      "persistent": [
+        "ROW7"
+      ],
+      "stagnant_comparisons": 1
+    }
+  ],
+  "decision": "BATCH_FIX_RETEST_ALL",
+  "human_required": false,
+  "remaining": 1,
+  "reasons": [],
+  "recovery": {
+    "decision": "OWNER_R1_ROUND02_FINAL_20261228",
+    "task": "YJ_R1_FIX_VERIFICATION",
+    "stop_reason": "P0_GUEST_PHOTO_ZERO_BYTES",
+    "remaining": 2,
+    "ledger_sha256": "7846082ffae48cd6f0a2729518608d8f6924acc9156abc46e26943a17d94c1aa"
+  }
+}

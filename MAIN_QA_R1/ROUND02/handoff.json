@@ -1,0 +1,45 @@
+{
+  "status": "NOT_READY",
+  "repository": "pan277942135/Yujian_App_Aistudio",
+  "baseline_sha": "8456b9f78258fabe228071e7a4e880903a415f6b",
+  "candidate_sha": "d37326e1a3cc53bba7ef3c0a11b93a7b129c9bf5",
+  "candidate_apk_sha256": "8ec589a8692e0b8b2fb433ee29ed48c67241578203f52c9c6929ec44e83ffd0d",
+  "candidate_proof": "Git tree / evidence/changes.csv / private patch sha256 c9e17918352bc19c4d7c07de6c1080e35c3b3c0448f1c7df774d8556a2e36c5b",
+  "functional_plan_sha256": "d05886f3393c387d0593328243846f3864926df4e7e9b391f371019c4968b921",
+  "product_source_sha": "",
+  "main_sha": "",
+  "state_only_diff_verified": null,
+  "admission_url": "",
+  "admission_result": "",
+  "android_ci_url": "",
+  "android_ci_result": "",
+  "artifact_id": "",
+  "artifact_url": "",
+  "archive_sha256": "",
+  "apk_sha256": "",
+  "test_apk_sha256": "6a24fa85ab988efbd685265a19c9bafa728a03a4b2e863392762ced8d019a038",
+  "installed_apk_sha256": "8ec589a8692e0b8b2fb433ee29ed48c67241578203f52c9c6929ec44e83ffd0d",
+  "application_id": "com.yujian.ai.uiv2",
+  "build_variant": "debug",
+  "abi": "x86_64",
+  "main_runtime_smoke": "",
+  "device": "API36 Google APIs x86_64 KVM 720x1600 280dpi 4 cores 4096MB 1x Asia/Shanghai lavapipe",
+  "defect_ledger_ref": "functional-rounds.json",
+  "evidence_ref": "evidence/",
+  "remaining_issues": [
+    "AUTH_PHOTO",
+    "ROW7"
+  ],
+  "unverified": [
+    "physical power loss",
+    "independent QA",
+    "real account and migration"
+  ],
+  "physical_device": "PENDING",
+  "release_authorized": false,
+  "functional_counts": {
+    "PASS": 23,
+    "BLOCKED": 1,
+    "FAIL": 2
+  }
+}
