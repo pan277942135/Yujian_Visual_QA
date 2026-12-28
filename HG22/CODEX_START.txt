@@ -1,0 +1,1 @@
+原 Main Codex 顺序接续 HG22，按所给固定提交将 pan277942135/Yujian_Visual_QA 的 HG22 目录取到产品仓外。先运行 python3 restore.py，完整读 Contract.md、Audit.md 和 kit，按最新 origin/main 复核，仅补 G1–G8，保护 K1–K4。按本单 BASIC_PUSH 在有效准入下执行，回读 Main 与 CI 触发后交独立 QA，未测项如实列出，不发布。
