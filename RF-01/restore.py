@@ -8,7 +8,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 NAME = "Yujian_RF01_Kit.zip"
 CONTRACT = "Yujian_Result_Feedback_Contract.md"
-EXPECTED = "d5a45d0841a3053b50a7629ad2bade2ab517f2a350f4f439112764ebac1b88ca"
+EXPECTED = "0a81fd48e1d923a30f33bbefd819f3215519f6c840f341d008d135b3e6c4f933"
 
 def check(ok, item):
     if not ok:
@@ -29,7 +29,7 @@ def main():
         chunk = (ROOT / name).read_bytes()
         check(digest(chunk) == parts[name], name)
         data.extend(chunk)
-    check(len(data) == 33526307 and digest(data) == EXPECTED, NAME)
+    check(len(data) == 33526865 and digest(data) == EXPECTED, NAME)
     files = manifest((ROOT / "SHA256SUMS").read_bytes())
     check(files[NAME] == EXPECTED, "SHA256SUMS")
     for name in [CONTRACT, "CODEX_START.txt", "restore.py", "PARTS.sha256"]:

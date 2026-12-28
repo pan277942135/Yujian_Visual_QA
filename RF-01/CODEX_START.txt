@@ -2,4 +2,4 @@
 
 按本指令所在的 Yujian_Visual_QA 固定提交，下载整个 RF-01 目录及 parts/ 的四个二进制分卷。仅在仓外运行 python3 RF-01/restore.py ./rf01-work 自动还原并核验原包，解压 rf01-work/Yujian_RF01_Kit.zip，在解压目录运行 python3 tools/check.py。分卷或摘要错误时停止，不使用残缺素材。
 
-完整读取 Yujian_Result_Feedback_Contract.md、原型、有效分派表及配套资源。以启动时最新 Android origin/main 为基线，核对前序任务，只补未实现、未接通及不一致项。四个新版结果页独占 025–028，覆盖全局 11 组 162 项。授权本轮按 BASIC_PUSH 完成开发及基础测试，通过后推送 main，确认 Android CI 触发即结束，不等构建，不启动模拟器。独立 QA 另行安排。不得替代设计冻结或更改长期门禁。
+完整读取 Yujian_Result_Feedback_Contract.md、原型、有效分派表及配套资源。以启动时最新 Android origin/main 为基线，核对前序任务，只补未实现、未接通及不一致项。四个新版结果页独占 025–028，覆盖全局 11 组 162 项。授权本轮按 BASIC_PUSH 完成开发及基础测试，通过后推送 main，确认 Android CI 触发即结束，不等构建，不启动模拟器。独立 QA 另行安排。2026-12-28 用户已确认冻结未发现鱼 R1、照片不清晰 R1、全局提示与确认 R1（11 组、162 个场景、20 种提示类型）。沿用中低置信 R3 已冻结方案，禁止更改长期门禁。

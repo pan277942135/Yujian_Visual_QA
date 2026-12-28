@@ -7,12 +7,18 @@
 
 本轮只做四个状态的展示与接线、选种连续交接、全局反馈组件及各业务入口统一。保护高置信、鱼跃成字、V13.1 补全转正和材质、原图全屏、翻面、保存飞行、定位、游客首存及之前排队任务已实现的逻辑。禁止重写模型、阈值、存储、认证、导航架构，禁止开放未上线能力。禁止截屏贴图、嵌入 WebView、把示例照片鱼名或计时器当业务结果。
 
-**状态不混用**　[原型中心识别结果](https://yujian-prototype-lab.pan277942135.chatgpt.site/#/review/result/R26.2-R3?view=pair&s=1%2C2) 的中低置信 R3 已冻结，按中心目录与评审面板判定，忽略独立 HTML 外壳旧标签。[重拍异常 R1](https://yujian-prototype-lab.pan277942135.chatgpt.site/#/review/result/R26.2-R3?view=pair&s=3%2C4) 和 [提示与确认 R1](https://yujian-prototype-lab.pan277942135.chatgpt.site/#/prompts?scene=unsaved) 在取样时均为待评审。后两项按本包作为计划实现稿，不代签设计冻结。启动时如负责人已下发新冻结版，用其覆盖对应条目、记录差异和版本。没有明确替代就按包执行，不追随未确认草稿。遇真实冲突先完成独立部分，列出需决策的最小差异。
+**RF-01 设计冻结**　2026-12-28 用户已确认冻结未发现鱼 R1、照片不清晰 R1、全局提示与确认 R1（11 组、162 个场景、20 种提示类型）。中低置信 R3 维持此前冻结决定。原型中心的当前冻结版为设计和操作依据。三项的触发、文案、布局、动作后果和既定动效按本包执行。025–028 专页优先规则继续有效。只有后续明确授权的新版本才能替代对应项。冻结不代表 Android 已实现或独立 QA 通过，也不开放原先关闭的功能。
+
+| 冻结项 | 确认范围 | 状态 |
+|---|---|---|
+| [未发现鱼 R1](https://yujian-prototype-lab.pan277942135.chatgpt.site/?rev=2026.12.28-09#/review/result/R26.2-R3?run=nofish) | 通栏原照、取景图标、重拍与相册入口 | 已冻结 |
+| [照片不清晰 R1](https://yujian-prototype-lab.pan277942135.chatgpt.site/?rev=2026.12.28-09#/review/result/R26.2-R3?run=blur) | 对焦图标、拍摄指导、重试逻辑 | 已冻结 |
+| [全局提示与确认 R1](https://yujian-prototype-lab.pan277942135.chatgpt.site/?rev=2026.12.28-09#/prompts?scene=unsaved) | 11 个业务分组、162 个场景、20 种提示类型 | 已冻结 |
 
 ### 资料优先级
 
 1. 用户针对本单的最新明确决定、真实数据安全和平台限制优先。产品逻辑沿用当前已通过的实现。视觉和动效以对应专页为准。
-2. 本包依据站点 v21，源码 10682a5b036b471d9b915fb27527e58d61170e8f，目录 2026.12.28-06。reference 下两份 HTML 按中心原始分块重组且 SHA-256 已一致。四张 Yujian_*.webp 是新版目标图，result-1.webp 只对照共用高置信页。中低置信以 R3 HTML 为准，异常以 Retry R1 HTML 为准；原型画框、状态栏时刻、演示速度、示例入口和网页通知不属于 App。
+2. 本包依据站点 v24，源码 f6595c886583c2cc29d57f213e2e3ccdee2f704e，目录 2026.12.28-09。reference 下两份 HTML 按中心原始分块重组且 SHA-256 已一致。四张 Yujian_*.webp 是新版目标图，result-1.webp 只对照共用高置信页。中低置信以 R3 HTML 为准，异常以 Retry R1 HTML 为准；原型画框、状态栏时刻、演示速度、示例入口和网页通知不属于 App。
 3. 其他提示按 contracts/effective.json 的 162 项分派，dispatch.csv 为易读副本。每行含触发、原型类别、建议文案、按钮、规则和相对图片路径。历史版保留在 feedback_manifest.json、feedback_提示清单.csv、prompts.json 和 Feedback_R1.html。旧稿中 025–028 的照片、字号、文案和布局均由新版专页覆盖，禁止再出现第二层提示。字段 yes/no 只是历史字段名，不能推断肯定/否定、左右位置或危险程度。
 4. 动效优先级为专页源码、原型说明、本文标明的工程补充。静态效果按图比对。原型中心动效与 Android 运行结果分开签收。
 
