@@ -1,0 +1,1 @@
+原 Main 开发 Codex 在上一任务结束后接续《渔见 AI｜鱼获管理与鱼鉴冻结方案增量补齐 R1》，执行 BASIC_PUSH。以用户给出的固定提交为唯一分发版本，从 pan277942135/Yujian_Visual_QA 获取同提交整个 AG_R1 目录到产品仓外可写临时目录，先读 README.md，运行 python3 restore.py，完整读取 Contract.md、Audit.md 和还原包内的对应规范与测试。核对届时最新 Android origin/main，按差异跳过已实现项，只补尚存缺口。基础测试通过后提交并正常推送 Android main，回读 SHA，确认对应 APK 构建 CI 触发即回报结束，不等结果、不开模拟器、不启动独立 QA。
