@@ -1,0 +1,7 @@
+stage,fine,coarse,autofill
+L02,false,false,DISABLED
+L03,false,false,DISABLED
+L05,true,true,DISABLED
+L06off,true,true,DISABLED
+L06on,true,true,ENABLED
+L06revoked,false,false,DISABLED

@@ -1,0 +1,20 @@
+{
+  "checkpoint": "40cfb0b8ecea2d2a27f2b882ada246b1137d1a18",
+  "baseline": "8456b9f78258fabe228071e7a4e880903a415f6b",
+  "tree": "0a16c1c468baef4615cf95972ee1110ecc0c2f90",
+  "patch": "700d70cf4fae8e30f7a61ce878e4517b65822cd29a6aacfb017f99f3c187e8d6",
+  "apk": "7d07498ed8b84bbbb6f1801f81eee599a96f679582e3550869d0ea4e18053598",
+  "original_case_tar": "7f73d7796f9fe61eb7a52cd5d480bc04c483c4d40f89802544a82a2c8326ac1f",
+  "files_verified": 16241,
+  "avd": "API36 x86_64 Google APIs 720x1600 280dpi 4 cores 4096MiB lavapipe no-snapshot",
+  "recovery": {
+    "data_fs": "ext4 ordered",
+    "orphan_inodes_deleted": 5,
+    "journal_recovery": true,
+    "io_error_in_captured_log": false,
+    "manual_launch_after_crash": false,
+    "observed_app_process_before_first_read": false
+  },
+  "policy": "JOINT_DIAGNOSIS",
+  "release": false
+}

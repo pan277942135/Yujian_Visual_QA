@@ -1,0 +1,9 @@
+TOTAL 1353 0 0 0
+app 510 0 0 0
+application-core 111 0 0 0
+magictouch-runtime 4 0 0 0
+recognition-domain 10 0 0 0
+recognition-result-ui 22 0 0 0
+recognition-runtime 162 0 0 0
+recognition-ui 529 0 0 0
+waterlight-renderer 5 0 0 0

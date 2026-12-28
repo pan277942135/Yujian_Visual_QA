@@ -1,0 +1,46 @@
+{
+  "task": "YJ_R1_FIX_VERIFICATION",
+  "plan_sha256": "d05886f3393c387d0593328243846f3864926df4e7e9b391f371019c4968b921",
+  "max_rounds": 3,
+  "history": [
+    {
+      "round": 1,
+      "counts": {
+        "PASS": 11,
+        "FAIL": 6,
+        "BLOCKED": 6,
+        "NOT_RUN": 3
+      },
+      "executed": 17,
+      "total": 26,
+      "open_ids": [
+        "INSET",
+        "MENU",
+        "PHOTO",
+        "ROW7"
+      ],
+      "open_count": 4,
+      "by_priority": {
+        "P1": 3,
+        "P0": 1
+      },
+      "delta": null,
+      "new": [
+        "INSET",
+        "MENU",
+        "PHOTO",
+        "ROW7"
+      ],
+      "closed": [],
+      "reopened": [],
+      "persistent": [],
+      "stagnant_comparisons": 0
+    }
+  ],
+  "decision": "JOINT_DIAGNOSIS",
+  "human_required": true,
+  "remaining": 2,
+  "reasons": [
+    "P0_GUEST_PHOTO_ZERO_BYTES"
+  ]
+}

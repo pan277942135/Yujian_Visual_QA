@@ -1,0 +1,7 @@
+role,before_bytes,after_bytes,same_inode,same_mtime,mtime_s
+guest_catches,157218,0,True,True,1798438497
+recognition_attempt_diagnostics,17625,0,True,True,1798438485
+recognition_inputs,157218,0,True,True,1798438473
+inference_jpg,157218,0,True,True,1798438474
+inference_crop,82505,0,True,True,1798438474
+inference_json,1777,0,True,True,1798438497

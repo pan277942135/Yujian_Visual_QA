@@ -1,0 +1,7 @@
+id,test,initial,candidate_recheck,final,remaining
+controlled_seed,HomeVisualEvidenceSeedTest#seedGeminiReferenceGuestHome,旧样图在产品资源中缺失,改读测试 APK 夹具且设备用例通过,PASS,仅证明受控种子
+login,LoginV2RuntimeTest#idle_matchesFrozenStructure,旧文案和空表单按钮预期失配,首跑 720×1600 在原生截图尺寸保护处失败，1080×1920 复验通过并验证空输入提示与零登录调用,PASS,不外推小屏视觉
+registration,LoginV2RuntimeTest#register_idle_matchesFrozenStructure,旧注册文案或按钮预期与当前表单不一致,720×1600 截图尺寸不符，1080×1920 复验通过并验证协议提示与零注册调用,PASS,未进行真实注册
+privacy,AccountPrivacyRuntimeTest#editProfileShowsReadOnlyAccountAndValidatesUnicodeNickname,资料标题与只读提示及计数格式变化,更新匹配后验证账号只读和 Unicode 昵称,PASS,隔离夹具
+settings,AccountR2LocalRuntimeTest#profileBothEditTargetsStatsAndSettings,我的设置标题更新,更新匹配后验证双编辑入口统计及设置,PASS,隔离夹具
+journal,ui.recorddate.JournalRuntimeTest#journalFlow,峰值日末项无法定位,改为至多八次滑动后仍在第244行未命中 journal_Photo_7,FAIL,ROW7 安全距离及返回锚点未执行

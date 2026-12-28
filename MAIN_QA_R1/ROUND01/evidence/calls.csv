@@ -1,0 +1,8 @@
+stage,slot,start_elapsed_ns,return_elapsed_ns,elapsed_ms,result
+rapid,A,32141265182,32201759775,60.495,RemoteCatch
+rapid,B,32201829058,32228181544,26.352,RemoteCatch
+rapid,C,32228255268,32243777724,15.522,RemoteCatch
+rapid,D,32243914969,32278272462,34.357,RemoteCatch
+rapid,E,32278341551,32306911359,28.57,RemoteCatch
+replay,A,34403512871,34433048090,29.535,RemoteCatch
+sameSize,A,36360422595,36385328311,24.906,RemoteCatch

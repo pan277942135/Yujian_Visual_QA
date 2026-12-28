@@ -1,0 +1,17 @@
+stage,uptime_s,rows,distinct_paths,extra,backup,free_kib,xml_hash,boot,guest_tmp,composition_bak
+fresh,39.76,0,0,0,False,8809240,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,1,0,False
+ui1Before,83.99,0,0,0,False,8807140,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,1,0,False
+ui1Written,85.55,1,1,0,False,8806732,c172e9f736f45e37956ce324adb56d32818b6624e377d9c7de4f2cdeeff7ac2d,1,0,False
+afterIdle,94.60,1,1,0,False,8807416,c172e9f736f45e37956ce324adb56d32818b6624e377d9c7de4f2cdeeff7ac2d,1,0,False
+normalAppRestart,106.56,1,1,0,False,8807352,c172e9f736f45e37956ce324adb56d32818b6624e377d9c7de4f2cdeeff7ac2d,1,0,False
+appKilled,107.95,1,1,0,False,8807324,c172e9f736f45e37956ce324adb56d32818b6624e377d9c7de4f2cdeeff7ac2d,1,0,False
+appRelaunched,113.09,1,1,0,False,8807372,c172e9f736f45e37956ce324adb56d32818b6624e377d9c7de4f2cdeeff7ac2d,1,0,False
+ui2Before,167.77,1,1,0,False,8804684,c172e9f736f45e37956ce324adb56d32818b6624e377d9c7de4f2cdeeff7ac2d,1,0,False
+ui2Written,169.39,2,2,0,False,8804300,923b05dd7bffd7fe6bac1263572c7d257d87aed687eccf98d0709695d6bbacda,1,0,False
+preReboot,178.51,2,2,0,False,8804300,923b05dd7bffd7fe6bac1263572c7d257d87aed687eccf98d0709695d6bbacda,1,0,False
+deviceReboot,20.69,2,2,0,False,8803456,923b05dd7bffd7fe6bac1263572c7d257d87aed687eccf98d0709695d6bbacda,2,0,False
+deviceLaunch,27.38,2,2,0,False,8800548,923b05dd7bffd7fe6bac1263572c7d257d87aed687eccf98d0709695d6bbacda,2,0,False
+afterProbe,36.78,2,2,0,False,8791888,923b05dd7bffd7fe6bac1263572c7d257d87aed687eccf98d0709695d6bbacda,2,0,False
+ui3Before,92.89,2,2,0,False,8789844,923b05dd7bffd7fe6bac1263572c7d257d87aed687eccf98d0709695d6bbacda,2,0,False
+ui3Written,94.85,3,3,0,False,8789464,300aace9ed059d6ce094bd7069be8ce5ea1aa3ac6a5a4b2bed581a3c524a2188,2,0,False
+afterUnclean,21.75,3,3,0,False,8792340,300aace9ed059d6ce094bd7069be8ce5ea1aa3ac6a5a4b2bed581a3c524a2188,3,0,True
