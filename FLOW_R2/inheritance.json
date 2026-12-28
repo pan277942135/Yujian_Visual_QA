@@ -1,0 +1,101 @@
+{
+  "decision": "OWNER_20261229_FLOW_R2_PARALLEL_NEW5",
+  "owner_scope": "继承现有候选代码、台账和新启5轮，Android Main 与视觉交互并行，后端由负责人单独处理",
+  "base": "042f94f4cb2038864d13362de939ab161d8c3d05",
+  "candidate_tree": "63bf1eb2e212109e852ff7b84cb8a34381af3ecd",
+  "old_ledger_sha256": "1b21aa4fdc2fcc5e75c1bbf3de29e329630903c07743e1bebe2fe3ab5e4129b8",
+  "old_plan_sha256": "c1de41fbbc762b0803b8a914374dfda6efdafc7adb2b2405951d0a551b744404",
+  "old_stop": [
+    "NO_DECREASE",
+    "FAILURE_BUDGET"
+  ],
+  "old_attempts": {
+    "TURN": 1,
+    "FRAME": 1,
+    "BODY": 3,
+    "FLIGHT": 1,
+    "PROFILE": 3,
+    "EMPTY": 1,
+    "PACE": 1
+  },
+  "pending_by_case": {
+    "08": [
+      "BODY"
+    ],
+    "T05": [
+      "BODY"
+    ],
+    "11": [
+      "FLIGHT"
+    ],
+    "T07": [
+      "FLIGHT"
+    ],
+    "13": [
+      "BODY"
+    ],
+    "T01": [
+      "BODY"
+    ],
+    "T02": [
+      "BODY"
+    ],
+    "T03": [
+      "BODY"
+    ],
+    "15": [
+      "BODY"
+    ],
+    "21": [
+      "EMPTY"
+    ],
+    "23": [
+      "PROFILE"
+    ],
+    "D04": [
+      "BODY"
+    ],
+    "D07": [
+      "PACE"
+    ],
+    "Q01": [
+      "BODY"
+    ],
+    "Q02": [
+      "TURN"
+    ],
+    "Q03": [
+      "TURN"
+    ],
+    "Q04": [
+      "TURN"
+    ],
+    "Q05": [
+      "BODY"
+    ],
+    "Q06": [
+      "PACE"
+    ],
+    "CHAIN": [
+      "BODY",
+      "PACE"
+    ]
+  },
+  "old_count": 3,
+  "new_limit": 5,
+  "new_used_at_creation": 0,
+  "owner_of_ledger": "MAIN",
+  "open_ids": [
+    "BODY",
+    "EMPTY",
+    "FLIGHT",
+    "PACE",
+    "PROFILE",
+    "TURN"
+  ],
+  "closed_watch": [
+    "FRAME"
+  ],
+  "assets_commit": "fda4c658fff016ea91e951bb19fb6991e7bef3fc",
+  "release": "FLOW_R1_DEV5-JOINT-63bf1eb2"
+}
