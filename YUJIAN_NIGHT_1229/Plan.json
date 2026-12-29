@@ -1,0 +1,108 @@
+{
+  "id": "YUJIAN_NIGHT_1229",
+  "version": "1.0",
+  "owner_instruction_date": "2026-12-29",
+  "timezone": "Asia/Shanghai",
+  "product_repo": "pan277942135/Yujian_App_Aistudio",
+  "target_branch": "main",
+  "candidate_branch": "codex/fish-recognition-flow",
+  "single_writer": true,
+  "max_concurrent_heavy_jobs": 1,
+  "auto_merge": false,
+  "release": false,
+  "max_new_rounds": 14,
+  "prior": {
+    "R1_repo": "pan277942135/Yujian_Visual_QA",
+    "R1_commit": "22c043efd318575e4a3d77cd7782e8a2d758eff8",
+    "R1_plan_sha256": "455be0e07c10d5ee78a841ec237e284faf93a1de56964d194369c6be457dbed6",
+    "R1_source": "8582f29bef9337e25e190ac7ff92d06f292923ba",
+    "R1_used": 1,
+    "R1_limit": 5,
+    "immutable": true,
+    "requires_scoped_recovery": true,
+    "carry_failure_gate_counts": true
+  },
+  "report_repo": "pan277942135/Yujian_QA_Evidence",
+  "report_root": "NIGHT_1229",
+  "stages": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "FINAL"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "work": "识鱼全流程",
+      "max_rounds": 3,
+      "full_retest_on_candidate_change": true,
+      "matrices": {
+        "T1.csv": 320,
+        "FiveFish.csv": 5,
+        "OfflinePairs.csv": 12
+      }
+    },
+    {
+      "id": "T2",
+      "work": "QA_FULL_1229",
+      "max_rounds": 3,
+      "full_retest_on_candidate_change": true,
+      "matrices": {
+        "T2.csv": 36,
+        "Save16.csv": 16,
+        "Register24.csv": 24,
+        "HomeDetail74.csv": 74,
+        "Result40.csv": 40
+      },
+      "phase_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "quick_minutes": 20,
+      "physical_required": "HUAWEI CMS-AL20"
+    },
+    {
+      "id": "T3",
+      "work": "UIUX_1229",
+      "max_rounds": 3,
+      "full_retest_on_candidate_change": true,
+      "matrices": {
+        "UIUX52.csv": 52,
+        "OOB15.csv": 15
+      }
+    },
+    {
+      "id": "T4",
+      "work": "优先级清理",
+      "max_rounds": 5,
+      "full_retest_on_candidate_change": true,
+      "matrices": {},
+      "input": "T1+T2+T3 unresolved and newly found issues, repros, controls and shared regressions per Contract §4",
+      "priority": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "round_focus": [
+        "P0",
+        "P0/P1",
+        "P0/P1/P2",
+        "all including P3",
+        "final full verification"
+      ]
+    }
+  ]
+}

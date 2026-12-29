@@ -1,0 +1,17 @@
+case,owner,record,button,measures,commit,destination,first_tip,shared_motion
+SAVE01,guest,first,HOME,both,1,home,top_once,490
+SAVE02,guest,first,HOME,none,1,home,top_once,490
+SAVE03,guest,first,MEMORY,both,1,saved_detail,none,320
+SAVE04,guest,first,MEMORY,none,1,saved_detail,none,320
+SAVE05,guest,later,HOME,both,1,home,none,320
+SAVE06,guest,later,HOME,none,1,home,none,320
+SAVE07,guest,later,MEMORY,both,1,saved_detail,none,320
+SAVE08,guest,later,MEMORY,none,1,saved_detail,none,320
+SAVE09,signed_in,first,HOME,both,1,home,none,320
+SAVE10,signed_in,first,HOME,none,1,home,none,320
+SAVE11,signed_in,first,MEMORY,both,1,saved_detail,none,320
+SAVE12,signed_in,first,MEMORY,none,1,saved_detail,none,320
+SAVE13,signed_in,later,HOME,both,1,home,none,320
+SAVE14,signed_in,later,HOME,none,1,home,none,320
+SAVE15,signed_in,later,MEMORY,both,1,saved_detail,none,320
+SAVE16,signed_in,later,MEMORY,none,1,saved_detail,none,320

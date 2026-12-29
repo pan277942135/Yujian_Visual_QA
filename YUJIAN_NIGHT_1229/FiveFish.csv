@@ -1,0 +1,6 @@
+顺序,首轮尝试,匿名样本,历史定位线索,固定入口,本轮预期,首轮实到,首轮阶段原因,首轮外缘排除像素_只作诊断,复验焦点
+1,A01,图01,gui,拍照页相册,SWIM,PHOTO_FLEX,EXCLUDED_PIXELS,276,历史有尾点前游，查前游与尾摆均可见
+2,A02,图02,yellow,拍照页相册,SWIM,PHOTO_FLEX,EXCLUDED_PIXELS,89,历史无可靠尾尖也前游，聚光与运动分开
+3,A04,图04,held,拍照页相册,SWIM,PHOTO_FLEX,EXCLUDED_PIXELS,64,原鱼未决缺口 3 处，不以未决数拒绝，核可用鱼身
+4,A05,图05,wide,拍照页相册,SWIM,PHOTO_FLEX,EXCLUDED_PIXELS,11,原鱼未决缺口 2 处，查可疑外缘与可用支撑
+5,A12,图12,tall,拍照页相册,IN_PLACE,PHOTO_FLEX,EXCLUDED_PIXELS,34,历史头向含混，保留原姿，不能猜一端做头或退回原照
