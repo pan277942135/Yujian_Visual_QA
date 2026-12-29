@@ -5,11 +5,11 @@ on:
 permissions:
   contents: read
 jobs:
-  matched:
+  confirm_R3:
     strategy:
       fail-fast: false
       matrix:
-        version: [R1, R2, R3]
+        version: [photo, grid]
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     steps:
@@ -36,13 +36,14 @@ jobs:
           cache-disabled: true
       - working-directory: android
         run: |
-          case "${{ matrix.version }}" in
-            R1) echo 'Baseline' ;;
-            R2) git apply ../DETAIL_FIX_1229/R2.patch ;;
-            R3) git apply ../DETAIL_FIX_1229/detail.patch ;;
-          esac
+          git apply --check ../DETAIL_FIX_1229/detail.patch
+          git apply ../DETAIL_FIX_1229/detail.patch
           git diff --check
-          python3 ../DETAIL_FIX_1229/photo_fixture.py
+          if [[ "${{ matrix.version }}" == "photo" ]]; then
+            python3 ../DETAIL_FIX_1229/photo_fixture.py
+          else
+            cp ../DETAIL_FIX_1229/GridProbe.kt.txt ../DETAIL_FIX_1229/DetailWindowProbeTest.kt
+          fi
           bash ../DETAIL_FIX_1229/build.sh
           df -h .
           free -h
@@ -63,14 +64,14 @@ jobs:
           disable-animations: false
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -memory 4096 -feature -Vulkan
           emulator-boot-timeout: 600
-          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES bash ../DETAIL_FIX_1229/probe.sh ../proof
+          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES SET=${{ matrix.version }} bash ../DETAIL_FIX_1229/confirm.sh ../proof
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: AC1-${{ matrix.version }}-f177361
+          name: R3-${{ matrix.version }}-f177361
           path: |
-            proof/*.png
-            proof/*.tsv
-            proof/*.sha256
-            proof/config.txt
+            proof/**/*.png
+            proof/**/*.tsv
+            proof/**/*.sha256
+            proof/**/config.txt
           retention-days: 5

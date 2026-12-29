@@ -29,7 +29,13 @@ watch=$!
 here=$(cd "$(dirname "$0")" && pwd)
 python3 "$here/stream.py" "$result" &
 stream=$!
-for test in metrics story; do
+tests=(metrics story)
+count=9
+if [[ ${SET:-photo} == grid ]]; then
+  tests+=(draftAndFailure)
+  count=11
+fi
+for test in "${tests[@]}"; do
   echo "Testing $test"
   timeout 125 adb shell am instrument -w -r -e class "com.yujian.ai.ui.recorddetail.DetailWindowProbeTest#$test" "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result/$test.log"
   sleep 2
@@ -42,4 +48,5 @@ wait "$stream"
 set -e
 sudo dmesg --level=err,warn | grep -Ei "killed process|out of memory|no space|qemu" | tail -8 || true
 df -h .; free -h
-grep -Fq 'OK (1 test)' "$result/metrics.log" && grep -Fq 'OK (1 test)' "$result/story.log" && [[ $(find "$result" -name '*.png' | wc -l) == 9 ]]
+for test in "${tests[@]}"; do grep -Eq 'OK \(1 tests?\)' "$result/$test.log"; done
+[[ $(find "$result" -name '*.png' | wc -l) == "$count" ]]

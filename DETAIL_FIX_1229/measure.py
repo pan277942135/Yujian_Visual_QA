@@ -6,7 +6,7 @@ import hashlib,csv,sys,json,subprocess
 STATES="01_browse 02_edit 03_length 04_weight 05_done 06_story_auto 07_story_tap 08_story_text 09_story_back".split()
 def read(d):
  rows=[]
- for stem in STATES:
+ for stem in (STATES+(['10_changed','11_retained'] if (d/'10_changed.png').exists() else [])):
   t=d/(stem+'.tsv')
   shot=d/(stem+'.png')
   if not (t.exists() and shot.exists()):

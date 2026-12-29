@@ -249,12 +249,11 @@
                  "语音输入不可用，请手动填写",
 --- a/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordHeroCard.kt
 +++ b/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordHeroCard.kt
-@@ -879,31 +879,47 @@
- @Composable
+@@ -880,30 +880,46 @@
  internal fun FishRecordMetadata(record: RemoteCatch, heroWidthDp: Int, effectiveMetaAlpha: Float, onEdit: () -> Unit,
      editor: RecordEditor? = null,
-+    storyOnly: Boolean = false,
      onQuickEdit: (CatchEditTarget) -> Unit = { onEdit() },
++    storyOnly: Boolean = false,
  ) {
      val metadata = FishRecordDetailPresentation.heroMetadata(record)
      Column(Modifier.fillMaxWidth().alpha(effectiveMetaAlpha).padding(horizontal=24.dp)) {
