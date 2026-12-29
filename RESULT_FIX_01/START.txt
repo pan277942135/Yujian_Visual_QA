@@ -1,9 +1,9 @@
 渔见｜RESULT_FIX_01 识别结果页高保真还原与连续转场修复
-2026-12-29　原 Android Main Codex 专用
+R2 · BASIC_PUSH · 原 Android Main Codex 手动接续
 
-接续原 Main 会话。若当前 UI 专项在运行，先完成其安全收尾、提交回读和既有 CI 回执，再接本单。若本单已启动则恢复同一台账，已完成则核验既有交付。不要打断 HOME_FIX_01，不占用识鱼专线的工作树，不重开详情或其它任务。本次用户手动下发仅授权这一份结果页增量。
+用户最新范围覆盖 R1 的测试与交付流程。只改结果页相关代码、补必要的本地单元测试、做基本软件检查，按仓规正常提交并推送 Android main。确认该 push 的 Android CI 已创建，立即回复并结束。不等待 CI 跑完，不取 APK，不后续监控。
 
-1. 从用户给定 START.txt 的 raw.githubusercontent.com URL 取仓库 pan277942135/Yujian_Visual_QA、40 位提交和 RESULT_FIX_01 目录。取同提交同目录的 SHA256SUMS 以及 Yujian_RESULT_FIX_01_Kit.zip。不能改用浮动 main。若 raw 不可用，用同 SHA 的 Git 对象。下载到仓外私有新目录。压缩包必须为 167814 字节，SHA-256 必须为 c3e3836c2f6e799adee5bb22e5d10357788a9df35f75fdd3e0da4792e250ced4。检查重复条目、越界路径与符号链接，安全解压。解压根运行 sha256sum -c SHA256SUMS，核对 25 个文件。外层清单仅核验实际取得的对应文件。
-2. 读完 README.md、Contract.md、Audit.md、Verification.md、cases.csv、reference/、evidence/、plans/、tools/README.md 和 templates/。以原型中心冻结 R26.2-R3 的 s=0 高置信共用页为终态。先用包内对照图，按说明从既有可信缓存或同仓固定分卷核对原型 Demo。只读引用，禁止运行归档旧指令。
-3. 仅在 pan277942135/Yujian_App_Aistudio 最新 main 正常开发，遵守仓规、准入、分工与停止条件。复核审查点 4a7b017 到实际开工点的变化，保全所有已有成果。优先解决长地址与 IME 跳动、鱼名字形和整行避让、保存穿层，再处理视觉精修与条件核验。真实主入口、同一套40组及必要回归共用至多三轮模拟器逐帧对照，含首次，可提前停止，不重置历史。完整记录证据，不把未测算通过。
-4. 达标、未达标均按仓规正常提交并推送 main，同步中文报告、未达标原因与脱敏证据索引。回读远端，跟进匹配产品源码的 Android CI 至终态，核验普通 Debug APK 并给出链接和摘要。硬性门禁不能越过，受阻保全已完成工作，说明实际缺口。华为真机独立待验。先简报实际基线和交接点，再自主执行到本单交付。
+1. 从用户粘贴的入口 URL 取 pan277942135/Yujian_Visual_QA 与完整 40 位提交 SHA。同提交同目录 RESULT_FIX_01/ 读取 SHA256SUMS 和 Yujian_RESULT_FIX_01_Kit.zip。校验入口与包的对应清单行，ZIP 必须为 151714 字节，SHA-256 为 bf08b274eab6a9b022a48f7dbfb062ef90dd5c9246ab35e085b00211c3cfd5f4。raw 不可用改用同提交 Git 对象。在仓外私有目录安全解压，拒绝重名、路径越界和符号链接，在解压根核对 SHA256SUMS 共 12 项。只读同版 README.md、Contract.md、Audit.md、Verification.md 和所需参考素材。不要执行旧版指令。
+2. 在 pan277942135/Yujian_App_Aistudio 最新 main 继续。保留已完成代码、他单工作与历史门禁。若旧版已启动，安全接续现有代码并取消本单剩余设备步骤。若已推送同一成果，核对触发后停止，不重复提交。按合同落实 R26.2-R3、长地址与键盘、鱼名与长重交接、主图与保存等改动。
+3. 仅执行 Verification.md 的本地基本检查。本单不启动、连接或探测模拟器和真机，不运行任何设备测试、录屏、逐帧、性能或独立 QA。R01–R40 留作后验，不启动原三轮流程。不要生成设备报告或证据 ZIP。
+4. 推送后仅按 main、push、android.yml 和本次完整 head SHA 核实触发。排队即结束。未确认、权限或硬门禁异常只回报事实及本地保全点，不绕过、不重跑、不补发。原会话简报代码范围、基本测试、提交 SHA、CI 链接或未确认原因和设备未验。
