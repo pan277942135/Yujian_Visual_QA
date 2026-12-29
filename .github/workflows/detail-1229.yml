@@ -1,15 +1,15 @@
-name: Detail 1229 isolated API 36
+name: Detail 1229 ADB full-screen capture
 on:
   push:
     branches: ['qa/detail-1229-f177361']
 permissions:
   contents: read
 jobs:
-  confirm_R3:
+  host_capture:
     strategy:
       fail-fast: false
       matrix:
-        version: [photo, grid]
+        version: [R1, R2, R3]
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     steps:
@@ -36,14 +36,13 @@ jobs:
           cache-disabled: true
       - working-directory: android
         run: |
-          git apply --check ../DETAIL_FIX_1229/detail.patch
-          git apply ../DETAIL_FIX_1229/detail.patch
+          case "${{ matrix.version }}" in
+            R1) echo 'Baseline' ;;
+            R2) git apply ../DETAIL_FIX_1229/R2.patch ;;
+            R3) git apply ../DETAIL_FIX_1229/detail.patch ;;
+          esac
           git diff --check
-          if [[ "${{ matrix.version }}" == "photo" ]]; then
-            python3 ../DETAIL_FIX_1229/photo_fixture.py
-          else
-            cp ../DETAIL_FIX_1229/GridProbe.kt.txt ../DETAIL_FIX_1229/DetailWindowProbeTest.kt
-          fi
+          python3 ../DETAIL_FIX_1229/photo_fixture.py
           bash ../DETAIL_FIX_1229/build.sh
           df -h .
           free -h
@@ -53,8 +52,10 @@ jobs:
           df -h .
           free -h
       - uses: reactivecircus/android-emulator-runner@v2
+        id: capture
+        continue-on-error: true
         with:
-          api-level: 36
+          api-level: 35
           arch: x86_64
           target: google_apis
           profile: pixel_2
@@ -62,13 +63,30 @@ jobs:
           ram-size: 4096M
           disk-size: 4096M
           disable-animations: false
-          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -memory 4096 -feature -Vulkan
+          emulator-options: -no-snapshot -no-window -gpu software -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -memory 4096
           emulator-boot-timeout: 600
-          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES SET=${{ matrix.version }} bash ../DETAIL_FIX_1229/confirm.sh ../proof
+          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES API=35 SIZE=393x872 DENSITY=160 bash ../DETAIL_FIX_1229/probe.sh ../proof/api35
+      - name: Fallback API 36
+        if: steps.capture.outcome == 'failure'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          avd-name: confirm36
+          emulator-port: 5560
+          cores: 4
+          ram-size: 4096M
+          disk-size: 4096M
+          disable-animations: false
+          emulator-options: -no-snapshot -no-window -gpu swangle -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -memory 4096
+          emulator-boot-timeout: 600
+          script: cd android && ANDROID_SERIAL=emulator-5560 DISPOSABLE_DETAIL_AVD=YES API=36 SIZE=393x872 DENSITY=160 bash ../DETAIL_FIX_1229/probe.sh ../proof/api36
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: R3-${{ matrix.version }}-f177361
+          name: AC1-${{ matrix.version }}-headless
           path: |
             proof/**/*.png
             proof/**/*.tsv

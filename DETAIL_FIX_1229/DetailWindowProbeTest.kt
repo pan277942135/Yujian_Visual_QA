@@ -18,7 +18,7 @@ import java.io.File
 import org.junit.Rule
 import org.junit.Test
 
-// API 36 only. Mount the production page and editor. No account, network photo or camera.
+// API 35 and 36. Mount the production page and editor. No account, network photo or camera.
 class DetailWindowProbeTest {
     @get:Rule val ui = createAndroidComposeRule<ComponentActivity>()
     private val inst get() = InstrumentationRegistry.getInstrumentation()
@@ -75,10 +75,10 @@ class DetailWindowProbeTest {
                 f.appendText(listOf(k,b.left,b.top,b.right,b.bottom).joinToString("\t")+"\n")
             }
         }
-        val shot = checkNotNull(inst.uiAutomation.takeScreenshot())
-        File(out,name+".png").outputStream().use { check(shot.compress(Bitmap.CompressFormat.PNG,100,it)) }
-        shot.recycle()
-        android.util.Log.i("DetailEvidence",name+" "+state.joinToString(","))
+        val encoded = android.util.Base64.encodeToString(f.readBytes(),android.util.Base64.NO_WRAP)
+        inst.sendStatus(2, android.os.Bundle().apply { putString("detail_frame",name+"|"+encoded) })
+        // Keep the state stable for the ADB screenshot. Time is not used for performance claims.
+        SystemClock.sleep(2700)
     }
     @Test fun metrics() {
         mount()
@@ -100,7 +100,7 @@ class DetailWindowProbeTest {
         snap("07_story_tap")
         ui.onNodeWithTag("fish_record_story_input").performTextInput("QA 12")
         snap("08_story_text")
-        inst.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+        inst.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
         snap("09_story_back")
     }
 }
