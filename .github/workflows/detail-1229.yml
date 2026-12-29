@@ -1,0 +1,51 @@
+name: Detail 1229 isolated API 36
+on:
+  push:
+    branches: ['qa/detail-1229-f177361']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: DETAIL_FIX_1229
+      - uses: actions/checkout@v4
+        with:
+          repository: pan277942135/Yujian_App_Aistudio
+          ref: f177361236e1d5aef5ee0c42e2dcb2b6483ba168
+          path: android
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+          cache-disabled: true
+      - working-directory: android
+        run: bash ../DETAIL_FIX_1229/build.sh
+      - name: Allow the ephemeral runner to use its KVM device
+        run: sudo setfacl -m u:"$(id -un)":rw /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          disable-animations: false
+          emulator-options: -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
+          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES bash ../DETAIL_FIX_1229/probe.sh ../proof
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: R1-detail-component-f177361
+          path: |
+            proof/*.png
+            proof/*.tsv
+            proof/*.sha256
+            proof/config.txt
+          retention-days: 5
