@@ -1,0 +1,9 @@
+渔见｜UIUX_1229 品牌、启动与首次体验增量开发合同
+2026-12-29 · Android Main · BASIC_PUSH · 原 Codex 会话接续
+
+冻结范围为产品名「渔见」、Logo B「一眼映月」R1.4.1 双角取景、启动与两路首页 R2.2「星月同汇」、首次体验 OOB R2.3「第一次上鱼 · 鱼线与浮漂精细优化」。不下发其他专项。
+
+1. 从用户给出的入口 URL 取得 pan277942135/Yujian_Visual_QA 的完整提交 SHA。只取该提交 UIUX_1229/ 下的 SHA256SUMS 与 Yujian_UIUX_1229_Kit.zip。验证 START.txt 和 ZIP 对应的清单行。ZIP 为 5530652 字节，SHA-256 为 cbb4a9a5fb25c9b824fb798ac327e20f9f191a0ba828200278c02e23eaf2ea64。raw 不通时从同提交 Git 对象读取。仓外临时目录安全解压，拒绝重名、越界和符号链接。解压根 SHA256SUMS 含 67 项，执行 python3 tools/check.py。按 README.md、Contract.md、Audit.md、Resources.md、Verification.md 执行。Demos 和 MP4 同提交按需读取，不属于产品资源。
+2. 继续 pan277942135/Yujian_App_Aistudio 最新 main。开工、恢复及推送前重新 fetch 并核对实际主干。按现行仓规准入，运行 python3 <解压根>/tools/preflight.py <主仓目录>，按真实代码差异补齐。7c780fe 是审查快照，禁止回退或锁死主干。保留已经合入的首页、详情、正式识鱼、RESULT_FIX_01 及后续工作。不得改其他专项或覆盖他人改动。
+3. 只交付本单代码、必要的本地资源和相关基本单测。按 Verification.md 做主机侧基本检查。用户明确延期所有设备步骤，本单不启动、连接或探测模拟器和真机，不执行 ADB、设备测试、录屏、专项 QA，保留原历史状态和预算。
+4. 正常提交并 push Android main。按 android.yml、push、main 和完整推送 SHA 只确认 CI 创建，排队即结束。不得等待 CI、重跑、下载 APK、启动后续跟踪。已完整实现时不制造空提交。权限或硬门禁阻塞时保留进度并报告原因。回报实际基线、改动范围、本地基本检查、源码及推送 SHA、CI 链接或未确认原因与设备未验。
