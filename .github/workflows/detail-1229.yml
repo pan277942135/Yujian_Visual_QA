@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  recover_baseline:
+  retry_R2:
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     steps:
@@ -29,7 +29,11 @@ jobs:
           gradle-version: '9.3.1'
           cache-disabled: true
       - working-directory: android
-        run: bash ../DETAIL_FIX_1229/build.sh
+        run: |
+          git apply --check ../DETAIL_FIX_1229/detail.patch
+          git apply ../DETAIL_FIX_1229/detail.patch
+          git diff --check
+          bash ../DETAIL_FIX_1229/build.sh
       - name: Allow the ephemeral runner to use its KVM device
         run: |
           sudo setfacl -m u:"$(id -un)":rw /dev/kvm
@@ -50,7 +54,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: R1-repeat-detail-f177361
+          name: R2-repeat-detail-f177361
           path: |
             proof/*.png
             proof/*.tsv

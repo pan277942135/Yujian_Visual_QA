@@ -27,7 +27,7 @@ set +e
 here=$(cd "$(dirname "$0")" && pwd)
 python3 "$here/stream.py" "$result" &
 stream=$!
-for test in metrics story; do
+for test in story metrics; do
   echo "Testing $test"
   timeout 125 adb shell am instrument -w -r -e class "com.yujian.ai.ui.recorddetail.DetailWindowProbeTest#$test" "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result/$test.log"
   sleep 2
@@ -37,5 +37,6 @@ done
 touch "$result/.stop"
 wait "$stream"
 set -e
+sudo dmesg --level=err,warn | grep -Ei "killed process|out of memory|no space|qemu" | tail -8 || true
 df -h .; free -h
 grep -Fq 'OK (1 test)' "$result/metrics.log" && grep -Fq 'OK (1 test)' "$result/story.log" && [[ $(find "$result" -name '*.png' | wc -l) == 9 ]]
