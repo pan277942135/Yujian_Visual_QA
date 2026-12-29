@@ -1,97 +1,33 @@
-name: Detail 1229 R3 real input and motion capture
+name: Detail 1229 AC1 reference with measured keyboard height
 on:
   push:
     branches: ['qa/detail-1229-f177361']
 permissions:
   contents: read
 jobs:
-  host_capture:
-    strategy:
-      fail-fast: false
-      matrix:
-        version: [R3]
+  reference:
     runs-on: ubuntu-24.04
-    timeout-minutes: 38
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /DETAIL_FIX_1229/
+            /DETAIL_FIX_1229/matched.py
             /FLOW_R1/Yujian_FLOW_R1_Kit.zip
-      - uses: actions/checkout@v4
+      - run: |
+          echo '1a0a64388c410f76f7d79b615d143a3a474bc34c7957a99915b4c0cc5bd3ba08  FLOW_R1/Yujian_FLOW_R1_Kit.zip' | sha256sum -c -
+          unzip -o FLOW_R1/Yujian_FLOW_R1_Kit.zip reference/detail-AC1.html
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-list :lang=zh | grep "CJK" > /tmp/zh-fonts
+          python3 -m venv "$RUNNER_TEMP/refenv"
+          "$RUNNER_TEMP/refenv/bin/pip" install --disable-pip-version-check playwright==1.51.0
+          "$RUNNER_TEMP/refenv/bin/python" DETAIL_FIX_1229/matched.py reference/detail-AC1.html frames
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          repository: pan277942135/Yujian_App_Aistudio
-          ref: f177361236e1d5aef5ee0c42e2dcb2b6483ba168
-          path: android
-          persist-credentials: false
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.3.1'
-          cache-disabled: true
-      - working-directory: android
-        run: |
-          case "${{ matrix.version }}" in
-            R1) echo 'Baseline' ;;
-            R2) git apply ../DETAIL_FIX_1229/R2.patch ;;
-            R3) git apply ../DETAIL_FIX_1229/detail.patch ;;
-          esac
-          git diff --check
-          python3 ../DETAIL_FIX_1229/photo_fixture.py
-          cp ../DETAIL_FIX_1229/LiveProbe.kt.txt ../DETAIL_FIX_1229/DetailWindowProbeTest.kt
-          bash ../DETAIL_FIX_1229/build.sh
-          df -h .
-          free -h
-      - name: Allow the ephemeral runner to use its KVM device
-        run: |
-          sudo setfacl -m u:"$(id -un)":rw /dev/kvm
-          df -h .
-          free -h
-      - uses: reactivecircus/android-emulator-runner@v2
-        id: capture
-        continue-on-error: true
-        with:
-          api-level: 35
-          arch: x86_64
-          target: google_apis
-          profile: pixel_2
-          cores: 4
-          ram-size: 4096M
-          disk-size: 4096M
-          disable-animations: false
-          emulator-options: -no-snapshot -no-window -gpu software -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -memory 4096
-          emulator-boot-timeout: 600
-          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES API=35 SIZE=393x872 DENSITY=160 bash ../DETAIL_FIX_1229/live.sh ../proof/api35
-      - name: Fallback API 36
-        if: steps.capture.outcome == 'failure'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 36
-          arch: x86_64
-          target: google_apis
-          profile: pixel_2
-          avd-name: confirm36
-          emulator-port: 5560
-          cores: 4
-          ram-size: 4096M
-          disk-size: 4096M
-          disable-animations: false
-          emulator-options: -no-snapshot -no-window -gpu swangle -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -memory 4096
-          emulator-boot-timeout: 600
-          script: cd android && ANDROID_SERIAL=emulator-5560 DISPOSABLE_DETAIL_AVD=YES API=36 SIZE=393x872 DENSITY=160 bash ../DETAIL_FIX_1229/live.sh ../proof/api36
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: AC1-R3-live
-          path: |
-            proof/**/*.png
-            proof/**/*.tsv
-            proof/**/*.mp4
-            proof/**/*.sha256
-            proof/**/config.txt
+          name: AC1-IME-299
+          path: frames/
           retention-days: 5
