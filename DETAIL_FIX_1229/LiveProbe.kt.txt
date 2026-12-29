@@ -1,0 +1,115 @@
+package com.yujian.ai.ui.recorddetail
+
+import android.net.Uri
+import android.os.SystemClock
+import android.view.WindowInsets
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.mutableStateOf
+import androidx.activity.compose.setContent
+import androidx.core.view.WindowCompat
+import androidx.test.platform.app.InstrumentationRegistry
+import com.yujian.ai.catches.RemoteCatch
+import com.yujian.ai.ui.theme.YujianTheme
+import java.io.File
+import org.junit.Test
+
+// API 35 and 36. Mount the production page and editor. No account, network photo or camera.
+class DetailWindowProbeTest {
+    private lateinit var activity: ComponentActivity
+    private val inst get() = InstrumentationRegistry.getInstrumentation()
+    private fun mount() {
+        val intent = android.content.Intent(inst.targetContext,ComponentActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        activity = inst.startActivitySync(intent) as ComponentActivity
+        inst.runOnMainSync { WindowCompat.setDecorFitsSystemWindows(activity.window, false) }
+        val file = File(inst.targetContext.cacheDir, "ac1-probe.webp")
+        inst.context.assets.open("ac1-probe.webp").use { input ->
+            file.outputStream().use { stream -> input.copyTo(stream) }
+        }
+        val record = RemoteCatch(id="probe",imageUrl=Uri.fromFile(file).toString(),
+            speciesId="mandarin_fish",speciesName="鳜鱼",confidence=.96f,modelVersion="fixture",
+            capturedAt="2026-12-27T16:48:00+08:00",createdAt="2026-12-27T08:48:00Z",
+            lengthCm=21f,weightKg=1.6f,location="示例湖东岸")
+        val target = mutableStateOf<CatchEditTarget?>(null)
+        inst.runOnMainSync { activity.setContent {
+            YujianTheme {
+                FishRecordDetailScreen(
+                    ownerScope="guest:isolated-test",uiState=FishRecordDetailUiState.Success(record),
+                    imageUrlFor={ record.imageUrl },bsideUrlFor={ null },accessToken="",
+                    onBack={},onRetry={},onOpenFishGuide={},onShare={},onAddMedia={},
+                    onContinuePhoto={},onRecordVideo={},onGenerateMemory=null,onRefreshBsideStatus={true},
+                    onEditRecord={ target.value=CatchEditTarget.ALL },
+                    onQuickEdit={ _, t -> target.value=t },
+                    recordEditor=if (target.value==null) null else ({
+                        rememberRecordEditor(record=record,speciesCatalog=emptyList(),
+                            onDismiss={ target.value=null },onSave={ false },
+                            initialTarget=target.value ?: CatchEditTarget.ALL)
+                    }),
+                )
+            }
+        }
+        }
+        SystemClock.sleep(3200)
+    }
+    private fun mark(msg:String) {
+        inst.sendStatus(2, android.os.Bundle().apply { putString("live_detail",msg) })
+    }
+    private fun tap(x:Float,y:Float,tag:String) {
+        val start=SystemClock.uptimeMillis()
+        for (action in listOf(0,1)) {
+            val e=android.view.MotionEvent.obtain(start,SystemClock.uptimeMillis(),action,x,y,0)
+            e.source=android.view.InputDevice.SOURCE_TOUCHSCREEN
+            inst.sendPointerSync(e)
+            e.recycle()
+            if (action==0) SystemClock.sleep(72)
+        }
+        mark("event $tag $start " + SystemClock.uptimeMillis())
+    }
+    private fun probe() {
+        val t=SystemClock.uptimeMillis()
+        var last=""
+        var at850=false
+        while(SystemClock.uptimeMillis()-t < 3800) {
+            var state=""
+            inst.runOnMainSync {
+                val v=activity.window.decorView
+                val a=IntArray(2)
+                v.getLocationOnScreen(a)
+                val ime=checkNotNull(v.rootWindowInsets).getInsets(WindowInsets.Type.ime()).bottom
+                state="$ime "+a[1]+" "+v.scrollY+" "+v.hasWindowFocus()
+            }
+            val dt=SystemClock.uptimeMillis()-t
+            if (state!=last || !at850 && dt>=850) {
+                if (dt>=850) at850=true
+                mark("ime $dt $state")
+                last=state
+            }
+            SystemClock.sleep(40)
+        }
+        mark("settled " + (SystemClock.uptimeMillis()-t) + " " + last)
+        SystemClock.sleep(1800)
+    }
+    @Test fun story() {
+        mount()
+        mark("ready story")
+        SystemClock.sleep(2200)
+        tap(349f,512f,"note")
+        probe()
+        inst.runOnMainSync { activity.finish() }
+    }
+    @Test fun numeric() {
+        mount()
+        mark("ready numeric")
+        SystemClock.sleep(2200)
+        tap(315f,52f,"edit")
+        SystemClock.sleep(1800)
+        tap(90f,367f,"length")
+        SystemClock.sleep(2000)
+        tap(290f,363f,"weight")
+        SystemClock.sleep(1800)
+        tap(135f,150f,"photo")
+        SystemClock.sleep(1700)
+        mark("settled numeric")
+        SystemClock.sleep(1600)
+        inst.runOnMainSync { activity.finish() }
+    }
+}
