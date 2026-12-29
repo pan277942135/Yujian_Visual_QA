@@ -1,0 +1,52 @@
+{
+  "document": "CAPTURE_R27_AVD_5R",
+  "purpose": "仅提供计划参数。请使用原工作区完整稳定 ID 台账，不能把本文件直接交给检查器。",
+  "owner_instruction": "2026-12-29，识鱼开发完成后统一模拟器测试，包含前面两次，允许5轮。",
+  "initial_plan_fields": {
+    "task": "YUJIAN_FISH_RECOGNITION_FLOW",
+    "scope": "CAPTURE_R27_FIX_01 + CAPTURE_R27_CODE_62 + CAPTURE_R27_MOTION_R1 / joint Android emulator regression",
+    "max_rounds": 5,
+    "override_ref": "OWNER_20261229_CAPTURE_R27_AVD_5R"
+  },
+  "override_source": "本次用户消息中的“包括前面2次的，允许5轮”，按本次联合验收合计上限执行。保留私有原始指令引用。",
+  "counter": {
+    "initial_included": true,
+    "prior_same_scope_included": true,
+    "stop_on_pass": true,
+    "rerun_all_after_change": true,
+    "existing_rounds_do_not_reset": true,
+    "legacy_flow_r2_reopen": false
+  },
+  "inputs": [
+    {
+      "directory": "CAPTURE_R27_FIX_01",
+      "qa_commit": "aab7e3c4b0fa45de4a41539f47272777e25dd73c"
+    },
+    {
+      "directory": "CAPTURE_R27_CODE_62",
+      "qa_commit": "9cf234134a3b4f801663bffbe6de155913f78447"
+    },
+    {
+      "directory": "CAPTURE_R27_MOTION_R1",
+      "qa_commit": "3b5b145fb086424d483bb45856532cec77609523"
+    },
+    {
+      "directory": "CAPTURE_R27_BRANCH_01",
+      "qa_commit": "08d6f8c6c0482e568397a70236f1845e587272d6"
+    }
+  ],
+  "checks": {
+    "android_main_at_authoring": "a5d12b601ab0423c16f8074b7b7136d7572d5608",
+    "recognition_branch": "codex/fish-recognition-flow",
+    "branch_at_authoring": "4a7b017dfa321fa0b3ae64466c917004dfb9a9cf",
+    "policy_source": "harness/PHASE_TASK_STATE_MACHINE.yaml",
+    "evaluator": "scripts/check_functional_rounds.py",
+    "plan_must_include_actual_cases": true,
+    "existing_evidence_required_on_resume": true
+  },
+  "notes": [
+    "既有任务的已用次数及下层停止门禁在外层累计核对。原值不能清空，不能为了切换 N 回填旧轮摘要。",
+    "仅当真实范围本轮首次建账时使用 initial_plan_fields。已冻结台账需按仓规继承。",
+    "本文件没有用例结果、现场摘要或已获资源证明。"
+  ]
+}
