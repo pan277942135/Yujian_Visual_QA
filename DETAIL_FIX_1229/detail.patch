@@ -1,3 +1,358 @@
+--- a/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordEditSheet.kt
++++ b/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordEditSheet.kt
+@@ -6,6 +6,7 @@
+ import android.app.DatePickerDialog
+ import android.app.TimePickerDialog
+ import androidx.compose.foundation.background
++import androidx.compose.foundation.border
+ import androidx.compose.foundation.clickable
+ import androidx.compose.foundation.ExperimentalFoundationApi
+ import androidx.compose.foundation.layout.Arrangement
+@@ -14,6 +15,7 @@
+ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.heightIn
++import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.offset
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+@@ -64,7 +66,7 @@
+ import com.yujian.ai.ui.screens.RecognitionSpeciesSelectorScreen
+ import java.util.Calendar
+ import kotlinx.coroutines.launch
+-import androidx.compose.runtime.rememberCoroutineScope
++import androidx.compose.runtime.withFrameNanos
+ 
+ private const val ManualSpeciesId = "manual_unknown"
+ private const val ManualSpeciesName = "手动记录"
+@@ -97,6 +99,9 @@
+     val enabled: Boolean,
+     val choose: (CatchEditTarget) -> Unit,
+     val padOpen: Boolean,
++    val activeNumber: CatchEditTarget?,
++    val selectedNumber: Boolean,
++    val storyFocused: Boolean,
+     val hideInput: () -> Unit,
+     val pad: @Composable () -> Unit,
+     val note: @Composable () -> Unit,
+@@ -124,6 +129,8 @@
+     var speciesSelectorVisible by remember { mutableStateOf(false) }
+     var locationDialog by remember { mutableStateOf(false) }
+     var pad by remember(record.id) { mutableStateOf<CatchEditTarget?>(null) }
++    var replaceNumber by remember(record.id) { mutableStateOf(false) }
++    var storyFocused by remember(record.id) { mutableStateOf(false) }
+     var discardConfirm by remember { mutableStateOf(false) }
+     var voiceHint by remember { mutableStateOf(false) }
+     var saveError by remember { mutableStateOf<String?>(null) }
+@@ -145,6 +152,7 @@
+     }
+     fun selectPad(target: CatchEditTarget) {
+         if (pad == null) { focus.clearFocus(); keyboard?.hide() }
++        if (target != pad) replaceNumber = true
+         pad = target
+     }
+     val speciesOptions = remember(record.id, record.speciesId, record.speciesName, speciesCatalog) {
+@@ -214,7 +222,9 @@
+             initialTime.get(Calendar.YEAR),
+             initialTime.get(Calendar.MONTH),
+             initialTime.get(Calendar.DAY_OF_MONTH),
+-        ).show()
++        ).apply {
++            FishRecordEditTime.presentation(capturedAt)?.timeZoneLabel?.let { setTitle("钓获时间 · $it") }
++        }.show()
+     }
+ 
+     BackHandler(enabled = !speciesSelectorVisible && !discardConfirm && !locationDialog) {
+@@ -299,53 +309,38 @@
+         },
+         enabled = saveEnabled, choose = choose,
+         padOpen = pad != null,
++        activeNumber = pad, selectedNumber = replaceNumber, storyFocused = storyFocused,
+         hideInput = { pad = null; focus.clearFocus(); keyboard?.hide() },
+         length = length, weight = weight,
+         error = saveError ?: when {
++            lengthInvalid || weightInvalid -> if (lengthOverflow || weightOverflow) context.rfTitle(47) else context.rfTitle(42)
+             dateError -> context.rfTitle(43)
+             placeOverflow -> context.rfTitle(45)
+             else -> null
+         },
+         pad = {
+-            androidx.compose.animation.AnimatedVisibility(
+-                visible = pad != null,
+-                enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.tween(291)),
+-                exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.tween(291)),
+-            ) {
+-                val bring = remember { BringIntoViewRequester() }
+-                LaunchedEffect(pad) {
+-                    kotlinx.coroutines.delay(291)
+-                    bring.bringIntoView()
+-                }
+-                Column(Modifier.bringIntoViewRequester(bring)) {
+-                    TextButton(onClick = { pad = null }) {
+-                        Text(if (pad == CatchEditTarget.LENGTH) "长度 · 完成" else "重量 · 完成")
+-                    }
+-                    listOf("123", "456", "789", ".0⌫").forEach { row ->
+-                        Row {
+-                            row.forEach { digit ->
+-                                TextButton(modifier = Modifier.weight(1f), onClick = {
++            Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 7.dp),
++                verticalArrangement = Arrangement.spacedBy(6.dp)) {
++                listOf("123", "456", "789", ".0⌫").forEach { row ->
++                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
++                        row.forEach { digit ->
++                            Box(modifier = Modifier.weight(1f).height(48.dp)
++                                .clip(RoundedCornerShape(8.dp))
++                                .background(if (digit == '⌫') Color(0xFFC4D7D9) else Color.White)
++                                .clickable(role = Role.Button) {
+                                     when (pad) {
+-                                        CatchEditTarget.LENGTH -> length = DeltaEdit.digit(length, digit.toString())
+-                                        CatchEditTarget.WEIGHT -> weight = DeltaEdit.digit(weight, digit.toString())
++                                        CatchEditTarget.LENGTH -> length = DeltaEdit.digit(if (replaceNumber) "" else length, digit.toString())
++                                        CatchEditTarget.WEIGHT -> weight = DeltaEdit.digit(if (replaceNumber) "" else weight, digit.toString())
+                                         else -> Unit
+                                     }
+-                                }) { Text(digit.toString()) }
++                                    replaceNumber = false
++                                }, contentAlignment = Alignment.Center) {
++                                Text(digit.toString(), color = Color(0xFF112E34),fontSize = 22.sp)
+                             }
+                         }
+                     }
+                 }
+             }
+-            if (lengthInvalid || weightInvalid) {
+-                    Text(
+-                        if (lengthOverflow || weightOverflow) rfTitle(47) else rfTitle(42) + " · " + rfBody(42),
+-                        // Negative padding is illegal in Compose; offset achieves the same visual lift.
+-                        modifier = Modifier.padding(start = 2.dp).offset(y = (-4).dp),
+-                        style = YuJianTypography.caption.copy(fontSize = 11.5.sp, lineHeight = 15.sp),
+-                        color = FieldErrorColor,
+-                    )
+-                }
+-
+         },
+         note = {
+             LaunchedEffect(focusStory) {
+@@ -353,6 +348,10 @@
+             }
+             StoryEditor(
+                 requester = requester, value = story, voiceHint = voiceHint,
++                compact = pad != null, onFocused = { current ->
++                    storyFocused = current
++                    if (current) pad = null
++                },
+                 onShowVoiceHint = {
+                     pad = null
+                     if (!listening) {
+@@ -376,28 +375,44 @@
+     requester: FocusRequester,
+     value: String,
+     voiceHint: Boolean,
++    compact: Boolean,
++    onFocused: (Boolean) -> Unit,
+     onShowVoiceHint: () -> Unit,
+     onValueChange: (String) -> Unit,
+ ) {
+     val bringIntoViewRequester = remember { BringIntoViewRequester() }
+-    val scope = rememberCoroutineScope()
+-    Column(
+-        modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+-        verticalArrangement = Arrangement.spacedBy(8.dp),
+-    ) {
++    var focused by remember { mutableStateOf(false) }
++    val imePx = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current)
++    val writing = focused && imePx > 0
++    LaunchedEffect(focused, imePx) {
++        if (focused && imePx > 0) {
++            withFrameNanos { }
++            bringIntoViewRequester.bringIntoView()
++        }
++    }
++    Column(Modifier.fillMaxWidth()) {
++        if (compact) {
++            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable {
++                onFocused(true)
++                requester.requestFocus()
++            }, verticalAlignment = Alignment.CenterVertically) {
++                Text("鱼获手记", color = YuJianColors.DeepLakeBlue, fontSize = 14.sp)
++                Text(value.ifEmpty { "记录这一刻的感受…" }, maxLines = 1,
++                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
++                    modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
++                    color = YuJianColors.MistBlueGray, fontSize = 14.sp)
++                Icon(Icons.Rounded.Mic, "语音录入", tint = VoiceActionColor,
++                    modifier = Modifier.size(44.dp).clickable(onClick = onShowVoiceHint).padding(10.dp))
++            }
++        }
+         Row(
+-            modifier = Modifier.fillMaxWidth(),
++            modifier = Modifier.fillMaxWidth().then(if (compact) Modifier.height(0.dp) else Modifier),
+             verticalAlignment = Alignment.CenterVertically,
+         ) {
+             Text(
+                 "鱼获手记",
+                 modifier = Modifier.weight(1f),
+-                style = YuJianTypography.body.copy(
+-                    fontSize = 14.sp,
+-                    lineHeight = 20.sp,
+-                    fontWeight = FontWeight.Bold,
+-                    letterSpacing = 1.sp,
+-                ),
++                style = YuJianTypography.sectionTitle,
+                 color = YuJianColors.DeepLakeBlue,
+             )
+             Row(
+@@ -417,25 +432,28 @@
+                 )
+             }
+         }
++        Box(Modifier.fillMaxWidth().then(if (compact) Modifier.height(0.dp) else Modifier)) {
+         BasicTextField(
+             value = value,
+             onValueChange = onValueChange,
+             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                 .focusRequester(requester)
+-                .clip(RoundedCornerShape(10.dp))
+-                .background(Color(0x80FFFFFF))
++                .clip(RoundedCornerShape(16.dp))
++                .background(if (writing) Color(0xE6F3FFFE) else Color(0x80FFFFFF))
++                .border(1.dp, if (writing) Color(0xFF007971) else Color.White, RoundedCornerShape(16.dp))
+                 .bringIntoViewRequester(bringIntoViewRequester)
+                 .onFocusChanged { focus ->
+-                    if (focus.isFocused) scope.launch { bringIntoViewRequester.bringIntoView() }
++                    focused = focus.isFocused
++                    onFocused(focus.isFocused)
+                 }
+-                .padding(horizontal = 14.dp, vertical = 10.dp)
++                .padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 24.dp)
+                 .testTag("fish_record_story_input"),
+             textStyle = YuJianTypography.body.copy(fontSize = 13.5.sp, lineHeight = 22.sp, color = YuJianColors.DeepLakeBlue),
+             cursorBrush = SolidColor(YuJianColors.DeepLakeBlue),
+             keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Default),
+-            minLines = 2,
++            minLines = 2, maxLines = 5,
+             decorationBox = { innerTextField ->
+-                Box(Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
++                Box(Modifier.fillMaxWidth().heightIn(min = if (writing) 66.dp else 82.dp)) {
+                     if (value.isEmpty()) {
+                         Text(
+                             "记录这一刻的感受…",
+@@ -447,6 +465,10 @@
+                 }
+             },
+         )
++        if (!compact) Text(value.codePointCount(0,value.length).toString()+" / 300",
++            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 14.dp,bottom = 5.dp),
++            color = Color(0xFF517776), fontSize = 12.sp)
++        }
+         if (voiceHint) {
+             Text(
+                 "语音输入不可用，请手动填写",
+--- a/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordHeroCard.kt
++++ b/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordHeroCard.kt
+@@ -879,31 +879,47 @@
+ @Composable
+ internal fun FishRecordMetadata(record: RemoteCatch, heroWidthDp: Int, effectiveMetaAlpha: Float, onEdit: () -> Unit,
+     editor: RecordEditor? = null,
++    storyOnly: Boolean = false,
+     onQuickEdit: (CatchEditTarget) -> Unit = { onEdit() },
+ ) {
+     val metadata = FishRecordDetailPresentation.heroMetadata(record)
+     Column(Modifier.fillMaxWidth().alpha(effectiveMetaAlpha).padding(horizontal=24.dp)) {
+-        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
++        val editing = editor != null
++        val numbers = editor?.padOpen == true
++        Row(Modifier.fillMaxWidth().heightIn(min = when {
++            storyOnly -> 56.dp
++            numbers -> 60.dp
++            else -> 70.dp
++        }),verticalAlignment=Alignment.CenterVertically) {
+             Box(Modifier.weight(1f)) {
+                 InkSpeciesTitle(
+                     text=metadata.speciesName,
+-                    height=42.dp,
++                    height=if (numbers || storyOnly) 34.dp else 42.dp,
+                     maxWidthDp=(heroWidthDp-140).coerceAtLeast(100).toFloat(),
+                 )
+             }
+             HeroEditPill(onClick={ onQuickEdit(CatchEditTarget.SPECIES) },onMedia=false)
+         }
++        if (storyOnly) return@Column
+         @Composable fun metricCell(value: String?, title: String, m: Modifier, target: CatchEditTarget) {
++            val active = editor?.activeNumber == target
++            val radius = RoundedCornerShape(14.dp)
++            val surface = if (!editing) Modifier else Modifier
++                .background(Color(if (active) 0xBBF7FFFC else 0x4DFFFFFF), radius)
++                .border(1.dp,if (active) Color(0xFF007971) else Color.White,radius)
+             Column(
+                 m.minimumInteractiveComponentSize()
+-                    .heightIn(min = 56.dp)
+-                    .clip(RoundedCornerShape(8.dp))
++                    .heightIn(min = if (editing) 78.dp else 72.dp)
++                    .clip(radius).then(surface)
+                     .clickable(role = Role.Button, onClickLabel = "编辑$title") { onQuickEdit(target) }
+-                    .padding(vertical = 8.dp),
+-                verticalArrangement = Arrangement.spacedBy(2.dp),
++                    .padding(horizontal = if (editing) 10.dp else 0.dp, vertical = 8.dp),
++                verticalArrangement = Arrangement.spacedBy(2.dp,Alignment.CenterVertically),
+             ) {
++                if (editing) Text(title, color = Color(0xFF285B60), fontSize = 13.sp, maxLines = 1)
+                 val display = when {
+                 editor == null -> value
++                (!active || editor.selectedNumber) && target == CatchEditTarget.LENGTH && editor.length == record.lengthCm?.toString() -> value
++                (!active || editor.selectedNumber) && target == CatchEditTarget.WEIGHT && editor.weight == record.weightKg?.toString() -> value
+                 target == CatchEditTarget.LENGTH -> editor.length.takeIf { it.isNotBlank() }?.plus(" cm")
+                 else -> editor.weight.takeIf { it.isNotBlank() }?.plus(" kg")
+             }
+@@ -920,10 +936,12 @@
+                 (((heroWidthDp - 49f) / 2f - 12f).dp.toPx())
+             }
+             val fit = com.yujian.ai.ui.recognition.v3.FlowR2VisualClearance.fit(room, width.toFloat())
+-            Text(text, style = base.copy(fontSize = base.fontSize * fit),
++            Text(text, modifier = if (active && editor?.selectedNumber == true)
++                Modifier.background(Color(0x6687E6D3),RoundedCornerShape(4.dp)) else Modifier,
++                style = base.copy(fontSize = base.fontSize * fit),
+                 color = if (display == null) Color(0xFF54787C) else Color(0xFF064950),
+                 maxLines = 1, softWrap = false)
+-                Text(title, color = Color(0xFF375D61), fontSize = 12.sp, maxLines = 1)
++                if (!editing) Text(title, color = Color(0xFF375D61), fontSize = 12.sp, maxLines = 1)
+             }
+         }
+         @Composable fun labelTopCell(value: String?, title: String, m: Modifier, target: CatchEditTarget, testTag: String, maxLines: Int = 2) {
+@@ -969,7 +987,24 @@
+                 CatchEditTarget.WEIGHT,
+             )
+         }
+-        editor?.pad?.invoke()
++        if (editing) {
++            @Composable fun editRow(tag: String, caption: String, value: String?, target: CatchEditTarget) {
++                Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0x24227877)))
++                Row(Modifier.fillMaxWidth().heightIn(min = if (numbers) 47.dp else 54.dp)
++                    .clickable(role=Role.Button) { onQuickEdit(target) }.testTag(tag),
++                    verticalAlignment=Alignment.CenterVertically) {
++                    Text(caption, color = Color(0xFF285B60), fontSize = 14.sp)
++                    Text(value?.takeIf { it.isNotBlank() } ?: "待补充",
++                        Modifier.weight(1f).padding(horizontal = 8.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End,
++                        fontSize = 14.sp, maxLines=1, overflow = TextOverflow.Ellipsis, color = Color(0xFF064950))
++                    Text("›", color=Color(0xFF285B60), fontSize=20.sp)
++                }
++            }
++            editRow("detail_time_cell","钓获时间",FishRecordEditTime.presentation(record.capturedAt)?.dateTime
++                ?: FishRecordDetailPresentation.capturedAt(record), CatchEditTarget.TIME)
++            editRow("detail_location_cell","钓获地点",metadata.location, CatchEditTarget.LOCATION)
++            return@Column
++        }
+         Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0x24227877)))
+         Row(
+             Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+@@ -986,7 +1021,7 @@
+             Box(Modifier.width(1.dp).fillMaxHeight().padding(vertical = 10.dp).background(Color(0x24227877)))
+             labelTopCell(
+                 FishRecordEditTime.presentation(record.capturedAt)?.let {
+-                    if (editor == null) it.dateTime else it.dateTime + "\n" + it.timeZoneLabel
++                    it.dateTime
+                 } ?: FishRecordDetailPresentation.capturedAt(record),
+                 com.yujian.ai.ui.recognition.v3.ResultSurfaceInfoPolicy.LABEL_TIME,
+                 Modifier.weight(1f).padding(start = 12.dp),
 --- a/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordDetailScreen.kt
 +++ b/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordDetailScreen.kt
 @@ -8,7 +8,18 @@
@@ -41,7 +396,7 @@
 -                    WindowInsets.imeAnimationSource.getBottom(density),
 -                    WindowInsets.imeAnimationTarget.getBottom(density))
 -                val photoScale = minOf(padScale, keyboardScale)
-+                val dockPx = with(density) { 248.dp.roundToPx() }
++                val dockPx = with(density) { 224.dp.roundToPx() }
 +                val dockVisiblePx = (dockPx * dockTravel).roundToInt()
 +                val blockedPx = maxOf(systemBottom, detailImeBottomPx, navBottom + dockVisiblePx)
 +                val blocked = with(density) { blockedPx.toDp() }
@@ -118,7 +473,7 @@
                      val heroHeightDp = with(density) { detailDisplayPlan.heroRect.height.toDp() }
                      val contentPlaceables = subcompose("detail_content") {
                          Box(Modifier.fillMaxSize()) {
-@@ -887,22 +932,44 @@
+@@ -887,26 +932,49 @@
                                      .widthIn(max = FishRecordDetailGeometryResolver.MAX_CONTENT_WIDTH_DP.dp)
                                      .fillMaxWidth()
                                      .align(Alignment.TopCenter)
@@ -131,7 +486,8 @@
 -                                    bottom = geometry.bottomContentPaddingDp.dp + safeInsets.bottom,
 +                                    bottom = geometry.bottomContentPaddingDp.dp,
                                  ),
-                                 verticalArrangement = Arrangement.spacedBy(geometry.sectionGapDp.dp),
+-                                verticalArrangement = Arrangement.spacedBy(geometry.sectionGapDp.dp),
++                                verticalArrangement = Arrangement.spacedBy(if (editor != null) 2.dp else geometry.sectionGapDp.dp),
                              ) {
                                  item(key = "hero") {
 -                                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -169,7 +525,12 @@
                                      ) {
                                          FishRecordMetadata(
                                              editor?.preview ?: record, fullWidth, metaAlpha, { onEditRecord(record) },
-@@ -921,7 +988,7 @@
+                                             editor = editor,
++                                            storyOnly = editor?.storyFocused == true && detailImeBottomPx > navBottom,
+                                             onQuickEdit = { target ->
+                                                 if (!flipMoving && !activeTransition) {
+                                                     if (editor == null) onQuickEdit(record, target) else editor.choose(target)
+@@ -921,7 +989,7 @@
                                              .graphicsLayer {
                                                  alpha = noteAlpha
                                                  translationY = (1f - noteAlpha) * noteRisePx
@@ -178,21 +539,43 @@
                                      ) {
                                          if (editor != null) Column { editor.note() }
                                          else AboutCatchSection(
-@@ -972,6 +1039,13 @@
-                         showingBside = true
-                     },Modifier.align(androidx.compose.ui.Alignment.TopCenter).padding(top=88.dp,start=16.dp,end=16.dp))
-                 }
+@@ -964,7 +1032,14 @@
+                                 editor==null && !showOriginalViewer && pageResumed && !activeTransition &&
+                                     !suppressHeroPhoto && !returningFromBside && heroVisible && !bsideUnavailable,
+                                 detailHeroBoundsRoot,detailRootRect,detailDisplayPlan,toggleFace,{ openViewer?.invoke() })
+-                            Box(modifier = Modifier.alpha(if (activeTransition) FishFilmMotion.smoothstep(149f, 351f, tProgress * CatchDetailTransitionTimings.OPEN_TOTAL_MS) else 1f).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(androidx.compose.ui.graphics.Color(if (PageMatte.enabled) 0x82052D38 else 0xA6E8FFFD), androidx.compose.ui.graphics.Color.Transparent)))) {
 +                if (editor != null && dockTravel > 0f && detailImeBottomPx <= navBottom) {
 +                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding()
-+                        .offset(y = 248.dp * (1f - dockTravel)).height(248.dp)
++                        .offset(y = 224.dp * (1f - dockTravel)).height(224.dp)
 +                        .background(Color(0xFFE2EEEE)).testTag("detail_numeric_dock")) {
 +                        editor.pad()
 +                    }
 +                }
-                 FishRecordDetailTopBar(
-                                     onBack = editor?.close ?: handleBack,
-                                     editor = editor,
-@@ -1129,7 +1203,9 @@
++                            Box(modifier = Modifier.alpha(if (activeTransition) FishFilmMotion.smoothstep(149f, 351f, tProgress * CatchDetailTransitionTimings.OPEN_TOTAL_MS) else 1f)) {
+                                 if (bsideUnavailable && master == null && record.bsideStatus == BsideStatus.READY &&
+                     !bsideUrl.isNullOrBlank() && editor == null && !activeTransition) {
+                     RfBar(rfTitle(160),rfAction(160),{
+@@ -1096,7 +1171,7 @@
+ private fun AboutCatchSection(story: String?, onEdit: () -> Unit) {
+     Column(Modifier.fillMaxWidth()) {
+         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+-            Text("鱼获手记", modifier = Modifier.weight(1f), style = YuJianTypography.sectionTitle)
++            Text("鱼获手记", modifier = Modifier.weight(1f), style = YuJianTypography.sectionTitle.copy(fontSize = 18.sp))
+             YuJianIconAction(
+                 icon = Icons.Rounded.Edit,
+                 contentDescription = "编辑手记",
+@@ -1107,8 +1182,8 @@
+         }
+         Text(
+             text = story ?: "记录这一刻的感受…",
+-            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+-                .background(Color(0x80FFFFFF), RoundedCornerShape(10.dp))
++            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
++                .background(Color(0x80FFFFFF), RoundedCornerShape(12.dp))
+                 .clickable(onClick = onEdit).padding(horizontal = 14.dp, vertical = 10.dp),
+             style = YuJianTypography.body.copy(fontSize = 14.sp, lineHeight = 22.sp),
+             color = if (story == null) YuJianColors.MistBlueGray else YuJianColors.DeepInk,
+@@ -1129,14 +1204,16 @@
      onEdit: () -> Unit,
  ) {
      var menu by remember(recordId) { mutableStateOf(false) }
@@ -203,7 +586,16 @@
          Row(
              Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 6.dp),
              verticalAlignment = Alignment.CenterVertically,
-@@ -1145,7 +1221,8 @@
+         ) {
+             if (editor != null) {
+-                TextButton(onClick = onBack, modifier = Modifier.testTag("fish_record_cancel_button")) {
+-                    Text("取消", color = Color.White)
++                TextButton(onClick = onBack, modifier = Modifier.width(88.dp).testTag("fish_record_cancel_button")) {
++                    Text("取消", color = Color.White, maxLines = 1)
+                 }
+             } else {
+                 androidx.compose.material3.IconButton(onClick = onBack) {
+@@ -1145,12 +1222,15 @@
                  }
              }
              Text(if (editor != null) "编辑鱼获" else "鱼获详情",
@@ -213,7 +605,16 @@
                  modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
              if (editor != null) {
                  TextButton(onClick = editor.save, enabled = editor.enabled,
-@@ -1166,8 +1243,8 @@
+-                    modifier = Modifier.testTag("fish_record_save_button")) {
+-                    Text("保存", color = Color.White.copy(alpha = if (editor.enabled) 1f else .5f))
++                    modifier = Modifier.width(88.dp).testTag("fish_record_save_button")) {
++                    Text("保存", color = Color(0xFF064950).copy(alpha = if (editor.enabled) 1f else .5f),
++                        maxLines = 1, modifier = Modifier.background(Color(0xFFFFE9AF), RoundedCornerShape(20.dp))
++                            .padding(horizontal = 12.dp, vertical = 7.dp), fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                 }
+             } else {
+                 if (onToggle != null) HeroFlipPill(
+@@ -1166,8 +1246,8 @@
                          modifier = Modifier.testTag("detail_more_button")) {
                          Box(Modifier.size(32.dp).background(androidx.compose.ui.graphics.Color(0x74051E2C),
                              androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
@@ -224,192 +625,3 @@
                          }
                      }
                      androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false },
---- a/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordHeroCard.kt
-+++ b/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordHeroCard.kt
-@@ -904,6 +904,8 @@
-             ) {
-                 val display = when {
-                 editor == null -> value
-+                target == CatchEditTarget.LENGTH && editor.length == record.lengthCm?.toString() -> value
-+                target == CatchEditTarget.WEIGHT && editor.weight == record.weightKg?.toString() -> value
-                 target == CatchEditTarget.LENGTH -> editor.length.takeIf { it.isNotBlank() }?.plus(" cm")
-                 else -> editor.weight.takeIf { it.isNotBlank() }?.plus(" kg")
-             }
-@@ -969,7 +971,6 @@
-                 CatchEditTarget.WEIGHT,
-             )
-         }
--        editor?.pad?.invoke()
-         Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0x24227877)))
-         Row(
-             Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min),
-@@ -986,7 +987,7 @@
-             Box(Modifier.width(1.dp).fillMaxHeight().padding(vertical = 10.dp).background(Color(0x24227877)))
-             labelTopCell(
-                 FishRecordEditTime.presentation(record.capturedAt)?.let {
--                    if (editor == null) it.dateTime else it.dateTime + "\n" + it.timeZoneLabel
-+                    it.dateTime
-                 } ?: FishRecordDetailPresentation.capturedAt(record),
-                 com.yujian.ai.ui.recognition.v3.ResultSurfaceInfoPolicy.LABEL_TIME,
-                 Modifier.weight(1f).padding(start = 12.dp),
---- a/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordEditSheet.kt
-+++ b/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordEditSheet.kt
-@@ -14,6 +14,7 @@
- import androidx.compose.foundation.layout.Row
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.heightIn
-+import androidx.compose.foundation.layout.height
- import androidx.compose.foundation.layout.offset
- import androidx.compose.foundation.layout.padding
- import androidx.compose.foundation.layout.size
-@@ -64,7 +65,7 @@
- import com.yujian.ai.ui.screens.RecognitionSpeciesSelectorScreen
- import java.util.Calendar
- import kotlinx.coroutines.launch
--import androidx.compose.runtime.rememberCoroutineScope
-+import androidx.compose.runtime.withFrameNanos
- 
- private const val ManualSpeciesId = "manual_unknown"
- private const val ManualSpeciesName = "手动记录"
-@@ -214,7 +215,9 @@
-             initialTime.get(Calendar.YEAR),
-             initialTime.get(Calendar.MONTH),
-             initialTime.get(Calendar.DAY_OF_MONTH),
--        ).show()
-+        ).apply {
-+            FishRecordEditTime.presentation(capturedAt)?.timeZoneLabel?.let { setTitle("钓获时间 · $it") }
-+        }.show()
-     }
- 
-     BackHandler(enabled = !speciesSelectorVisible && !discardConfirm && !locationDialog) {
-@@ -302,50 +305,38 @@
-         hideInput = { pad = null; focus.clearFocus(); keyboard?.hide() },
-         length = length, weight = weight,
-         error = saveError ?: when {
-+            lengthInvalid || weightInvalid -> if (lengthOverflow || weightOverflow) context.rfTitle(47) else context.rfTitle(42)
-             dateError -> context.rfTitle(43)
-             placeOverflow -> context.rfTitle(45)
-             else -> null
-         },
-         pad = {
--            androidx.compose.animation.AnimatedVisibility(
--                visible = pad != null,
--                enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.tween(291)),
--                exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.tween(291)),
--            ) {
--                val bring = remember { BringIntoViewRequester() }
--                LaunchedEffect(pad) {
--                    kotlinx.coroutines.delay(291)
--                    bring.bringIntoView()
-+            Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp),
-+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
-+                Box(Modifier.fillMaxWidth().height(36.dp)
-+                    .clickable(role = Role.Button) { pad = null },contentAlignment = Alignment.CenterEnd) {
-+                    Text(if (pad == CatchEditTarget.LENGTH) "长度 · 完成" else "重量 · 完成",
-+                        color = VoiceActionColor, fontSize = 14.sp, modifier = Modifier.padding(end = 12.dp))
-                 }
--                Column(Modifier.bringIntoViewRequester(bring)) {
--                    TextButton(onClick = { pad = null }) {
--                        Text(if (pad == CatchEditTarget.LENGTH) "长度 · 完成" else "重量 · 完成")
--                    }
--                    listOf("123", "456", "789", ".0⌫").forEach { row ->
--                        Row {
--                            row.forEach { digit ->
--                                TextButton(modifier = Modifier.weight(1f), onClick = {
-+                listOf("123", "456", "789", ".0⌫").forEach { row ->
-+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-+                        row.forEach { digit ->
-+                            Box(modifier = Modifier.weight(1f).height(48.dp)
-+                                .clip(RoundedCornerShape(8.dp))
-+                                .background(if (digit == '⌫') Color(0xFFC4D7D9) else Color.White)
-+                                .clickable(role = Role.Button) {
-                                     when (pad) {
-                                         CatchEditTarget.LENGTH -> length = DeltaEdit.digit(length, digit.toString())
-                                         CatchEditTarget.WEIGHT -> weight = DeltaEdit.digit(weight, digit.toString())
-                                         else -> Unit
-                                     }
--                                }) { Text(digit.toString()) }
-+                                }, contentAlignment = Alignment.Center) {
-+                                Text(digit.toString(), color = Color(0xFF112E34),fontSize = 22.sp)
-                             }
-                         }
-                     }
-                 }
-             }
--            if (lengthInvalid || weightInvalid) {
--                    Text(
--                        if (lengthOverflow || weightOverflow) rfTitle(47) else rfTitle(42) + " · " + rfBody(42),
--                        // Negative padding is illegal in Compose; offset achieves the same visual lift.
--                        modifier = Modifier.padding(start = 2.dp).offset(y = (-4).dp),
--                        style = YuJianTypography.caption.copy(fontSize = 11.5.sp, lineHeight = 15.sp),
--                        color = FieldErrorColor,
--                    )
--                }
--
-         },
-         note = {
-             LaunchedEffect(focusStory) {
-@@ -353,6 +344,7 @@
-             }
-             StoryEditor(
-                 requester = requester, value = story, voiceHint = voiceHint,
-+                onFocused = { pad = null },
-                 onShowVoiceHint = {
-                     pad = null
-                     if (!listening) {
-@@ -376,11 +368,19 @@
-     requester: FocusRequester,
-     value: String,
-     voiceHint: Boolean,
-+    onFocused: () -> Unit,
-     onShowVoiceHint: () -> Unit,
-     onValueChange: (String) -> Unit,
- ) {
-     val bringIntoViewRequester = remember { BringIntoViewRequester() }
--    val scope = rememberCoroutineScope()
-+    var focused by remember { mutableStateOf(false) }
-+    val imePx = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current)
-+    LaunchedEffect(focused, imePx) {
-+        if (focused && imePx > 0) {
-+            withFrameNanos { }
-+            bringIntoViewRequester.bringIntoView()
-+        }
-+    }
-     Column(
-         modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
-         verticalArrangement = Arrangement.spacedBy(8.dp),
-@@ -392,12 +392,7 @@
-             Text(
-                 "鱼获手记",
-                 modifier = Modifier.weight(1f),
--                style = YuJianTypography.body.copy(
--                    fontSize = 14.sp,
--                    lineHeight = 20.sp,
--                    fontWeight = FontWeight.Bold,
--                    letterSpacing = 1.sp,
--                ),
-+                style = YuJianTypography.sectionTitle,
-                 color = YuJianColors.DeepLakeBlue,
-             )
-             Row(
-@@ -426,16 +421,17 @@
-                 .background(Color(0x80FFFFFF))
-                 .bringIntoViewRequester(bringIntoViewRequester)
-                 .onFocusChanged { focus ->
--                    if (focus.isFocused) scope.launch { bringIntoViewRequester.bringIntoView() }
-+                    focused = focus.isFocused
-+                    if (focus.isFocused) onFocused()
-                 }
-                 .padding(horizontal = 14.dp, vertical = 10.dp)
-                 .testTag("fish_record_story_input"),
-             textStyle = YuJianTypography.body.copy(fontSize = 13.5.sp, lineHeight = 22.sp, color = YuJianColors.DeepLakeBlue),
-             cursorBrush = SolidColor(YuJianColors.DeepLakeBlue),
-             keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Default),
--            minLines = 2,
-+            minLines = 2, maxLines = 5,
-             decorationBox = { innerTextField ->
--                Box(Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-+                Box(Modifier.fillMaxWidth().heightIn(min = 96.dp)) {
-                     if (value.isEmpty()) {
-                         Text(
-                             "记录这一刻的感受…",

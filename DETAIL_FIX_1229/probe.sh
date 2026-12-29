@@ -24,16 +24,19 @@ adb install -t "$apk/androidTest/debug/app-debug-androidTest.apk"
 sha256sum "$apk/debug/app-debug.apk" "$apk/androidTest/debug/app-debug-androidTest.apk" > "$result/build.sha256"
 adb shell 'wm size; wm density; settings get system font_scale; getprop ro.build.version.sdk; settings get secure default_input_method' > "$result/config.txt"
 set +e
+(for i in $(seq 1 48); do echo "MEMORY sample $i"; free -m | head -2; df -h . | tail -1; sleep 6; done) &
+watch=$!
 here=$(cd "$(dirname "$0")" && pwd)
 python3 "$here/stream.py" "$result" &
 stream=$!
-for test in story metrics; do
+for test in metrics story; do
   echo "Testing $test"
   timeout 125 adb shell am instrument -w -r -e class "com.yujian.ai.ui.recorddetail.DetailWindowProbeTest#$test" "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result/$test.log"
   sleep 2
   adb get-state || break
   adb shell am force-stop "$app"
 done
+kill "$watch" || true
 touch "$result/.stop"
 wait "$stream"
 set -e

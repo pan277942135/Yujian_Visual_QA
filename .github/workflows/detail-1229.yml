@@ -5,7 +5,11 @@ on:
 permissions:
   contents: read
 jobs:
-  retry_R2:
+  matched:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [R1, R2, R3]
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     steps:
@@ -13,7 +17,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /DETAIL_FIX_1229/
+          sparse-checkout: |
+            /DETAIL_FIX_1229/
+            /FLOW_R1/Yujian_FLOW_R1_Kit.zip
       - uses: actions/checkout@v4
         with:
           repository: pan277942135/Yujian_App_Aistudio
@@ -30,10 +36,16 @@ jobs:
           cache-disabled: true
       - working-directory: android
         run: |
-          git apply --check ../DETAIL_FIX_1229/detail.patch
-          git apply ../DETAIL_FIX_1229/detail.patch
+          case "${{ matrix.version }}" in
+            R1) echo 'Baseline' ;;
+            R2) git apply ../DETAIL_FIX_1229/R2.patch ;;
+            R3) git apply ../DETAIL_FIX_1229/detail.patch ;;
+          esac
           git diff --check
+          python3 ../DETAIL_FIX_1229/photo_fixture.py
           bash ../DETAIL_FIX_1229/build.sh
+          df -h .
+          free -h
       - name: Allow the ephemeral runner to use its KVM device
         run: |
           sudo setfacl -m u:"$(id -un)":rw /dev/kvm
@@ -50,11 +62,12 @@ jobs:
           disk-size: 4096M
           disable-animations: false
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -memory 4096 -feature -Vulkan
+          emulator-boot-timeout: 600
           script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES bash ../DETAIL_FIX_1229/probe.sh ../proof
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: R2-repeat-detail-f177361
+          name: AC1-${{ matrix.version }}-f177361
           path: |
             proof/*.png
             proof/*.tsv

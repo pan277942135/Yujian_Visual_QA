@@ -25,21 +25,14 @@ class DetailWindowProbeTest {
     private val out get() = File(inst.targetContext.filesDir, "detail_probe").apply { mkdirs() }
     private fun mount() {
         ui.runOnUiThread { WindowCompat.setDecorFitsSystemWindows(ui.activity.window, false) }
-        val file = File(inst.targetContext.cacheDir, "probe.jpg")
-        val bmp = Bitmap.createBitmap(1200, 1152, Bitmap.Config.ARGB_8888)
-        val c = Canvas(bmp)
-        c.drawColor(0xff165974.toInt())
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.color = 0xff82d7cc.toInt()
-        for (i in 0..10) c.drawRect(i*119f,0f,i*119f+7,1152f,paint)
-        paint.color = 0xffffb842.toInt()
-        c.drawOval(35f,382f,1165f,742f,paint)
-        file.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG,96,it) }
-        bmp.recycle()
+        val file = File(inst.targetContext.cacheDir, "ac1-probe.webp")
+        inst.context.assets.open("ac1-probe.webp").use { input ->
+            file.outputStream().use { stream -> input.copyTo(stream) }
+        }
         val record = RemoteCatch(id="probe",imageUrl=Uri.fromFile(file).toString(),
-            speciesId="grass_carp",speciesName="草鱼",confidence=.96f,modelVersion="fixture",
-            capturedAt="2026-09-25T13:07:00+08:00",createdAt="2026-09-25T05:07:00Z",
-            lengthCm=12f,weightKg=1.3f,location="")
+            speciesId="mandarin_fish",speciesName="鳜鱼",confidence=.96f,modelVersion="fixture",
+            capturedAt="2026-12-27T16:48:00+08:00",createdAt="2026-12-27T08:48:00Z",
+            lengthCm=21f,weightKg=1.6f,location="示例湖东岸")
         val target = mutableStateOf<CatchEditTarget?>(null)
         ui.setContent {
             YujianTheme {
@@ -72,7 +65,7 @@ class DetailWindowProbeTest {
                 ins.getInsets(WindowInsets.Type.ime()).bottom,
                 ins.getInsets(WindowInsets.Type.systemBars()).bottom, v.resources.displayMetrics.density)
         }
-        val keys = listOf("fish_record_save_button","fish_record_cancel_button","detail_edit_button",
+        val keys = listOf("fish_record_save_button","fish_record_cancel_button","detail_edit_button","detail_numeric_dock","detail_species_button",
             "detail_time_cell","detail_location_cell","fish_record_story_input","detail_note_edit_button")
         val f = File(out,name + ".tsv")
         f.writeText("elapsed_ms\tw\th\troot_y\tpan_y\time\tbars\tdensity\n"+state.joinToString("\t")+"\n")
@@ -85,6 +78,7 @@ class DetailWindowProbeTest {
         val shot = checkNotNull(inst.uiAutomation.takeScreenshot())
         File(out,name+".png").outputStream().use { check(shot.compress(Bitmap.CompressFormat.PNG,100,it)) }
         shot.recycle()
+        android.util.Log.i("DetailEvidence",name+" "+state.joinToString(","))
     }
     @Test fun metrics() {
         mount()
@@ -95,7 +89,7 @@ class DetailWindowProbeTest {
         snap("03_length")
         ui.onNodeWithText("鱼体重量").performScrollTo().performClick()
         snap("04_weight")
-        ui.onNodeWithText("重量 · 完成").performClick()
+        inst.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
         snap("05_done")
     }
     @Test fun story() {
