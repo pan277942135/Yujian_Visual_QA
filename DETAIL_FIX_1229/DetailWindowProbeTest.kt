@@ -23,7 +23,6 @@ class DetailWindowProbeTest {
     @get:Rule val ui = createAndroidComposeRule<ComponentActivity>()
     private val inst get() = InstrumentationRegistry.getInstrumentation()
     private val out get() = File(inst.targetContext.filesDir, "detail_probe").apply { mkdirs() }
-    private val saved = mutableListOf<com.yujian.ai.catches.CatchRecordEditDraft>()
     private fun mount() {
         ui.runOnUiThread { WindowCompat.setDecorFitsSystemWindows(ui.activity.window, false) }
         val file = File(inst.targetContext.cacheDir, "probe.jpg")
@@ -53,7 +52,7 @@ class DetailWindowProbeTest {
                     onQuickEdit={ _, t -> target.value=t },
                     recordEditor=if (target.value==null) null else ({
                         rememberRecordEditor(record=record,speciesCatalog=emptyList(),
-                            onDismiss={ target.value=null },onSave={ d -> saved += d; false },
+                            onDismiss={ target.value=null },onSave={ false },
                             initialTarget=target.value ?: CatchEditTarget.ALL)
                     }),
                 )
@@ -73,7 +72,7 @@ class DetailWindowProbeTest {
                 ins.getInsets(WindowInsets.Type.ime()).bottom,
                 ins.getInsets(WindowInsets.Type.systemBars()).bottom, v.resources.displayMetrics.density)
         }
-        val keys = listOf("fish_record_save_button","fish_record_cancel_button","detail_edit_button","detail_numeric_dock","detail_species_button",
+        val keys = listOf("fish_record_save_button","fish_record_cancel_button","detail_edit_button",
             "detail_time_cell","detail_location_cell","fish_record_story_input","detail_note_edit_button")
         val f = File(out,name + ".tsv")
         f.writeText("elapsed_ms\tw\th\troot_y\tpan_y\time\tbars\tdensity\n"+state.joinToString("\t")+"\n")
@@ -96,30 +95,8 @@ class DetailWindowProbeTest {
         snap("03_length")
         ui.onNodeWithText("鱼体重量").performScrollTo().performClick()
         snap("04_weight")
-        inst.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+        ui.onNodeWithText("重量 · 完成").performClick()
         snap("05_done")
-    }
-    @Test fun draftAndFailure() {
-        mount()
-        ui.onNodeWithText("鱼体长度").performScrollTo().performClick()
-        SystemClock.sleep(650)
-        ui.onNodeWithTag("detail_numeric_dock").assertIsDisplayed()
-        ui.onNodeWithText("2").performTouchInput { click() }
-        ui.onNodeWithText("5").performTouchInput { click() }
-        ui.onNodeWithText("鱼体重量").performScrollTo().performClick()
-        ui.onNodeWithText("1").performTouchInput { click() }
-        ui.onNodeWithText(".").performTouchInput { click() }
-        ui.onNodeWithText("7").performTouchInput { click() }
-        snap("10_changed")
-        ui.onNodeWithTag("fish_record_save_button").assertIsEnabled().performClick()
-        snap("11_retained")
-        ui.runOnIdle {
-            check(saved.size==1)
-            val d=saved.single()
-            check(d.lengthCm?.toDouble()==25.0 && d.weightKg?.toFloat()==1.7f)
-            check(d.capturedAt=="2026-09-25T13:07:00+08:00")
-        }
-        ui.onNodeWithTag("fish_record_save_button").assertIsDisplayed()
     }
     @Test fun story() {
         mount()

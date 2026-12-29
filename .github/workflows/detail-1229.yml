@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  regression:
+  recover_baseline:
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     steps:
@@ -29,32 +29,31 @@ jobs:
           gradle-version: '9.3.1'
           cache-disabled: true
       - working-directory: android
-        run: |
-          git apply --check ../DETAIL_FIX_1229/detail.patch
-          git apply ../DETAIL_FIX_1229/detail.patch
-          git diff --check
-          bash ../DETAIL_FIX_1229/build.sh
+        run: bash ../DETAIL_FIX_1229/build.sh
       - name: Allow the ephemeral runner to use its KVM device
-        run: sudo setfacl -m u:"$(id -un)":rw /dev/kvm
+        run: |
+          sudo setfacl -m u:"$(id -un)":rw /dev/kvm
+          df -h .
+          free -h
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
           arch: x86_64
           target: google_apis
-          cores: 2
-          ram-size: 3072M
+          profile: pixel_2
+          cores: 4
+          ram-size: 4096M
+          disk-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
-          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES bash ../DETAIL_FIX_1229/matrix.sh ../proof
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -memory 4096 -feature -Vulkan
+          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES bash ../DETAIL_FIX_1229/probe.sh ../proof
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: R3-detail-regression-f177361
+          name: R1-repeat-detail-f177361
           path: |
-            proof/**/*.png
-            proof/**/*.tsv
-            proof/**/*.sha256
-            proof/**/config.txt
-            proof/**/*.mp4
-            proof/**/*.txt.sha
+            proof/*.png
+            proof/*.tsv
+            proof/*.sha256
+            proof/config.txt
           retention-days: 5

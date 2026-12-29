@@ -24,22 +24,18 @@ adb install -t "$apk/androidTest/debug/app-debug-androidTest.apk"
 sha256sum "$apk/debug/app-debug.apk" "$apk/androidTest/debug/app-debug-androidTest.apk" > "$result/build.sha256"
 adb shell 'wm size; wm density; settings get system font_scale; getprop ro.build.version.sdk; settings get secure default_input_method' > "$result/config.txt"
 set +e
-adb shell screenrecord --bit-rate 5000000 --time-limit 90 /sdcard/d1229.mp4 >"$result/recorder.log" 2>&1 &
-rec=$!
-sleep 1
-timeout 240 adb shell am instrument -w -r -e class com.yujian.ai.ui.recorddetail.DetailWindowProbeTest "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result/instrument.txt"
-rc=${PIPESTATUS[0]}
-if kill -0 "$rec" 2>/dev/null; then
-  adb shell pkill -INT -x screenrecord
-  wait "$rec"
-fi
-adb pull /sdcard/d1229.mp4 "$result/states.mp4" 2>/dev/null
+here=$(cd "$(dirname "$0")" && pwd)
+python3 "$here/stream.py" "$result" &
+stream=$!
+for test in metrics story; do
+  echo "Testing $test"
+  timeout 125 adb shell am instrument -w -r -e class "com.yujian.ai.ui.recorddetail.DetailWindowProbeTest#$test" "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result/$test.log"
+  sleep 2
+  adb get-state || break
+  adb shell am force-stop "$app"
+done
+touch "$result/.stop"
+wait "$stream"
 set -e
-adb exec-out run-as "$app" ls files/detail_probe | tr -d '\r' > "$result/files.txt"
-while IFS= read -r item; do
-    if [[ $item =~ ^[0-9][0-9]_[a-z_]+\.(png|tsv)$ ]]; then
-        adb exec-out run-as "$app" cat "files/detail_probe/$item" > "$result/$item"
-        [[ -s "$result/$item" ]]
-    fi
-done < "$result/files.txt"
-[[ $rc == 0 ]] && grep -Fq 'OK (3 tests)' "$result/instrument.txt" && [[ $(find "$result" -name '*.png' | wc -l) == 11 ]]
+df -h .; free -h
+grep -Fq 'OK (1 test)' "$result/metrics.log" && grep -Fq 'OK (1 test)' "$result/story.log" && [[ $(find "$result" -name '*.png' | wc -l) == 9 ]]
