@@ -1,0 +1,8 @@
+《渔见 AI｜DETAIL_FIX_01 鱼获详情与 A＋C 原位编辑高保真还原》
+供用户启动的 Android Main 开发 Codex 完整执行。读到本文件后进入实际开发、验证与交付。
+
+1. 使用本 START.txt 来源的同一 QA commit，固定 pan277942135/Yujian_Visual_QA 的 DETAIL_FIX_01 目录。若入口用 main，先解析当时的完整 commit 并重读本文件。按同级路径下载 Yujian_DETAIL_FIX_01_Kit.zip，期望 2802331 字节，SHA-256 为 a70c9949ae001359100710c8791d1c9ddb85e269e6b68d0359ade64bf50fce54。可替换当前 raw 地址最后一个文件名下载。若 raw 失败，在仓外临时目录用 git 读取同一提交，禁止因超时错用其他版本。验外层摘要后解压到新目录，进入该目录运行 sha256sum -c SHA256SUMS，完整阅读 README.md、Contract.md、Delivery.md、Audit.md、Verification.md、measurement/README.md、cases.csv、motion.csv 和数据模板。资源留在 Android 工程外。
+2. 唯一产品仓 pan277942135/Yujian_App_Aistudio。以 8c7f8905c484b0029f13d5c702f8bfda66330c13 为指定产品基线，在包含它的最新 main 上增量开发，保留报告、状态检查点和所有后续有效成果。只用 main，不建、不用、不删其他分支。读仓库权威规则并核对准入、断点和未提交工作，按 Delivery.md 推进，不更改旧 FLOW_R2 的停止结论。
+3. 对照已冻结 R26.2-AC1，修复生产详情页、A 整页编辑、C 单项快改和关联回归。第一轮上机前先做可确认的修复。逐帧对照上限为三轮，首测计入、接续继承、达标可早停，第三轮后不再改包或补开第四轮。每一轮必须保留真实证据和首坏帧。未实测、未覆盖或无法确认的项目据实标记。
+4. 用户最终明确授权，无论是否达标，都要提交并普通推送 Android main，同时更新 docs/reports/DETAIL_FIX_01 下的中文报告和未达标原因。每项附证据、影响、排查结论和下一步。按 Delivery.md 遵守真实安全和仓库门禁，不因视觉未通过就只留在本地，不把推送视作通过。不强推，不发布正式版。
+5. 验远端提交、实际 Android CI 与制品，中文返回结果、使用轮数、各轮差异、遗留原因、报告和证据位置、产品和最终 SHA、CI 与可用 APK 链接。华为真机单列待验。
