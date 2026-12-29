@@ -19,6 +19,9 @@ jobs:
       - run: |
           echo '1a0a64388c410f76f7d79b615d143a3a474bc34c7957a99915b4c0cc5bd3ba08  FLOW_R1/Yujian_FLOW_R1_Kit.zip' | sha256sum -c -
           unzip -o FLOW_R1/Yujian_FLOW_R1_Kit.zip reference/detail-AC1.html
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-list :lang=zh | grep "CJK" > /tmp/zh-fonts
           python3 -m venv "$RUNNER_TEMP/refenv"
           "$RUNNER_TEMP/refenv/bin/pip" install --disable-pip-version-check playwright==1.51.0
           "$RUNNER_TEMP/refenv/bin/python" DETAIL_FIX_1229/reference.py reference/detail-AC1.html frames

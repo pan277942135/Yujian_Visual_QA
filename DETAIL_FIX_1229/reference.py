@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),args=['--disable-dev-shm-usage'])
  for w,h in dims:
   key=f'{w}x{h}';d=dest/key;d.mkdir(exist_ok=True)
-  p=browser.new_page(viewport={'width':w,'height':h},device_scale_factor=1,offline=True)
+  p=browser.new_page(viewport={'width':w,'height':h},device_scale_factor=1,locale='zh-CN',offline=True)
   p.goto(src.as_uri());p.wait_for_timeout(1300)
   p.evaluate("document.fonts.ready.then(()=>true)")
   def save(name):
