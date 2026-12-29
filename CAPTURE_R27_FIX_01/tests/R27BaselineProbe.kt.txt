@@ -1,0 +1,69 @@
+package com.yujian.ai.ui.recognition.v3
+
+import androidx.compose.ui.geometry.Rect
+import org.junit.Assert.*
+import org.junit.Test
+
+/** Diagnostic characterization of aa68466 only. Do not ship or freeze defects in new tests. */
+class R27BaselineProbe {
+    private val w = 320
+    private val h = 100
+    private fun gray(v: Int) = 0xff000000.toInt() or (v * 0x010101)
+    private fun silhouette() = IntArray(w*h) { i ->
+        val end = if (i % w in 150..165) 85 else 89
+        if (i / w in 10..end) gray(152) else 0
+    }
+
+    @Test fun unchangedMaskRemotePixelChangesNaturalHelper() {
+        val raw = silhouette()
+        val keep = raw.copyOf()
+        val source = IntArray(raw.size) { if (raw[it] < 0) raw[it] else gray(30) }
+        val p = BodyProfile(w,h,raw,robust=true)
+        val g = BodyProfile.Gap(1,149,166,4,true)
+        assertEquals(80,p.thickness)
+        assertEquals(89,p.target(g,157))
+        val i = p.index(157,99)
+        assertEquals(0,raw[i])
+        fun verdict() = TrunkEvidence.natural(p,raw,source,listOf(g))
+        assertTrue(verdict())
+        source[i] = gray(43)
+        assertTrue(verdict())
+        source[i] = gray(44)
+        assertFalse(verdict())
+        assertArrayEquals(keep,raw)
+    }
+
+    @Test fun unresolvedEditCanBeIndependentOfTopology() {
+        val raw = silhouette()
+        val p = BodyProfile(w,h,raw,robust=true)
+        val g = BodyProfile.Gap(1,149,166,4,true)
+        val source = IntArray(raw.size) { if (raw[it] < 0) raw[it] else gray(30) }
+        val r = BodyRepair.Region(g,0,BodyRepair.Action.UNCERTAIN,0,0,0)
+        val changes = BodyRepair.Changes(0,0,0,0,listOf(r),emptyList())
+        val out = raw.copyOf()
+        val report = RepairReview.check(p,raw,source,out,changes,review=true)
+        assertTrue((0 until w).all { p.solid(it) && p.low[it]<=50 && p.high[it]>=50 })
+        assertArrayEquals(raw,out)
+        assertTrue(report.remaining>0)
+        assertFalse(safeToInspect(report.safe,listOf(g)))
+    }
+
+    @Test fun twoProjectionPlansForSameSourceAndViewport() {
+        val key = ScanOwner("s","a","i","v",1L)
+        val first = ScanProjection.flow(key,ScanViewport(720f,1600f),1152,1536)
+        val late = NaturalFraming.select(first,Rect(.35f,.32f,.65f,.68f))
+        assertTrue(late.photo.width>first.photo.width+1f)
+        assertEquals(key,late.owner)
+    }
+
+    @Test fun stagedIsNotYetApplied() {
+        val window = LayerWindow()
+        var count = 0
+        assertTrue(window.stage(1_600_000_000L,true) { count += 1 })
+        assertEquals(0,count)
+        window.start(true)
+        window.start(true)
+        assertEquals(1,count)
+        assertFalse(window.stage(2_000_000_000L,true) { count += 1 })
+    }
+}

@@ -1,0 +1,6 @@
+原 Android Main Codex 接续执行 CAPTURE_R27_FIX_01。仅从本启动链接固定的 Yujian_Visual_QA 提交读取同目录文件，产品仓 pan277942135/Yujian_App_Aistudio 接最新 main。
+先读 README.md、Audit.md、Contract.md、Verification.md、Tools.md 及 tests/cases.csv。按 Tools.md 在仓外运行校验与复算，核对当前准入、断点、原任务和最新差异，再做获准的开发、自测及交付。
+先定位 P0-01 的逐图首败，修主鱼真正分离、前游和摆尾，再修 P0-02 自首个可见原照就固定安全构图，最后交叉复验。保留 R27 八路、五境和交接，严禁强制游动、延迟出图或仅关闭缩放动画。
+按预标正反例和三入口提交修前修后同图证据、逐项失败及耗时。用户三张原片或同机缺失时继续等价样本并保留待真机。遵循既有授权和轮次，不开启旧第4轮，不强推，不发布私照。
+资源包 Yujian_CAPTURE_R27_FIX_01_Kit.zip
+SHA-256 23e22905ea5d531f01e817ad64ca74d52de3cf233458f521115c431789e9ee0b

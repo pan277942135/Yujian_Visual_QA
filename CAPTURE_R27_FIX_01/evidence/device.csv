@@ -1,0 +1,4 @@
+case,scene,album_out_s,first_photo_s,reframe_start_s,reframe_end_s,scan_est_s,contour_s,glints_s,light_s,light_near,small_pair_s,name_readable_s,handoff_s,result_s,observed_main_swim,reframe_count,route_hypothesis
+P01,竖照持鱼,6.9,7.1,8.7,9.0,10.0,11.5,13.0,15.0,中部,16.5,17.0,17.4,17.9,0,1,F_LOCAL?
+P02,竖照手托金色鱼,24.9,25.1,27.2,27.6,28.0,29.5,31.0,33.0,中部,34.5,35.0,35.5,35.9,0,1,F_LOCAL?
+P03,竖照草地鱼竿,43.8,44.1,45.6,46.0,47.0,48.6,50.0,52.0,尾端,53.5,54.0,54.4,54.9,0,1,D?
