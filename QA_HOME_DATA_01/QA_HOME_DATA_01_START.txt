@@ -1,0 +1,58 @@
+《渔见 AI ｜ QA_HOME_DATA_01 有数据首页优先验收》
+
+立即执行。接令即记 T0=$(date -u +%s)，包括下载时间。20分钟内先给实际进度，持续到本专项证据交付。保留现有业务和开发任务。本次不开发、不提交产品代码。
+
+将收到的本文件 URL 末尾的 QA_HOME_DATA_01_START.txt 替换为 QA_HOME_DATA_01_Kit.zip，保持仓库、提交和目录不变。若从 main 读取，先解析该路径所在提交并确认 START 一致。HTTPS 下载失败时通过已授权的 gh api 原始文件模式或 git show 取同一提交。
+仓库 pan277942135/Yujian_Visual_QA
+资源路径 QA_HOME_DATA_01/QA_HOME_DATA_01_Kit.zip
+字节数 493955
+SHA-256 7ce173425fdccad8022cdfd80bde7b42230ef469349135b47419466996f3f112
+
+在仓库外全新私有目录核长度与摘要。用 Python zipfile 确认无绝对或越级路径、链接及重复项，安全解压。进入解压根目录执行 sha256sum -c SHA256SUMS，须核对 40 项。校验失败重新取原件，不运行未知脚本。下文与包内 FIRST.md 一致。先完成其中规定的独立体验并封存首次记录，再读 review/SECOND.md 做逐项复核和自动交付，此顺序是本次测试设计的一部分。
+
+# 渔见 AI ｜ QA_HOME_DATA_01　有数据首页优先验收
+
+本次只对普通 Android App 已有鱼获的首页做独立 QA。目标是用可复看的实录找出用户能看见、能重复操作的问题，包括清单未列出的现象。先把首页首轮跑完并交付，再恢复先前已授权、确实在运行的其他任务。若已有 QA_FULL_1228_R2，保留原计时、快报守护、记录和设备，先写好断点。不要自启动尚未开始的全量任务。首页专项独立计时和发布，两批数据不可混签。
+
+## 1　先启动，先看 App
+
+冻结先后顺序。此时只读 START、FIRST.md、sources.json 以及需要的工具。只看 plan/cases.csv 的 B01–B08，暂不看其余行、review、历史结论、产品实现、设计图和日志中的缺陷线索。即使原会话看过旧问题也要声明已知背景，先建立从本批画面独立得出的观察。不能预设问题数量或要求某项失败。调环境、查询入口和核实制品可立即做。
+
+所有写操作限本次仓外私有目录、自己创建的一次性模拟器、已授权证据仓该批目录与 Release。产品仓、QA 仓、开发机和任何已有用户数据只读，不修代码、推产品分支、提 PR、改服务、触发 CI、付费扩容或向第三方发消息。测试目标为普通 CI Debug。恢复时先读 R/run.json、LOCK.json、receipts 和私有 RESUME.md，禁止重置 T0、重复启动计时器或切换 APK。首次进入套件根目录 K，T0 取收到本次指令的 UTC 秒，含下载时间。按下列命令启动后台任务并确认存活。
+
+    umask 077
+    K="$PWD"
+    B="$HOME/qa-home-data-01"
+    R="$B/runs/$T0"
+    C="$B/cache"
+    mkdir -p "$B/runs" "$C"
+    python3 tools/qa.py "$R" init --start "$T0"
+    nohup python3 "$K/tools/qa.py" "$R" watch --publish > "$R/receipts/watch.log" 2>&1 </dev/null &
+    echo $! > "$R/receipts/watch.pid"
+    nohup python3 "$K/tools/select_ci.py" "$R" "$C" --wait 120 > "$R/receipts/ci.log" 2>&1 </dev/null &
+    echo $! > "$R/receipts/ci.pid"
+    nohup python3 "$K/tools/get.py" "$C" samples > "$R/receipts/samples.log" 2>&1 </dev/null &
+    head -n 9 plan/cases.csv
+
+每30–60秒核进程和进度。不要在长下载、启动 AVD 或动作期间阻塞快报。并行检查 gh 现有登录与权限、磁盘/KVM、SDK、adb、ffmpeg、ffprobe、Python3。优先用已装 API36 镜像、自有隔离 AVD_HOME 和独占端口，无快照无恢复，无账号，标准字体显示，1×动画，中文，记真实分辨率、dpi、刷新率、图形后端和 Insets。只操作确认专属的序列号，adb 必须 -s，禁 wipe 现有机、禁重启共享 ADB。资源冲突时错开开发任务。设备隔离外网，只允许本地受控测试数据。若实际 APK 没有匹配 ABI，先核本机受支持的翻译层或匹配的独立设备。普通包、同源测试包、夹具、硬件结论分开。
+
+选包工具优先选 main 里包含 3550a874、FLOW_R1 和 HG22 的最新成功 Android CI，验证未过期、归档大小和摘要、唯一 APK、内部源码与 APK 哈希。首批已知可选 run 52425823187，Debug 制品 18105072382。tools/get.py 的固定 app SHA 仅定位样片，绝非安装版本。检查 R/LOCK.json 对应 run 来源、工作流和产品实现是否被撤销，验证签名、包名 com.yujian.ai.uiv2、ABI。用 tools/safe_extract.py 读取 C/artifacts/<run>/<debug.id>/debug.zip 到新的私有目录。普通安装后拉回 pm path 的 base.apk 复核 SHA-256。CI 等待或下载故障须诊断，按同样口径用 gh 恢复，不能静默降至旧版。已确定撤销时先隔离拒绝的锁和记录，再按同样规则选包。冻结后不换包。产品仓开发分支准入不作为安装官方 CI 包的前提。
+
+## 2　普通用户首轮与证据
+
+- 0–4 分钟并行准备，优先使用核验一致的缓存。样片从 C/samples 中实际看图挑选，先选两张主体、方向或背景明显不同的单鱼。用测试副本推入专机相册并确认媒体可见。不得用示范截图、写数据库、手工填蒙版、调模型阈值或测试菜单代替真实保存。若之前有本次可用的专属同包数据，核实机主、来源和照片后可先跑浏览，首存另开干净设备。
+- 4–11 分钟从普通选择器或拍照页的相册选图。识别并保存到首页，再存不同照片，力争第三张。从点击保存前开始连续录屏直到可交互，另取无压缩静帧。给每条记录、每张原照独立代号，核文件非空且能解码。按真实结果登记。不允许仅见空页就结束。
+- 若真实路径被上游卡住，保留卡住前后原速短片和首次失败，换一张合格样片或正常手动选种、再次保存。并行开第二台一次性专机，执行 python3 tools/select_ci.py "$R" "$C" --runtime 取得同 run 测试归档。核签名与普通包一致，按 pm list instrumentation 实际 runner 在第二台运行 com.yujian.ai.HomeVisualEvidenceSeedTest#seedMultipleGuestCatches 或 seedGeminiReferenceGuestHome。先核测试方法与作用域，它会清空测试应用数据，只可操作本批空白夹具机。通过普通桌面进入首页，登记 FIXTURE，优先查可见问题。继续解决普通包真实保存路径。夹具的照片与几何未必满足全部动效条件。
+- 11–17 分钟按 B01–B08 自由操作，含首次浏览、正常速度、快速改变主意、离开重进。先整页原速看一遍，只记录实际感受，再按帧查细节、查是否持续或重现。每个可疑现象换样或反向复试，有条件至少三次，列真实 n/N。慢放才发现的问题单列。无异常照实写；不为了找问题制造极端环境。不能仅根据自动化控件树或日志判定视觉效果。
+- 在 R/private/first.md 写入本轮观察、起点、意图、操作、画面原样、最小复现、样片代号、时间戳、对照、未到达项及已知背景。保留首轮录屏、原生 PNG 和手势轨迹。工具只处理记录，不替你操作设备或作视觉判定。若普通机暂未就绪，先封存夹具观察并诚实标明，普通路径后续观察另记。无任何有数据首页时不要假称首轮完成。
+- 每项用下方命令实时记录，B01–B08 为首报8项。只有普通 CI App 或实机满足全部断言才准 PASS。FAIL 必须带问题号，实际简述和证据字段必填。STATUS 可用 PASS FAIL PARTIAL BLOCKED NOT_REACHED NOT_RUN DEVICE_PENDING OBSERVED NA。TRACK 可用 CI_APP CI_TEST LOCAL_SAME_SOURCE FIXTURE STATIC HW INFRA。REASON 取 NONE PREPARE CI_PENDING CI_FAILED DOWNLOAD AVD MEDIA BLOCKED_UPSTREAM ROUTE SAMPLE DATA UI TIMING CRASH NETWORK DEVICE CONTRACT AUTH OTHER。未锁 APK 时只记 INFRA 的 BLOCKED 或 NOT_RUN。记录先写私有，公开时再脱敏。
+
+    python3 tools/qa.py "$R" set ID STATUS TRACK REASON '实际简述' '相对路径或阻塞依据' [issue]
+    python3 tools/qa.py "$R" export
+    python3 tools/qa.py "$R" seal
+
+仅在第一轮观察写完执行 seal，生成 R/blind-lock.json。导出只读快照预览用 export。seal 后不得改 first.md，才打开 review/SECOND.md、完整台账和资料并继续。确实无任何首页可达时可封存完整失败记录再做独立诊断，首轮注明未发生，严禁把它作为已测。
+
+## 3　接令 20 分钟内先报，之后继续
+
+T0+18分30秒守护进程自动取当时八项状态并向证据仓发布 QUICK_20M.md，预留提交时间。未完成也交实况。watch 日志有回读地址。若中断，运行 python3 tools/qa.py "$R" quick --publish 补交，不能重写原报，超时明确实际延迟。自动快报只含固定字段，不含未经审核的自由文本。20分钟内你还必须在 Codex 会话发中文实测快报。第一行说清普通包是否进入有数据首页、几条真实鱼获、是否复现。优先给最有影响的实测现象，列动作、时间点、次数、用户影响、同条件正常对照、脱敏截图或原速短片可用路径。若暂无可复现问题，列清排除范围和还没测到的部分。首报后持续执行第二轮和完整交付，不能把计时器、上游等待、夹具或静态排查当验收。
