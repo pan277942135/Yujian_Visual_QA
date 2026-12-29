@@ -1,0 +1,48 @@
+{
+  "task": "HOME_DETAIL_FIX_02",
+  "history": [
+    "H1",
+    "H2",
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "limit": 3,
+  "runs": [],
+  "run_fields": [
+    "round",
+    "plan_sha256",
+    "source_sha",
+    "tree",
+    "patch_sha256",
+    "apk_sha256",
+    "signature",
+    "variants",
+    "devices",
+    "tests",
+    "evidence",
+    "results",
+    "changes",
+    "decision",
+    "open_ids",
+    "stop_reason",
+    "human_required"
+  ],
+  "delivery_fields": [
+    "source_sha",
+    "state_sha",
+    "remote_sha",
+    "workflow",
+    "run",
+    "attempt",
+    "head_sha",
+    "conclusion",
+    "artifact_id",
+    "archive_sha256",
+    "provenance",
+    "apk_sha256",
+    "signature",
+    "verified",
+    "pending"
+  ]
+}

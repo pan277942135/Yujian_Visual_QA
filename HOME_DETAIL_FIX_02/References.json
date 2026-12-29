@@ -1,0 +1,25 @@
+[
+  {
+    "task": "HOME_FIX_01",
+    "sha": "b6bc45ba0fe0deacb96dcc86746dcc885da2cf4c",
+    "file": "Yujian_HOME_FIX_01_Kit.zip",
+    "url": "https://raw.githubusercontent.com/pan277942135/Yujian_Visual_QA/b6bc45ba0fe0deacb96dcc86746dcc885da2cf4c/HOME_FIX_01/Yujian_HOME_FIX_01_Kit.zip",
+    "sha256": "fa2b92b9280435529a9794d12f59dfd9817d1414409ab123fa07388caeaa03b2",
+    "verified_inner_files": 63,
+    "standards": [
+      "R3",
+      "R2.2"
+    ]
+  },
+  {
+    "task": "DETAIL_FIX_01",
+    "sha": "a91eff021f4b97ac96af8881f212b16a85c81202",
+    "file": "Yujian_DETAIL_FIX_01_Kit.zip",
+    "url": "https://raw.githubusercontent.com/pan277942135/Yujian_Visual_QA/a91eff021f4b97ac96af8881f212b16a85c81202/DETAIL_FIX_01/Yujian_DETAIL_FIX_01_Kit.zip",
+    "sha256": "a70c9949ae001359100710c8791d1c9ddb85e269e6b68d0359ade64bf50fce54",
+    "verified_inner_files": 28,
+    "standards": [
+      "R26.2-AC1"
+    ]
+  }
+]

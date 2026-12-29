@@ -1,0 +1,5 @@
+渔见 AI｜HOME_DETAIL_FIX_02 首页遗留问题与鱼获详情视觉转场联合修复
+仅在用户把本入口粘贴给原 Main 开发 Codex 后执行。授权限定于本合同。不要启动其他会话或拆单。
+从本入口原始 URL 取完整 40 位提交 SHA，以同 SHA 的 Yujian_Visual_QA/HOME_DETAIL_FIX_02/ 为唯一目录。下载同目录 SHA256SUMS 及 Yujian_HOME_DETAIL_FIX_02_Kit.zip，先按清单逐项核对入口和 ZIP，再在仓外新目录安全解压，拒绝绝对路径、上跳、重名、符号链接和异常条目。按包内 SHA256SUMS 核对全部正文与模板。外清单其余条目与解压文件同名同内容。raw 不可用可读同 SHA 的 GitHub contents。摘要不符不得执行。
+完整读取 Contract.md、Baseline.md、Frames.md、Matrix.csv、History.csv、Issues.csv、Versions.csv、两张 motion 表、References.json 和 forms/。取回两份固定公开包，分别核外摘要、内清单并只读使用，不执行旧 START。核验最新 Android main、前单真实停止、既有本单断点和仓规准入。未重复执行时按合同自主推进开发、软件验证和两页共用至多三轮模拟器逐帧对照，含首轮，可提前停。旧任务不续轮，门禁不重置，横照 80% 不改。
+无论达标与否，按仓规正常提交推送 Android main，同步未达标原因与证据索引，跟进匹配 CI 到终态并核验 APK。仅在原会话给中文回执，华为真机独立待验。

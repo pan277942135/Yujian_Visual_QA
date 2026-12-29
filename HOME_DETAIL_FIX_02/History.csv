@@ -1,0 +1,67 @@
+﻿ID,历史候选,状态顺序,仍关联,末轮依据,本批用途,末轮分类,证据缺口类型
+I01,H1→H2,BLOCKED→BLOCKED,,两机均居中且完成首飞，主机本轮手动关闭，未取得精确四秒自然消失边界,补证,BLOCKED,计时或阶段缺样
+I02,H1→H2,FAIL→PASS,,r2/双 saveB saveD pair · 两机追加后中心记录及照片匹配，真实交接未取消，轻点进入刚保存的详情,回归,PASS,—
+I03,H1→H2,FAIL→PASS,,r2/36 saveD saveC saveE saveF saveG saveH saveI · 第 3 至 9 笔均完成交接，连点未重复，H 和 I 居中，全部 9 笔，窗口 IHGFECDB,回归,PASS,—
+I04,H1→H2,PASS→PASS,,r2/双 archive.csv flight.csv list9 list2 · 跨样本同日同种、复用照片仍各有独立记录，原图摘要与条数核对,回归,PASS,—
+I05,H1→H2,BLOCKED→BLOCKED,,后台打断后检查条数与手势，未精确命中全部等待和减动相位,补证,BLOCKED,计时或阶段缺样
+I06,H1→H2,BLOCKED→BLOCKED,,主机手动关闭提示后仍在 A，低版自然消失，低版手动关闭和生命周期计时证据不全,补证,BLOCKED,计时或阶段缺样
+I07,H1→H2,PASS→PASS,,r2/36 routes · D 系统返回 D，A 页内返回 A，页点与记录对应,回归,PASS,—
+I08,H1→H2,PASS→PASS,,r2/36 routes · B 经列表进入 D 连退回 B，直进 D 返回 D,回归,PASS,—
+I09,H1→H2,BLOCKED→BLOCKED,,统计和日历返回已走，预测返回取消阶段缺系统回调确证,补证,BLOCKED,手势或系统事件缺证
+I10,H1→H2,BLOCKED→BLOCKED,,编辑后按记录复核，游客删除入口未开放，重排和移除仅生产状态机,补证,BLOCKED,入口或环境阻塞
+I11,H1→H2,PASS→PASS,,r2/双 one · 每机左右各三次横拖零误入，轻抖一次进入并返回,回归,PASS,—
+I12,H1→H2,BLOCKED→BLOCKED,,斜向竖向长按及轻抖已测，合并末点与多指取消缺设备全轨迹,补证,BLOCKED,手势或系统事件缺证
+I13,H1→H2,PASS→PASS,,r2/双 pair routes motion · 双卡边界保持，侧卡居中，中卡打开，主机多卡越界循环,回归,PASS,—
+I14,H1→H2,BLOCKED→BLOCKED,,生产边界两向有测试，实际手势未穷尽等号附近速度分箱,补证,BLOCKED,手势或系统事件缺证
+I15,H1→H2,FAIL→PASS,,r2/双 restart interrupts · 36 与 30 在 restart #65 和 #28 首次可见 I 和 D，提示后未退空。相机与前后台仍在原卡,回归,PASS,—
+I16,H1→H2,FAIL→BLOCKED,FLIGHT,临时计划取消已排除，横照裁切规则未动，X 无鱼，未取得该卡像素级复验,冻结防回归及补证,BLOCKED,有效样本不足
+C03,H1→H2,FAIL→FAIL,EDGE,r2/双 homeD-glass · 下沿有暗槽，但右上暖峰与冷色折射层仍偏窄，亮底仍见细硬线,修复,FAIL,—
+C04,H1→H2,FAIL→FAIL,PANE,r2/双 homeD-glass · D 的亮度与文字改善，暗 A 仍有局部黄纹，名称邻域最差 4.465,修复,FAIL,—
+C05,H1→H2,FAIL→BLOCKED,SHADOW,左和下方近远差大幅接近参考，缺同相位单独关层对照，保留首败,补证,BLOCKED,缺分层或轨迹
+C06,H1→H2,BLOCKED→BLOCKED,,有局部角度及峰值，浅角和反向连续光心不全,补证,BLOCKED,缺分层或轨迹
+C08,H1→H2,FAIL→FAIL,EDGE,r2/双 homeD-glass motion · AGSL 与兼容 Canvas 成图均有边光和投影，暖光厚边与参考不符,修复,FAIL,—
+G01,H1→H2,BLOCKED→BLOCKED,,左右各三次切换，提交链可查，同一次完整相位缺呈现证据,补证,BLOCKED,计时或阶段缺样
+G02,H1→H2,BLOCKED→BLOCKED,,反拖与连续手势已跑，80ms 段显示不足,补证,BLOCKED,计时或阶段缺样
+G03,H1→H2,BLOCKED→BLOCKED,,771 点函数误差在界内，实屏跨帧无法证明全部阶段,补证,BLOCKED,计时或阶段缺样
+G04,H1→H2,BLOCKED→BLOCKED,,横竖样本及低覆盖对照，眼睛局部与极小目标缺连续证据,补证,BLOCKED,有效样本不足
+G05,H1→H2,BLOCKED→BLOCKED,,撤销和减动已走，下一显示帧与所有相位未逐项确证,补证,BLOCKED,计时或阶段缺样
+G06,H1→H2,BLOCKED→BLOCKED,,单测与日志可查，普通入口不能构造全部错误归属和迟到组合,补证,BLOCKED,入口或环境阻塞
+P01,H1→H2,FAIL→FAIL,STALL,r2/双 pf · 每机至少 30 次均正常换页，主机无录屏 P95 561 至 566ms，低版 P95 292ms，仍有明显停顿,修复,FAIL,—
+P02,H1→H2,FAIL→FAIL,STALL,r2/36 pf · 四组 C/D 各 30 次，关录屏 P95 561/566ms，开录屏 570/564ms，停顿持续,修复,FAIL,—
+P03,H1→H2,BLOCKED→BLOCKED,,热回和内存通知可继续，未证实真实缓存驱逐与长期上限,补证,BLOCKED,子项未覆盖
+R01,H1→H2,BLOCKED→BLOCKED,,空态有数据和相机入口可见，双波相位稀疏,补证,BLOCKED,计时或阶段缺样
+R02,H1→H2,BLOCKED→BLOCKED,,权限拒绝和重试，三次中断命令偏移不等于命中实帧,补证,BLOCKED,计时或阶段缺样
+R03,H1→H2,FAIL→BLOCKED,FLIGHT,主机鱼境翻面和编辑保存取消有实录，低版 C 未取得同一条鱼境翻面证据，不能覆盖详情原未决项,补证,BLOCKED,有效样本不足
+R04,H1→H2,BLOCKED→BLOCKED,,离线入口可检查，游客有效删除至空不可达,补证,BLOCKED,入口或环境阻塞
+R05,H1→H2,PASS→PASS,,r2/双 intro motion · 主光、气泡及水色保留，未见背景拼接突变,回归,PASS,—
+R06,H1→H2,BLOCKED→BLOCKED,,变更尺寸及减动，无法证明各档所有热区安全和交互,补证,BLOCKED,子项未覆盖
+R07,H1→H2,FAIL→PASS,,r2/双 archive.csv restart list9 list2 · 主机 9 条及兼容机 2 条逐一打开，强停后窗口 IHGFECDB 对应 I、DC 对应 D，照片摘要与原记录相符,回归,PASS,—
+R08,H1→H2,BLOCKED→BLOCKED,,额外 X 无鱼未能复核首页极端方向；主机 L 成功,补证,BLOCKED,有效样本不足
+DETAIL-01,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+DETAIL-02,D1→D2→D3,BLOCKED→BLOCKED→PASS,,末轮通过，保留全部断言,回归,PASS,—
+DETAIL-03,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+DETAIL-04,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+DETAIL-05,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+DETAIL-06,D1→D2→D3,BLOCKED→FAIL→PASS,,末轮通过，保留全部断言,回归,PASS,—
+DETAIL-07,D1→D2→D3,BLOCKED→FAIL→FAIL,DF-BG,重复主体减轻，贴边竖图仍见清晰内框与背景的竖向分界，不能签收无缝,修复,FAIL,—
+DETAIL-08,D1→D2→D3,BLOCKED→BLOCKED→PASS,,末轮通过，保留全部断言,回归,PASS,—
+DETAIL-09,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+DETAIL-10,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+VIS-01,D1→D2→D3,BLOCKED→FAIL→FAIL,DF-BG,同图主图高度符合安全区公式，S4 仍显竖向分界；S1 主体尺度小于 AC1,修复,FAIL,—
+VIS-02,D1→D2→D3,BLOCKED→FAIL→PASS,,末轮通过，保留全部断言,回归,PASS,—
+EDIT-01,D1→D2→D3,BLOCKED→FAIL→FAIL,DF-MOTION,编辑首帧仍显示浏览顶栏，返回锚点终态恢复但过程不连续,修复,FAIL,—
+EDIT-02,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+PAD-01,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+PAD-02,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+IME-01,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+IME-02,D1→D2→D3,BLOCKED→FAIL→FAIL,DF-LAND,横屏虽缩小主图，但输入法关闭且手记滑出，竖屏回来草稿仍在,修复,FAIL,—
+NOTE-01,D1→D2→D3,BLOCKED→BLOCKED→BLOCKED,GAP-NOTE-01,已核对299→300→拒绝301→删除299及光标。多次滚动和方向键操作未证实50行文本末行标记完整可见,补证,BLOCKED,末行实证不足
+NOTE-02,D1→D2→D3,BLOCKED→BLOCKED→BLOCKED,GAP-NOTE-02,仅启动与取消；未获可控语音回传和拒绝样本,补证,BLOCKED,拒绝与回传样本不足
+TIME-01,D1→D2→D3,BLOCKED→FAIL→PASS,,末轮通过，保留全部断言,回归,PASS,—
+SAVE-01,D1→D2→D3,FAIL→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+SAVE-02,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+SAVE-03,D1→D2→D3,BLOCKED→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+MEM-01,D1→D2→D3,BLOCKED→FAIL→PASS,,末轮通过，保留全部断言,回归,PASS,—
+SAFE-01,D1→D2→D3,BLOCKED→BLOCKED→FAIL,DF-RETRY,减动可退出，无假鱼境；原图缺失仍需离开页面重进,修复,FAIL,—
+REG-01,D1→D2→D3,FAIL→PASS→PASS,,末轮通过，保留全部断言,回归,PASS,—
+MOTION-01,D1→D2→D3,FAIL→FAIL→FAIL,DF-MOTION DF-LAND,编辑首帧与顶栏未同步；横屏丢失焦点；高负载下有效中间帧不足,修复,FAIL,—
