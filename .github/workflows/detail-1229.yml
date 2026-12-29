@@ -5,14 +5,15 @@ on:
 permissions:
   contents: read
 jobs:
-  baseline:
+  candidate:
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: DETAIL_FIX_1229
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /DETAIL_FIX_1229/
       - uses: actions/checkout@v4
         with:
           repository: pan277942135/Yujian_App_Aistudio
@@ -28,7 +29,11 @@ jobs:
           gradle-version: '9.3.1'
           cache-disabled: true
       - working-directory: android
-        run: bash ../DETAIL_FIX_1229/build.sh
+        run: |
+          git apply --check ../DETAIL_FIX_1229/detail.patch
+          git apply ../DETAIL_FIX_1229/detail.patch
+          git diff --check
+          bash ../DETAIL_FIX_1229/build.sh
       - name: Allow the ephemeral runner to use its KVM device
         run: sudo setfacl -m u:"$(id -un)":rw /dev/kvm
       - uses: reactivecircus/android-emulator-runner@v2
@@ -42,10 +47,12 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: R1-detail-component-f177361
+          name: R2-detail-candidate-f177361
           path: |
             proof/*.png
             proof/*.tsv
             proof/*.sha256
             proof/config.txt
+            proof/*.mp4
+            proof/*.txt.sha
           retention-days: 5

@@ -20,8 +20,16 @@ adb install -t "$apk/androidTest/debug/app-debug-androidTest.apk"
 sha256sum "$apk/debug/app-debug.apk" "$apk/androidTest/debug/app-debug-androidTest.apk" > "$result/build.sha256"
 adb shell 'wm size; wm density; settings get system font_scale; getprop ro.build.version.sdk; settings get secure default_input_method' > "$result/config.txt"
 set +e
+adb shell screenrecord --bit-rate 5000000 --time-limit 90 /sdcard/d1229.mp4 >"$result/recorder.log" 2>&1 &
+rec=$!
+sleep 1
 timeout 240 adb shell am instrument -w -r -e class com.yujian.ai.ui.recorddetail.DetailWindowProbeTest "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result/instrument.txt"
 rc=${PIPESTATUS[0]}
+if kill -0 "$rec" 2>/dev/null; then
+  adb shell pkill -INT -x screenrecord
+  wait "$rec"
+fi
+adb pull /sdcard/d1229.mp4 "$result/states.mp4" 2>/dev/null
 set -e
 adb exec-out run-as "$app" tar cf - -C files/detail_probe . | tar xf - -C "$result"
 [[ $rc == 0 ]] && grep -Fq 'OK (2 tests)' "$result/instrument.txt" && [[ $(find "$result" -name '*.png' | wc -l) == 9 ]]
