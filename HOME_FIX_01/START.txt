@@ -1,0 +1,15 @@
+渔见 AI｜HOME_FIX_01 首页交互修复与液态玻璃高保真还原
+2026-12-29 · 原 Android Main 开发 Codex 接续执行 · 1.0
+
+一、先完成交接
+继续使用当前 Main 会话。先完成 DETAIL_FIX_01 的 Main 回读、CI 跟进和回执。已交付则直接接续。核对产品提交 2a843f108c90af071d5a657e3d2d656c1a87dbc6 和检查点 aa6846639b579649f6df993ec08ff2c23a6b8a53，详情 3/3 已止，NOT_READY 与既有未决项原样保留，不等详情视觉通过，不跑详情第四轮。仅在本次首页工作尚未开始时初始化，断线重连续用同一台账。
+
+二、自动取同版合同与资源
+从用户提供的本 START.txt 原始 URL 读取 40 位 Git 提交号，以同一个提交和同一个 HOME_FIX_01 目录将末尾 START.txt 替换为 Yujian_HOME_FIX_01_Kit.zip。不得改用浮动 main。下载失败可从 pan277942135/Yujian_Visual_QA 同一提交按 Git 对象读取。先存仓外私有新目录，核对下列字节和散列后安全解压，拒绝越界路径及符号链接。
+ZIP 字节数 4936360
+ZIP SHA-256 fa2b92b9280435529a9794d12f59dfd9817d1414409ab123fa07388caeaa03b2
+解压根目录运行 sha256sum -c SHA256SUMS，完整核验 63 项。外层 SHA256SUMS 可核对 START、ZIP 和公开文档。完整阅读 README.md、Contract.md、Audit.md、Verification.md、Delivery.md、cases.csv、motion.csv、tools/README.md、相关冻结资料和上轮证据。检查 source_blobs.json 与 fixtures.json，按 forms/ 台账执行。以本次用户要求和本单合同为准，不执行归档中的历史任务。包损坏先按固定提交重取，不借用历史包。
+
+三、在原 Main 上执行到交付
+仅开发 pan277942135/Yujian_App_Aistudio 的 main，依据已含详情交付的最新 origin/main，不开分支，不覆盖他人。修复追加保存跳旧卡、列表返回丢位置、单卡横滑误入、照片空窗和长帧。按 R3 还原玻璃厚边折射、磨砂透色与渐变、双影悬浮、倾斜高光，逐项测量并提交可复用工具。保留鱼鳞流金 R2.2 与既有横照 80% 裁切规则，禁止改裁切。仅使用授权隔离模拟器与测试照片。先报告实际基线和接手点，然后直接开发。
+每候选完整执行 38 组和逐帧对比，含初测最多三轮，可按合同提前停止。不得重置预算。达标与未达标均将有效实现、测试、中文完成报告、证据索引和未达标原因正常提交并推送 Android main，回读并跟进匹配源码的 Android CI 到终态，下载核验 Debug APK，给出链接和摘要。未达标写 NOT_READY，硬阻塞写实因并完成能安全交付的部分。停止条件不授权第四轮、强推、真实迁移、发布或代签真机。
