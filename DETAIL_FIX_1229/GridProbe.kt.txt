@@ -83,9 +83,10 @@ class DetailWindowProbeTest {
                 f.appendText(listOf(k,b.left,b.top,b.right,b.bottom).joinToString("\t")+"\n")
             }
         }
-        val shot = checkNotNull(inst.uiAutomation.takeScreenshot())
-        File(out,name+".png").outputStream().use { check(shot.compress(Bitmap.CompressFormat.PNG,100,it)) }
-        shot.recycle()
+        val encoded = android.util.Base64.encodeToString(f.readBytes(),android.util.Base64.NO_WRAP)
+        inst.sendStatus(2, android.os.Bundle().apply { putString("detail_frame",name+"|"+encoded) })
+        // Keep the state stable for the ADB screenshot. Time is not used for performance claims.
+        SystemClock.sleep(2700)
     }
     @Test fun metrics() {
         mount()
@@ -104,9 +105,11 @@ class DetailWindowProbeTest {
         ui.onNodeWithText("鱼体长度").performScrollTo().performClick()
         SystemClock.sleep(650)
         ui.onNodeWithTag("detail_numeric_dock").assertIsDisplayed()
+        snap("12_before_change")
         ui.onNodeWithText("2").performTouchInput { click() }
         ui.onNodeWithText("5").performTouchInput { click() }
         ui.onNodeWithText("鱼体重量").performScrollTo().performClick()
+        SystemClock.sleep(350)
         ui.onNodeWithText("1").performTouchInput { click() }
         ui.onNodeWithText(".").performTouchInput { click() }
         ui.onNodeWithText("7").performTouchInput { click() }
@@ -120,6 +123,7 @@ class DetailWindowProbeTest {
             check(d.capturedAt=="2026-09-25T13:07:00+08:00")
         }
         ui.onNodeWithTag("fish_record_save_button").assertIsDisplayed()
+        inst.sendStatus(2, android.os.Bundle().apply { putString("draft_result","ONE_SUBMIT_25CM_1.7KG_OFFSET_RETAINED") })
     }
     @Test fun story() {
         mount()
@@ -129,7 +133,7 @@ class DetailWindowProbeTest {
         snap("07_story_tap")
         ui.onNodeWithTag("fish_record_story_input").performTextInput("QA 12")
         snap("08_story_text")
-        inst.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+        inst.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
         snap("09_story_back")
     }
 }
