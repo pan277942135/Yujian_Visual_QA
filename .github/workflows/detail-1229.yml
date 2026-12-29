@@ -1,58 +1,30 @@
-name: Detail 1229 isolated API 36
+name: Detail 1229 AC1 geometry references
 on:
   push:
     branches: ['qa/detail-1229-f177361']
 permissions:
   contents: read
 jobs:
-  candidate:
+  reference:
     runs-on: ubuntu-24.04
-    timeout-minutes: 38
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /DETAIL_FIX_1229/
-      - uses: actions/checkout@v4
+          sparse-checkout: |
+            /DETAIL_FIX_1229/reference.py
+            /FLOW_R1/Yujian_FLOW_R1_Kit.zip
+      - run: |
+          echo '1a0a64388c410f76f7d79b615d143a3a474bc34c7957a99915b4c0cc5bd3ba08  FLOW_R1/Yujian_FLOW_R1_Kit.zip' | sha256sum -c -
+          unzip -o FLOW_R1/Yujian_FLOW_R1_Kit.zip reference/detail-AC1.html
+          python3 -m venv "$RUNNER_TEMP/refenv"
+          "$RUNNER_TEMP/refenv/bin/pip" install --disable-pip-version-check playwright==1.51.0
+          "$RUNNER_TEMP/refenv/bin/python" DETAIL_FIX_1229/reference.py reference/detail-AC1.html frames
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          repository: pan277942135/Yujian_App_Aistudio
-          ref: f177361236e1d5aef5ee0c42e2dcb2b6483ba168
-          path: android
-          persist-credentials: false
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.3.1'
-          cache-disabled: true
-      - working-directory: android
-        run: |
-          git apply --check ../DETAIL_FIX_1229/detail.patch
-          git apply ../DETAIL_FIX_1229/detail.patch
-          git diff --check
-          bash ../DETAIL_FIX_1229/build.sh
-      - name: Allow the ephemeral runner to use its KVM device
-        run: sudo setfacl -m u:"$(id -un)":rw /dev/kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 36
-          arch: x86_64
-          target: google_apis
-          disable-animations: false
-          emulator-options: -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
-          script: cd android && ANDROID_SERIAL=emulator-5554 DISPOSABLE_DETAIL_AVD=YES bash ../DETAIL_FIX_1229/probe.sh ../proof
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: R2-detail-candidate-f177361
-          path: |
-            proof/*.png
-            proof/*.tsv
-            proof/*.sha256
-            proof/config.txt
-            proof/*.mp4
-            proof/*.txt.sha
+          name: AC1-design-only
+          path: frames/
           retention-days: 5
