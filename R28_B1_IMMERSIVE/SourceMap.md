@@ -1,0 +1,32 @@
+# Android Main 调用链与变更定位
+
+[编制快照 0ee2b19a2d894fb381f5e1f8da4093f3f991dd90](https://github.com/pan277942135/Yujian_App_Aistudio/commit/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90)，2026-12-30。状态指向产品源码 f3b47e8726ae0ccf9738adde11ab38a7b9f7a794。下表为源码事实和开发建议，未用模拟器证实产品缺陷。行号仅供此快照导航，开工、集成两次对最新 Main 按符号和实调路径重定位。
+
+| 源码 | 行 | 观察与处理 |
+|---|---|---|
+| [RecognitionResultScreen.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-result-ui/src/main/java/com/yujian/ai/ui/screens/RecognitionResultScreen.kt#L346) | 346–357，1123–1274 | 按身份 claim，保护区优先 handoff → master → detections。留意 master 存在但其 bounds 无效时的后备路径，pendingState 不沿用已确认布局。收到 plan 后写 face.displayPlan。 |
+| [FishScanRevealScene.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/FishScanRevealScene.kt#L257) | 257–306，1319–1374，1526–1557 | 存在预量与 fallback，末帧发布 finalPlan、sharedCrop、ink、水线。把下一页的同一套实测尺寸前移给交接目标，不改 R27 扫描与游动资格。 |
+| [FlowTransfer.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/FlowTransfer.kt#L32) | 32–89 | 核对一次性领取、首帧实绘和旧层退出。首个可见偏差定位到这三个事件，禁止丢失身份检查。 |
+| [ResultSurface.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/ResultSurface.kt#L90) | 90–120，248–333，470–607，708–755 | 原先先量 form，heroLimit 再求图，鱼名嵌入 form。R28 名称归入共享浮层，表单预算与图片计划一次求定。保留语义、校验、回执和编辑键盘可达性。 |
+| [PhotoDisplayPlan.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/PhotoDisplayPlan.kt#L100) | 100–178，196–256，286–391，392–460 | 现有 solve 走自然高度及裁切分支。canonicalComposition 只存比例和 crop，solveCanonical 用 w/pw，不能重放任意原点、正留边与缩放。保留旧协议，给 R28 新增无损重放路径。 |
+| [RecognitionResultHeroABFlip.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-result-components/src/main/java/com/yujian/ai/ui/screens/RecognitionResultHeroABFlip.kt#L73) | 73，137–188 | 本地或继承 plan 与绘制尺寸不符时会回到 sharedCropPlan/solve，并在绘制阶段写 state.displayPlan。禁止临时翻面姿态反写成保存的 A。 |
+| [FishScanResultHandoff.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/FishScanResultHandoff.kt#L47) | 47，66–104 | 沿用同 Session、Attempt、图、摘要、版本的发布和一次性领取。投影与构图版本一并传递。 |
+| [WaterFrame.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/WaterFrame.kt#L29) | 29–85 | full.bottom 当前代表 seam。R28 将可见水线、主图裁区底部和背景画布分开，保留根坐标和可见裁剪语义。 |
+| [InkSpeciesTitle.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/InkSpeciesTitle.kt#L31) | 31–85 | 核对既有字体、基线与字形边界，K11 终点和正式标题共用实测字框。 |
+| [YujianApp.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/YujianApp.kt#L3274) | 3274–3331，3419–3456 | 成功保存后按图 ID 和版本选 faceState.displayPlan，再写 ResultPhotoCompositionStore 与照片飞行起点。沿用成功、失败、重复点击与归属分支。 |
+| [ResultPhotoCompositionStore.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/ui/recorddetail/ResultPhotoCompositionStore.kt#L16) | 16–71 | V1 写 photoIdentity/photoVersion，但 load 主要以 recordId/clientRecordId 与 sourceVersion 匹配，只返回 cropNorm 和 heroAspect。补 owner、可信图版本及完整矩阵校验。 |
+| [FishRecordDetailScreen.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordDetailScreen.kt#L224) | 224–268，315–320，345–376，413–498，750–785，850–887 | 异步读图、验证蒙版；尺寸未就绪时有方图占位。已读 canonical 仍经 forDetail。浏览态直接重放，详情滚动和编辑单独做临时变换。 |
+| [DetailViewport.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/ui/recorddetail/DetailViewport.kt#L16) | 16–59 | browse=(v−516) 限制在 245–402，再缩放。forDetail 按头部与 bounds 重新求 zoom 和 x/y。不得在稳定浏览态再次选窗。 |
+| [FishRecordHeroCard.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/ui/recorddetail/FishRecordHeroCard.kt#L176) | 176–245，497–568，592 起 | local、remote、fallback、图层翻转和原图查看均核对相同计划。保留 layeredFlipReady、真实 cutout 和 cleanRealm 验证。 |
+| [DetailFields.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/ui/recorddetail/DetailFields.kt#L43) | 43–150 | 原鱼名、长重、地点、时间与输入区占高分离。复用已有编辑状态，改浏览态位置与字号，不重复挂载标题。 |
+| [FlowR2VisualAnchor.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/ui/recorddetail/FlowR2VisualAnchor.kt#L4) | 4–31 | 保留整页与快改共用锚点，恢复记录和可见项偏移。 |
+| [FishMediaPicker.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/ui/recorddetail/FishMediaPicker.kt#L93) · [FishMemoryActionLayout.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/app/src/main/java/com/yujian/ai/ui/recorddetail/FishMemoryActionLayout.kt#L11) | 93–169，11–28 | FishRecordDetailScreen 第 938–965 行的 memoryKey 项调用此选择器和三入口。复用已有添加影像、继续拍照、录制视频及权限回流，不误改旧版生成区。 |
+| [RealmSpec.kt](https://github.com/pan277942135/Yujian_App_Aistudio/blob/0ee2b19a2d894fb381f5e1f8da4093f3f991dd90/recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/RealmSpec.kt#L30) | 30–96 | 坐标基于真实 cut、bounds、photo，A 为前表面投影，B 用实鱼素材等比安置，首页卡片不跟随更改。 |
+
+## 可复算的差异
+
+在 393×872 设计坐标上，原 DetailLayout 的普通高度为 356。冻结算法对 1600×900、主框 [0.2,0.4,0.8,0.6] 给出 L3，图窗高 374.96，比例 0.3760416667，左上角 (−104.3333,13.87855)，可见原图占窗约 90.26%，主框保留率 100%。若把这个 crop 给旧 solveCanonical，它用 393/1600，即 0.245625，且 crop.top 为 0，无法恢复正的 y。仅重调详情高度、只存裁区、只把 Fit 改为 Crop 均不能解决这个例子。正式设备的首个偏差仍要用对应帧和计划日志确认。
+
+## 与并行工作共存
+
+监测 ResultSurface、RecognitionResultScreen、YujianApp、DetailFields 以及 V1.1 适配器的并行改动。已合入的 LOCATION_R31、钓获时间 R2、鱼种选择器、R27 运动、手记与账号修复保留其行为。导入参考包不代表可以替换这些模块。对照当前模块依赖图，优先在已有共享 recognition-ui 中提供纯几何和绘制接口，app 负责持久化，recognition-result-ui 编排，禁止向底层引入 app 反向依赖。

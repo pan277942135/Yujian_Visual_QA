@@ -1,0 +1,1 @@
+启动 R28_B1_IMMERSIVE。读取 pan277942135/Yujian_Visual_QA 同版目录的 Contract.md，自动取包校验，按最新 Android origin/main 执行识别结果与鱼获详情 A/B 增量开发。快速开发、V1.1 实时对比、精准修复，按门禁直接 Push Main，CI 后台跟踪。保留旧停测，不发布。
