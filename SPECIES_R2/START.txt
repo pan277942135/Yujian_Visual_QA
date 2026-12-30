@@ -1,0 +1,1 @@
+启动 SPECIES_R2，读取 pan277942135/Yujian_Visual_QA@main 的 SPECIES_R2/Contract.md，自动拉取同版资源包，基于最新 Android Main 按合同快速开发、实时对比、精准修复，验收后直推 Main，CI 后台运行。
