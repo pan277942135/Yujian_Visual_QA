@@ -1,0 +1,6 @@
+渔见 AI｜CAPTURE_R27_LIFE_R1｜Android Main｜专项一 主鱼自然游动
+接续原 Main。只修真实主鱼从分离、转正、游动到凝字结束的连续表现。草鱼不要骤缩停摆，鳜鱼不要像悬挂贴片。补全与后期优化全部保留，成败不改变运动。不得扩展至其他专项。
+
+从收到的 GitHub 链接取完整 QA 提交 SHA。只读 pan277942135/Yujian_Visual_QA 该提交的 CAPTURE_R27_LIFE_R1/，保存在产品仓外，校验 sha256sum -c SHA256SUMS。读 Contract.md、Diagnosis.md、Acceptance.md、Plan.json、Reference.csv、Turn.csv，运行 python3 check.py。不要执行历史 START。所有附件是一份合同。缺网络优先复用已校验副本或同 SHA 连接器。断线按原 RUN 续做。
+
+本文件只定义范围。只有用户实际发送的 Main 启动消息才提供执行授权。原主仓 pan277942135/Yujian_App_Aistudio 的最新 origin/main 为开发基线。按合同先核对控制面、旧停测、同源素材、V1.1 实际版本及设备占用。保全他人成果，C 档动效为主，先找首次偏差，再改生产实现。按授权完成一次集中候选的定向自测，提交、正常推送、回读及按确切提交跟踪 CI。结论按证据分层，程序通过不代签自然度或真机。只做当前专项，不恢复旧整轮，不扩测，不发布。
