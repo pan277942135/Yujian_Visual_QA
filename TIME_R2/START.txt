@@ -1,0 +1,1 @@
+执行 pan277942135/Yujian_Visual_QA@main 的 TIME_R2/Contract.md，取同提交资源包，基于最新 Android main 快速开发，V1.1 实时对比、精准修复，验收后直接 Push Main，CI 后台运行。
