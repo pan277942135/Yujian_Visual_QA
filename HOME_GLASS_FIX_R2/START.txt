@@ -1,0 +1,1 @@
+V1.1 验证并推送 Main 后，读取并执行 pan277942135/Yujian_Visual_QA@main 的 HOME_GLASS_FIX_R2/Contract.md，验收通过直接推送 Android Main，CI 后台运行。
