@@ -1,0 +1,1 @@
+执行 pan277942135/Yujian_Visual_QA@main 的 LOCATION_R31/Contract.md，自动取同版资源包，V1.1 实时对比，验收通过直推 Android Main，CI 后台运行。
