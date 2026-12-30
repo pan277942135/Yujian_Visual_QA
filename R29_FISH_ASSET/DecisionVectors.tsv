@@ -1,0 +1,29 @@
+id	case	input_delta	B	motion	base	assertion
+V01	D1	正常同源安全独立鱼，方向明确且路径安全	YES	L4	KEEP	结果与详情均为当次真实鱼
+V02	D3	可信鱼贴边1.2%或触边，旧 separated=false	YES	L4	KEEP	只变形态判据，不失资格
+V03	D3	可信鱼外接框覆盖率在26%两侧，旧 axialSupport=false	YES	L4	KEEP	演出之后的旧分类不能再拒绝
+V04	D3	天然鳍、未闭合修补缺口，原始成品安全	YES	L4	KEEP	不虚构鳍，不要求修补成功
+V05	D3	普通增强审核失败返回 CLEAN_ORIGINAL	YES	L4	KEEP	基础层可恢复
+V06	D3	开播只锁基础层，增强迟到	YES	L4	KEEP	首帧不等待，合法新版本下次进场可用
+V07	D3	增强已核验，随后附件损坏	YES	L4	KEEP	先采用增强，损坏后可恢复基础
+V08	D5	手部或邻鱼已安全清除，隔离位图与源对象不同	YES	L4	KEEP	禁区 alpha 为零，重新解码与转场不回流
+V09	D5	两个候选原框重叠，已消歧且隔离成品独立	YES	L4	KEEP	保留主鱼，禁用竞争主体
+V10	D4	头向不明或头尾证据冲突，可分离有安全长轴	YES	L2	KEEP	不猜方向，原地游动
+V11	D4	头向明确，背向证据不足，安全直游可用	YES	L3	KEEP	不强转，不错误翻转
+V12	D4	空间无法前游，安全原地网格可用	YES	L2	KEEP	不出界，真实形变
+V13	D4	高级网格截面不足，轻量形变可用	YES	L2	KEEP	不能仅静态
+V14	D4	用户开启减少动态，可信基础成果已存在	YES	L1	KEEP	静态可翻，解除限制后恢复能力
+V15	D4	无可用动态渲染，静态可画	YES	L1	KEEP	标原因，保留重试，不改资产能力
+V16	D1	原场景资源缺失，校验过的兼容静态场景可用	YES	L1	KEEP	兼容场景可辨，不改原场景绑定
+V17	D1	所有可用水境暂不可用，但已有安全鱼	RETRY	NONE	KEEP	显示待恢复，拒绝假成功
+V18	D5	严重断裂，仅有可信局部	NO	LOCAL	REJECT	保留原照局部，不开放独立鱼境
+V19	D5	没有真实蒙版且无已验证历史成果	NO	NONE	REJECT	不借上次成果
+V20	D5	污染未清且无法安全隔离，无可信局部	NO	NONE	REJECT	不展示可疑像素
+V21	D5	无可证明的主鱼归属	NO	NONE	REJECT	拒绝跨鱼替代
+V22	D7	owner 或 client 与记录实际关联不符	NO	NONE	REJECT	隔离错误引用，原主人资产不删
+V23	D7	换图、版本不符或旧 Attempt 晚到	NO	NONE	REJECT	拒绝旧资产，等待匹配的新资产
+V24	D2	从 B 保存并强停，增强未完成，基础已暂存	YES	L4	KEEP	同记录恢复，不依赖进程内缓存
+V25	D6	合法旧档仅有未复核的 raw	RETRY	NONE	REVIEW	复核前仅 A，不能直接展示
+V26	D6	当前业务已提交但本地写入失败且没有可用持久副本	RETRY	NONE	PENDING	明示恢复缺口，禁止重复业务提交
+V27	D8	只编辑鱼名，照片、归属和记录版本仍有效	YES	L4	KEEP	沿用原鱼与原 A 计划
+V28	D6	增强候选试图恢复禁区，另有已审安全基础	YES	L4	KEEP	拒绝错误增强并保留安全基础

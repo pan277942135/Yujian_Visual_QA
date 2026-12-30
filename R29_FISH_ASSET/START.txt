@@ -1,0 +1,10 @@
+启动 R29_FISH_ASSET ｜ 渔见 AI｜R29 鱼体成果统一管理、鱼境全流程可用与可靠持久化专项
+
+接续原 Android Main Codex，产品仓 pan277942135/Yujian_App_Aistudio，动态最新 origin/main。用户已冻结本方案，授权本专项增量开发、必要兼容改造与定向自测修复，满足当前仓规后直接正常 Push Main，CI 后台运行。无需逐阶段确认。保留其他工作，不新建产品分支、不自动发布。
+
+1. 从 pan277942135/Yujian_Visual_QA 按接续指令指定的同一提交取得 R29_FISH_ASSET 完整目录至仓外。若只给 main 路径，先解析其提交再固定整目录。目录内执行 sha256sum -c SHA256SUMS 和 python3 check.py。通读 Contract.md、SourceMap.md、Persistence.md、Acceptance.md、Cases.tsv、DecisionVectors.tsv、ledger.empty.json。指令文件不拷入产品仓。
+2. 按 AGENTS.md 和 CONTROL_PLANE_REGISTRY.yaml 准入。先核对真实工作区、并行改动、原任务断点、最新 Main、新旧失败预算与设备租约。按语义重新定位，文中 Android SHA 只作定位。首次冻结私有计划，续接只追加原账。
+3. 先找原机 R28-B.1 两个归档受阻样本和 F3/F4 首败证据，复用可核验同源证据，补第一处异常的观测。无原样本时用获准同类真实素材并明确标注。先让一条真实鱼打通结果 B、保存、详情 B 及强停重开，再验证隔离、增强失败、进程中断与反例。
+4. 同一安全基础鱼贯穿演出、结果、保存、详情。补全和优化全部保留，成功、失败、迟到都不剥夺基础资格。可转正前游则前游，头向不明原地游。保留真实来源、禁区、账号、数据完整性与局部运动保护。禁止只改 canArchive、硬置 complete 或显示空按钮。
+5. 快速开发、V1.1 实时对比、精准修复。按 V1.0 D 主档附 A/B/C 证据，复用健康独占 AVD 与增量构建。禁止重开旧全量、历史停测和无效重试。保留 R27 首帧和流畅度、R28-B.1 构图及并行成果。
+6. 按批提交可独立成立的源码与测试，状态检查点分开。正常推 main 并回读，后台跟进精确 SHA 的 CI。按 Acceptance.md 交中文简报。资源、真机、人审或设备证据不足如实待验，继续独立工作，不把编译通过当作产品签收。
