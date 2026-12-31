@@ -1,0 +1,13 @@
+path	git_blob
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/ScanFraming.kt	38c4758b37ac464d9ec30f16a600243589493b25
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/ScanProjection.kt	305b5431913b9c9c0a614a6f05ac51fc034a2b05
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/FlowDrawing.kt	987d3fcb1dc83315fc00146d2820cb7a546caf94
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/FlowR2MainSurround.kt	29620b56161246669d20de6a526a42d914acd8a2
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/WaitGlow.kt	5b7c4b074f6c10e5a50fbb442cd9dcd004586b7c
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/WaitGlowRenderer.kt	f9ccdd53603e987758cf2097542208e762d40eb9
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/FishScanRevealScene.kt	b6089f77c7cad004733824ab9ea299e4af55e926
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/FishScanRevealOverlay.kt	98dbadb1b945fcecdf0f187f2f59bc184981ae37
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/ScanWave.kt	afdb8245a9b6dbc93a9115cb4a958202358880aa
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/SharedAquaGlassPlate.kt	9dc140768e53ccb3e0a994f2dd09ba3b7ea985b0
+recognition-ui/src/test/java/com/yujian/ai/ui/recognition/v3/R27ProjectionTest.kt	3c508e78d61bf66777669cd3351717ff44d6e7e3
+recognition-ui/src/androidTest/java/com/yujian/ai/ui/recognition/v3/FlowR2MainEdgeTest.kt	007f8a6d4d6c5be855e63529fa3d6fd9df33684e

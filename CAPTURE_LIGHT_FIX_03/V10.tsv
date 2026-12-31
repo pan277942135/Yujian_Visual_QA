@@ -1,0 +1,11 @@
+id	name	role	path	width	height	anchorX	anchorY	sha256	git_blob	bytes
+r262_valley	溪谷天光	Reveal	app/src/main/assets/fish_realm/v10/Yujian_Valley_Reveal.png	1024	1536	0.5	0.15	b5b15f7e49335d199dbf7c71b65865348e61d8ecf97ce10033fc8ccd739bee92	29922397eaab2418d7d230223e8726ce169538c1	2271955
+r262_valley_b	溪谷天光	BFace	app/src/main/assets/fish_realm/v10/Yujian_Valley_BFace.png	1254	1254	0.5	0.3	06aa772ed6f6de8455f34e3a30f19ece13ec776624150ddd5d6add5cea520614	fee6820961ffa131d17454ff5e49386fb455092e	2350421
+r262_alpine	雪峰蓝湖	Reveal	app/src/main/assets/fish_realm/v10/Yujian_Alpine_Reveal.png	1024	1536	0.5	0.15	3610bfe84dd1f9c9344ba99b0c324370e307cbdc194f297e3ce52c4ca5d3c475	231dd97b98bdf8ae987cead423d4cf4e584e5d30	2264398
+r262_alpine_b	雪峰蓝湖	BFace	app/src/main/assets/fish_realm/v10/Yujian_Alpine_BFace.png	1254	1254	0.5	0.19	c18bbce1bbca091723a1280ae5ef01eefb88178d4c442510f24795abcd78d487	f220ae10c8e51337e67d14a1f1c463f11d637cc5	2514085
+r262_reeds	芦湾落金	Reveal	app/src/main/assets/fish_realm/v10/Yujian_Reeds_Reveal.png	1024	1536	0.14	0.15	b11712a95c9c1be68c16f5f8bfcce397e360bf18e7b8b1d342059f97c2092c40	775aaa4ae9d97734810b40be19b9dc918fa8fd96	2088443
+r262_reeds_b	芦湾落金	BFace	app/src/main/assets/fish_realm/v10/Yujian_Reeds_BFace.png	1254	1254	0.5	0.32	15ad038bd96799acf160510db514c69f693d36876363673daa203a0865b1393d	3086a43fd3781adcb5c088268454721e1c9754e7	2238097
+r262_lotus	荷塘听雨	Reveal	app/src/main/assets/fish_realm/v10/Yujian_Lotus_Reveal.png	1024	1536	0.18	0.15	0a27c977f7807092ea93804de74f9743a203203dbaa15100b565afab2f312668	4187516d838f898fa32366cfd753981c8959bd49	2119972
+r262_lotus_b	荷塘听雨	BFace	app/src/main/assets/fish_realm/v10/Yujian_Lotus_BFace.png	1254	1254	0.5	0.34	f2252585e7fa3d436d43d8cc8fc22d4587e735047500215fcbb0b7af09287daa	c797badcdad1def840e09bd11b7ac596d4e9ca79	2255482
+r262_moon	月照石潭	Reveal	app/src/main/assets/fish_realm/v10/Yujian_Moon_Reveal.png	1024	1536	0.5	0.15	148f0aceeb071bd087d8bae02aa9341e8ffbc91b8d0e8fada2fda816346a80c6	ae14707abf13c5b4c5d97da4bd5b8de1df4fc71a	2209436
+r262_moon_b	月照石潭	BFace	app/src/main/assets/fish_realm/v10/Yujian_Moon_BFace.png	1254	1254	0.5	0.19	a659feb153b445883f63246e3c6d9c30eed3f67e8590cdd8c129192905610191	6a83082be28055e86a9074c8d6ecb70fad1094b1	2392537
