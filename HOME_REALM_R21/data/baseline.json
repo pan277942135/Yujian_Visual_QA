@@ -1,0 +1,73 @@
+{
+  "repo": "pan277942135/Yujian_App_Aistudio",
+  "issue_sha": "0e187f9825df438dc5013e772156ac55cba623a4",
+  "ref": "refs/remotes/origin/main",
+  "authority": "R2: home/flip/slide/glass. R2.1: launch/landing only.",
+  "view": [
+    393,
+    850
+  ],
+  "rate_hz": 60,
+  "platform": "Chromium 131 · controlled reference only",
+  "key": {
+    "0": "mandarin",
+    "1": "grass",
+    "2": "common_carp",
+    "3": "yellow_catfish",
+    "4": "crucian_carp",
+    "5": "grass",
+    "6": "common_carp"
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "id": "r262_valley",
+      "sky": "sky0.webp",
+      "water": "water0.webp",
+      "wl": 297,
+      "skyEnd": 0.506,
+      "skyHorizon": 0.46,
+      "align": 0.19
+    },
+    {
+      "index": 1,
+      "id": "r262_alpine",
+      "sky": "sky1.webp",
+      "water": "water1.webp",
+      "wl": 266,
+      "skyEnd": 0.352,
+      "skyHorizon": 0.26,
+      "align": 0.69
+    },
+    {
+      "index": 2,
+      "id": "r262_reeds",
+      "sky": "sky2.webp",
+      "water": "water2.webp",
+      "wl": 318,
+      "skyEnd": 0.341,
+      "skyHorizon": 0.26,
+      "align": 0.2
+    },
+    {
+      "index": 3,
+      "id": "r262_lotus",
+      "sky": "sky3.webp",
+      "water": "water3.webp",
+      "wl": 312,
+      "skyEnd": 0.344,
+      "skyHorizon": 0.26,
+      "align": 0.15
+    },
+    {
+      "index": 4,
+      "id": "r262_moon",
+      "sky": "sky4.webp",
+      "water": "water4.webp",
+      "wl": 306,
+      "skyEnd": 0.347,
+      "skyHorizon": 0.26,
+      "align": 0.6
+    }
+  ]
+}
