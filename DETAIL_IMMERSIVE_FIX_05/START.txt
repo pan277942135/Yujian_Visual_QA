@@ -1,0 +1,1 @@
+执行 DETAIL_IMMERSIVE_FIX_05，读完整合同包，基于 Android 最新 main 实改详情，水光拉齐指定结果稿，保护 01–04。仅一轮自测、集中修复、一轮回归，成败入账，均直接 Push main，核实该 SHA 的 Android CI 触发并跟到终态。
