@@ -1,0 +1,78 @@
+id	action	photo	name	scene	now_s	hit_count
+S0	巡游 mandarin	photo0	鳜鱼	0	1.6	1
+G0	巡游 mandarin	photo0	鳜鱼	0	1.6	5
+T0_0	转身 mandarin	photo0	鳜鱼	0	5.60833	5
+T0_1	转身 mandarin	photo0	鳜鱼	0	6.10833	5
+T0_2	转身 mandarin	photo0	鳜鱼	0	6.60833	5
+S1	巡游 grass	photo1	草鱼	1	1.6	1
+G1	巡游 grass	photo1	草鱼	1	1.6	5
+T1_0	转身 grass	photo1	草鱼	1	5.025	5
+T1_1	转身 grass	photo1	草鱼	1	5.525	5
+T1_2	转身 grass	photo1	草鱼	1	6.025	5
+S2	巡游 carp	photo2	鲤鱼	2	1.6	1
+G2	巡游 carp	photo2	鲤鱼	2	1.6	5
+T2_0	转身 carp	photo2	鲤鱼	2	6.075	5
+T2_1	转身 carp	photo2	鲤鱼	2	6.575	5
+T2_2	转身 carp	photo2	鲤鱼	2	7.075	5
+S3	巡游 yellow	photo3	黄颡鱼	4	1.6	1
+G3	巡游 yellow	photo3	黄颡鱼	4	1.6	5
+T3_0	转身 yellow	photo3	黄颡鱼	4	4.075	5
+T3_1	转身 yellow	photo3	黄颡鱼	4	4.575	5
+T3_2	转身 yellow	photo3	黄颡鱼	4	5.075	5
+S4	巡游 crucian	photo4	鲫鱼	3	1.6	1
+G4	巡游 crucian	photo4	鲫鱼	3	1.6	5
+T4_0	转身 crucian	photo4	鲫鱼	3	3.725	5
+T4_1	转身 crucian	photo4	鲫鱼	3	4.225	5
+T4_2	转身 crucian	photo4	鲫鱼	3	4.725	5
+F0	点草鱼 · 留在原水境	photo1	草鱼	0	1.6	5
+F450	点草鱼 · 留在原水境	photo1	草鱼	0	2.05	5
+F960	点草鱼 · 留在原水境	photo1	草鱼	0	2.56	5
+F1130	点草鱼 · 留在原水境	photo1	草鱼	0	2.73	5
+Fflip	翻面中点	photo1	草鱼	1	2.73	0
+Fback	草鱼原照	photo1	草鱼	1	2.73	0
+D25	向左滑 0.25	photo0	鳜鱼	0	1.6	0
+D50	向左滑 0.5	photo0	鳜鱼	1	1.6	0
+D75	向左滑 0.75	photo0	鳜鱼	1	1.6	0
+B0	无分割	photo0	鳜鱼	0	1.6	0
+M150	切单鱼	photo0	鳜鱼	0	1.75	5
+M320	切单鱼	photo0	鳜鱼	0	1.92	5
+M620	切单鱼	photo0	鳜鱼	0	2.22	1
+W200	点水面	photo0	鳜鱼	0	1.8	5
+W650	点水面	photo0	鳜鱼	0	2.25	5
+W1330	点水面	photo0	鳜鱼	0	2.93	5
+W3100	点水面	photo0	鳜鱼	0	4.7	5
+E0_0000	入水 0 ms	photo0	鳜鱼	0	0	0
+E0_0550	入水 550 ms	photo0	鳜鱼	0	0.55	0
+E0_1290	入水 1290 ms	photo0	鳜鱼	0	1.29	0
+E0_1920	入水 1920 ms	photo0	鳜鱼	0	1.92	0
+E0_2450	入水 2450 ms	photo0	鳜鱼	0	2.45	0
+E0_2780	入水 2780 ms	photo0	鳜鱼	0	2.78	0
+E0_2910	入水 2910 ms	photo0	鳜鱼	0	2.91	0
+E0_3090	入水 3090 ms	photo0	鳜鱼	0	3.09	0
+E0_3260	入水 3260 ms	photo0	鳜鱼	0	3.26	0
+E0_3570	入水 3570 ms	photo0	鳜鱼	0	3.57	0
+E0_3900	入水 3900 ms	photo0	鳜鱼	0	3.9	0
+E0_4340	入水 4340 ms	photo0	鳜鱼	0	4.34	0
+E0_4700	入水 4700 ms	photo0	鳜鱼	0	4.7	0
+E0_4799	入水 4799 ms	photo0	鳜鱼	0	4.799	0
+E0_4800	入水 4800 ms	photo0	鳜鱼	0	4.8	5
+E0_4817	入水 4817 ms	photo0	鳜鱼	0	4.817	5
+E0_5400	入水 5400 ms	photo0	鳜鱼	0	5.4	5
+E0_6200	入水 6200 ms	photo0	鳜鱼	0	6.2	5
+E0_7000	入水 7000 ms	photo0	鳜鱼	0	7	5
+E1_1920	入水 1920 ms	photo1	草鱼	1	1.92	0
+E1_2910	入水 2910 ms	photo1	草鱼	1	2.91	0
+E1_3260	入水 3260 ms	photo1	草鱼	1	3.26	0
+E1_4800	入水 4800 ms	photo1	草鱼	1	4.8	5
+E2_1920	入水 1920 ms	photo2	鲤鱼	2	1.92	0
+E2_2910	入水 2910 ms	photo2	鲤鱼	2	2.91	0
+E2_3260	入水 3260 ms	photo2	鲤鱼	2	3.26	0
+E2_4800	入水 4800 ms	photo2	鲤鱼	2	4.8	5
+E3_1920	入水 1920 ms	photo3	黄颡鱼	4	1.92	0
+E3_2910	入水 2910 ms	photo3	黄颡鱼	4	2.91	0
+E3_3260	入水 3260 ms	photo3	黄颡鱼	4	3.26	0
+E3_4800	入水 4800 ms	photo3	黄颡鱼	4	4.8	5
+E4_1920	入水 1920 ms	photo4	鲫鱼	3	1.92	0
+E4_2910	入水 2910 ms	photo4	鲫鱼	3	2.91	0
+E4_3260	入水 3260 ms	photo4	鲫鱼	3	3.26	0
+E4_4800	入水 4800 ms	photo4	鲫鱼	3	4.8	5
