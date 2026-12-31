@@ -1,0 +1,1 @@
+读取 pan277942135/Yujian_Visual_QA 的 REALM_SWIM_FIX_08.1/PLAN.md 及配套资源，按冻结 R2 在 Yujian_App_Aistudio 最新 main 实改，先修 08 接管与翻面再落实三段游动，保护 01–08 含 05.1，仅一轮自测、一次针对修复和一轮回归，逐项写明成败与阻塞，无论通过与否直接 Push main，跟踪同 SHA 双 CI 至终态并回报。
