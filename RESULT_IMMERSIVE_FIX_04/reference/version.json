@@ -1,0 +1,26 @@
+{
+  "revision": "2026.12.31-01",
+  "platform": 69,
+  "view": {
+    "name": "高置信 · 沉浸结果",
+    "url": "media/038f9ea08a84d1b9e8d1bad56d4d.avif",
+    "w": 910,
+    "h": 1728,
+    "thumb": "media/038f9ea08a84d1b9e8d1bad56d4d-s.webp",
+    "source": "Yujian_Result_R26.2-R3_Immersive.avif",
+    "sha256": "038f9ea08a84d1b9e8d1bad56d4d68fe30b03fd83b29a814b7b182a759e5adf1",
+    "sourceSha256": "038f9ea08a84d1b9e8d1bad56d4d68fe30b03fd83b29a814b7b182a759e5adf1",
+    "original": "media/038f9ea08a84d1b9e8d1bad56d4d.avif",
+    "originSize": [
+      910,
+      1728
+    ],
+    "originalName": "Yujian_Result_R26.2-R3_Immersive.avif"
+  },
+  "solver_sha256": "402a0d41a1d252e62a33e9c195437094db35d1e78c01b66aee133f2936f5aa66",
+  "board_sha256": "41abcdec283578150b63621c71824edf164fc7dc40d46ca2bda60d4bce98e9a1",
+  "atlas_sha256": "ebbe35ddc9a1f32b0973d58c4528aabdba1f52e8494774886eb825c6002c76ab",
+  "optics_sha256": "a8267f44b7b6d85648a1fb7cabbb1691fe372df2f7902d0bb7db83ed35f71a0b",
+  "source": "https://yujian-prototype-lab.pan277942135.chatgpt.site/#/review/result/R26.2-R3?view=single&s=0",
+  "composition": "https://yujian-prototype-lab.pan277942135.chatgpt.site/r28-b-1.html#design"
+}

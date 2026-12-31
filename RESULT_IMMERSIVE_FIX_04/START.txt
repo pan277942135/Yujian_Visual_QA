@@ -1,0 +1,1 @@
+启动 RESULT_IMMERSIVE_FIX_04，读取同目录 README 和完整合同并校验资源。基于 Android 最新 main 实改结果 A 面与接管，保护 01–03，不扩项。自测一轮、针对性修复一次、回归一轮，成败入账，无论通过与否直接 Push main，确认该 SHA 的 Android CI 触发并跟到终态。
