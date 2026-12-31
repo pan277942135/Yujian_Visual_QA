@@ -1,0 +1,63 @@
+{
+  "repository": "pan277942135/Yujian_App_Aistudio",
+  "workflow": ".github/workflows/android.yml",
+  "branch": "main",
+  "event": "push",
+  "head_sha": null,
+  "remote_verified": false,
+  "run_id": null,
+  "url": null,
+  "run_attempt": null,
+  "queried_at": null,
+  "finished_at": null,
+  "status": "NOT_STARTED",
+  "conclusion": null,
+  "first_failed_job": null,
+  "first_failed_step": null,
+  "evidence": null,
+  "artifacts": [],
+  "blocker": null,
+  "delivery": {
+    "artifact_id": null,
+    "artifact_url": null,
+    "variant": null,
+    "sdk_version": null,
+    "device": null,
+    "install_evidence": null,
+    "signature_evidence": null,
+    "checked_at": null,
+    "apk_sha256": null,
+    "installed_apk_sha256": null,
+    "ci_apk_sha256": null,
+    "artifact_head": null,
+    "artifact_run": null,
+    "artifact_attempt": null,
+    "expired": null
+  },
+  "checks": {
+    "APK_STATIC": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "MAP_RUNTIME": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "FIX_RUNTIME": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "REVERSE_RUNTIME": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "SAVE_RELOAD": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "HUAWEI": {
+      "status": "NOT_RUN",
+      "evidence": null
+    }
+  }
+}

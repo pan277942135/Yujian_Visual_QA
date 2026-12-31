@@ -1,0 +1,139 @@
+{
+  "url": "https://yujian-prototype-lab.pan277942135.chatgpt.site/#/review/location/R3.1?view=single&s=0",
+  "revision": "2026.12.30-07",
+  "module": {
+    "id": "location",
+    "title": "钓获地点",
+    "group": "核心流程",
+    "icon": "pin",
+    "version": "R3.1",
+    "status": "已冻结",
+    "intro": "地图选点版 · 高保真与 Demo 操作体验已冻结",
+    "issues": [],
+    "kit": [],
+    "demo": "location31",
+    "views": [
+      {
+        "name": "01-A 默认选点 · 已冻结",
+        "url": "media/location31-A.webp",
+        "thumb": "media/location31-A-s.webp",
+        "source": "location31-A.webp",
+        "w": 842,
+        "h": 1867,
+        "sha256": "258b3a397ea99a670eb603c60fbdf903edff1992af46535e5a6f2d5ea0283c40",
+        "sourceSha256": "258b3a397ea99a670eb603c60fbdf903edff1992af46535e5a6f2d5ea0283c40",
+        "original": "media/location31-A.webp",
+        "originalName": "location31-A.webp",
+        "originSize": [
+          842,
+          1867
+        ]
+      },
+      {
+        "name": "01-B 精准选点 · 已冻结",
+        "url": "media/location31-B.webp",
+        "thumb": "media/location31-B-s.webp",
+        "source": "location31-B.webp",
+        "w": 841,
+        "h": 1870,
+        "sha256": "2a62cc85daffa6ecba79edd87216ea32040d19dc282eb13263130b71ace783cc",
+        "sourceSha256": "2a62cc85daffa6ecba79edd87216ea32040d19dc282eb13263130b71ace783cc",
+        "original": "media/location31-B.webp",
+        "originalName": "location31-B.webp",
+        "originSize": [
+          841,
+          1870
+        ]
+      },
+      {
+        "name": "01-D 搜索 · 已冻结",
+        "url": "media/location31-D.webp",
+        "thumb": "media/location31-D-s.webp",
+        "source": "location31-D.webp",
+        "w": 841,
+        "h": 1870,
+        "sha256": "9b1f3f166b9b5ef4798b8d12976f1a6721cfaac62a0f1b8da2d916d96b76dcda",
+        "sourceSha256": "9b1f3f166b9b5ef4798b8d12976f1a6721cfaac62a0f1b8da2d916d96b76dcda",
+        "original": "media/location31-D.webp",
+        "originalName": "location31-D.webp",
+        "originSize": [
+          841,
+          1870
+        ]
+      },
+      {
+        "name": "03 首次确认 · 已冻结",
+        "url": "media/location31-03.webp",
+        "thumb": "media/location31-03-s.webp",
+        "source": "location31-03.webp",
+        "w": 844,
+        "h": 1864,
+        "sha256": "e95f2833a45a73b7203a8a4ce8e06c84d660f6a0fabec9d8cf3547a154570fbe",
+        "sourceSha256": "e95f2833a45a73b7203a8a4ce8e06c84d660f6a0fabec9d8cf3547a154570fbe",
+        "original": "media/location31-03.webp",
+        "originalName": "location31-03.webp",
+        "originSize": [
+          844,
+          1864
+        ]
+      }
+    ],
+    "hint": "点使用当前位置，选仅使用期间允许，确认默认填入后保存并试拍下一条。定位与地图均为模拟。",
+    "note": "01-A、01-B、01-D、03 高保真及 R3.1 Demo 操作体验已冻结。地图、卫星图、权限和搜索均为模拟。",
+    "traits": [
+      [
+        "选点",
+        "拖动地图或点最近钓点。名称只读。"
+      ],
+      [
+        "搜索",
+        "选择结果后回到地图确认。"
+      ],
+      [
+        "偏好",
+        "首次持续授权并成功定位后询问一次。"
+      ]
+    ],
+    "motion": [
+      [
+        "展开",
+        "轻触地图展开，拖动时定位针抬起。"
+      ],
+      [
+        "回填",
+        "面板收起，地点原位更新。"
+      ]
+    ],
+    "spec": [
+      [
+        "地图",
+        "本地模拟"
+      ],
+      [
+        "高保真",
+        "四屏已冻结"
+      ],
+      [
+        "交互",
+        "已冻结"
+      ]
+    ],
+    "tests": [
+      "拒绝授权后仍可地图选点。",
+      "仅本次授权不记为长期授权。",
+      "下一条重新定位，手动选点优先。"
+    ],
+    "interactionFrozen": true,
+    "approval": "2026-12-30 用户确认冻结钓获地点 R3.1 地图选点版 Demo 操作体验。"
+  },
+  "demo": {
+    "name": "Yujian_Location_R3.1.html",
+    "size": 246419,
+    "dataSize": 246419,
+    "hash": "4d59ca7e33fe38b47e74c3874c33963db91d910ac8df5068819c82f00821c3f5",
+    "shell": "location31",
+    "blocks": []
+  },
+  "main": "0ee2b19a2d894fb381f5e1f8da4093f3f991dd90",
+  "product": "f3b47e8726ae0ccf9738adde11ab38a7b9f7a794"
+}

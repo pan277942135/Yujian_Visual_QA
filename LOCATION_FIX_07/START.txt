@@ -1,0 +1,1 @@
+执行 pan277942135/Yujian_Visual_QA/main/LOCATION_FIX_07 全包，基于 Yujian_App_Aistudio 最新 main 实改并保护 01–06 含 05.1。仅自测一轮、定向修复、回归一轮，逐项成败入仓，无论结果直接 Push main，跟踪该 HEAD 的 Android CI 至终态，验同包真机地图定位并回报 APK 与缺项。
