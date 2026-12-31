@@ -1,0 +1,9 @@
+# 05.1 计轮、证据与工作区
+
+05 已完成 R1/R2 并停在 JOINT_DIAGNOSIS。用户审视 05 后已明确授权本次独立增量的生产修改、精准自测一次、针对性修复、回归一次和成败直接推送。不得续写 05 的 R3，禁止重置既往问题或启动 NIGHT_1229。只处理 Contract 指定的三项结果。只读 05 原台账和状态，新增私有 RUN；如已启动 05.1，续接原 RUN 而非重开。
+
+1. 读取 AGENTS.md、CONTROL_PLANE_REGISTRY.yaml、其登记的当前权威文件、harness/FAST_DEVELOPMENT.md、tools/visual_dev/README.md 与 START.md。检查本地修改、分支、远端、原先停测范围、控制面状态以及与 B0 的差异。按 Main 规则运行 python3 scripts/validate_control_plane_admission.py。不得改校验器、跳过安全检查、清空工作目录或接管其他任务。以用户已授权的 05.1 范围工作。
+2. 本包 ledger.empty.json 为 C 级空轮模板，计划含 3 个结果和 28 行。prior_attempts 为按 05 公开逐行报告归纳的同一症状按轮去重次数，D05-DIRECT、D05-PREP 各 2，FRAME、TEMP、TIME、FACT、BAR、EDIT 各 1（均有 D05- 前缀）。这些是历史命中次数，不能据此假定所有问题仍失败或已获放行。能读原私有 ledger 时须核对确切 ID、attempts、原 issues 与单项停测状态，沿用原记录。报告不一致时保留原始依据，按当前规则只迁入批准且未耗尽的同一问题，记录差异并在第一轮前重新算 plan_sha256。已耗尽的门禁不得通过改名或复制旧账刷新。新授权允许本次限定两轮，不重置历史失败次数。05 原 28 项作为比较分母，16 个缺证按真实可获得性补证，不影响其他独立项推进。
+3. 按实际 checker 输出处理。先做 P0 首次实现再进入 R1，不把已有 05 失败当 05.1 首轮。运行 R1 后有实测失败时集中定位并修复允许继续的项目一次，R2 对同范围回归一次。若同一症状触及强制停测，保留最后失败、已试方案、证据与下一假设，不得重置或伪造第二个候选，继续可独立执行的工作。FIX_SCOPE 执行允许修复；SCOPED_PASS 或仅缺证时，若无新补丁则按用户要求完成一次同源码独立核验，将回归观察放 report.tsv 的 R2 并标同候选复核，不向 checker 伪报不同 APK。PENDING_EVIDENCE 仍属原候选草稿。JOINT_DIAGNOSIS 遵从实际停止范围，受限未执行行填 NOT_RUN 及原因。不得把复核、停测、阻塞记作新一轮通过。历史结论不阻止本次已授权增量的实施。无论结论均按 Delivery 交付。
+4. 按真实 B 加含新文件的补丁冻结 R1/R2，保存选定文件清单、git diff --cached --binary 输出与 SHA256（仅纳入本次源码和测试，不暂存其他任务）。每轮记录 source_sha、patch_sha256、apk_sha256、device、plan_sha256、唯一 run_ref、real_entry_ref、clip_ref、keyframes_ref。results 为 28 个 case ID 到 status/evidence/必要 reason 或 issues 的映射。FAIL 用稳定 ID，issues 记录 priority、symptom、steps、expected、actual、location、cause、first_evidence、analysis。R2 记录 changes、diagnosis、hypothesis、fix_evidence。绝不修改历史首败或把准备耗时问题拆成新 ID。
+5. 证据分 B/R1/R2，每条链路存输入摘要、屏幕录制、原始动作、窗口/进度/时钟映射、同图投影、关键帧、光学差分、内存与性能事件、测试命令和原始输出。敏感文件仅留私有 RUN。普通主干入口复验前去掉调参覆盖。数据及证据须按真实观察填写，所有工具只检查结构或数值。

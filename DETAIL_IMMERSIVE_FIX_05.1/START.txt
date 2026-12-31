@@ -1,0 +1,1 @@
+执行 DETAIL_IMMERSIVE_FIX_05.1，读全包，基于 Android 最新 main 实改代码，保护 01–05。仅自测一轮、集中修复、回归一轮，逐项成败入账，无论结果直接 Push main，跟踪该 HEAD 的 Android CI 至终态并回报 APK。

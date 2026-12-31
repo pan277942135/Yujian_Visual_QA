@@ -1,0 +1,62 @@
+{
+  "revision": "2026.12.31-03",
+  "platform": 71,
+  "view": {
+    "name": "高置信 · 沉浸结果",
+    "url": "media/038f9ea08a84d1b9e8d1bad56d4d.avif",
+    "w": 910,
+    "h": 1728,
+    "thumb": "media/038f9ea08a84d1b9e8d1bad56d4d-s.webp",
+    "source": "Yujian_Result_R26.2-R3_Immersive.avif",
+    "sha256": "038f9ea08a84d1b9e8d1bad56d4d68fe30b03fd83b29a814b7b182a759e5adf1",
+    "sourceSha256": "038f9ea08a84d1b9e8d1bad56d4d68fe30b03fd83b29a814b7b182a759e5adf1",
+    "original": "media/038f9ea08a84d1b9e8d1bad56d4d.avif",
+    "originSize": [
+      910,
+      1728
+    ],
+    "originalName": "Yujian_Result_R26.2-R3_Immersive.avif"
+  },
+  "solver_sha256": "402a0d41a1d252e62a33e9c195437094db35d1e78c01b66aee133f2936f5aa66",
+  "board_sha256": "41abcdec283578150b63621c71824edf164fc7dc40d46ca2bda60d4bce98e9a1",
+  "atlas_sha256": "ebbe35ddc9a1f32b0973d58c4528aabdba1f52e8494774886eb825c6002c76ab",
+  "optics_sha256": "a8267f44b7b6d85648a1fb7cabbb1691fe372df2f7902d0bb7db83ed35f71a0b",
+  "source": "https://yujian-prototype-lab.pan277942135.chatgpt.site/#/review/result/R26.2-R3?view=single&s=0",
+  "composition": "https://yujian-prototype-lab.pan277942135.chatgpt.site/r28-b-1#detail",
+  "siteCommit": "61bc548c8e4ee71d2125e6c649aa5f80b41c5286",
+  "detail": [
+    {
+      "name": "A 面 · 原照",
+      "url": "media/61535f03fde064896dd38843b88f.webp",
+      "w": 588,
+      "h": 1230,
+      "thumb": "media/c862b84e5ad5b25f1f840bb451c8-s.webp",
+      "source": "Detail281-A.webp",
+      "sha256": "61535f03fde064896dd38843b88f2c41dae9a76c3df19b73d7666592616044ac",
+      "sourceSha256": "61535f03fde064896dd38843b88f2c41dae9a76c3df19b73d7666592616044ac",
+      "original": "media/61535f03fde064896dd38843b88f.webp",
+      "originSize": [
+        588,
+        1230
+      ],
+      "originalName": "Detail281-A.webp"
+    },
+    {
+      "name": "B 面 · 鱼境",
+      "url": "media/ad6b2fccccfadfaffd8871c5ab46.webp",
+      "w": 588,
+      "h": 1230,
+      "thumb": "media/a37c93af0288f671b10c8e47530c-s.webp",
+      "source": "Detail281-B.webp",
+      "sha256": "ad6b2fccccfadfaffd8871c5ab462874fa5747656232882d8e455b1b171cefed",
+      "sourceSha256": "ad6b2fccccfadfaffd8871c5ab462874fa5747656232882d8e455b1b171cefed",
+      "original": "media/ad6b2fccccfadfaffd8871c5ab46.webp",
+      "originSize": [
+        588,
+        1230
+      ],
+      "originalName": "Detail281-B.webp"
+    }
+  ],
+  "detailVersion": "R28-B.1"
+}

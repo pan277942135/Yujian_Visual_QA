@@ -1,0 +1,29 @@
+id	r1	r2	r1_issue	r2_issue	r2_observation
+T01	FAIL	BLOCKED	D05-FRAME	-	BLOCKED  草鱼热开和冷开均未复现单帧缺图，水纹及整字接续，热开进度0直接到38%，20%缺帧
+T02	FAIL	BLOCKED	D05-FRAME	-	BLOCKED  鳜鱼头尾和标题连续，退回同卡且回执完整，进场17%到59%之间缺40%实绘样本
+T03	FAIL	BLOCKED	D05-FRAME	-	BLOCKED  替代9比16草鱼四侧未见拉丝，首绘接管正常，原青鱼与部分进度点缺证
+T04	PASS	PASS	-	-	PASS  按钮返回先收图后弹栈，快门与水纹同屏，横滑进入实际相邻鳜鱼，未错卡
+T05	BLOCKED	BLOCKED	-	-	BLOCKED  180和468px物理侧滑无法证明系统回调为25%及65%，缺焦点及取消还原轨迹
+T06	BLOCKED	BLOCKED	-	-	BLOCKED  连点及过渡中返回已采集，未破坏性移除目标或切换图片版本，缺完整负例
+T07	BLOCKED	BLOCKED	-	-	BLOCKED  双击查看原照、退出、滚动后返回已采集，非首页手账来源无同照闭环
+T08	FAIL	BLOCKED	D05-FRAME	-	BLOCKED  已采集关闭动画及冷开，未复现冷开空图，缺独立慢解码验证
+C01	FAIL	PASS	D05-FRAME	-	PASS  草鱼冷热均为L3，投影正偏移保留，256点稳定最大偏差0.058px，同框向量误差0
+C02	FAIL	PASS	D05-FRAME	-	PASS  鳜鱼冷热均为L3，头尾与题名无交叠，256点稳定最大偏差0.160px，同框向量误差0
+C03	BLOCKED	BLOCKED	-	-	BLOCKED  两片无框均为L4，真实旧照迟到轮廓与跨版本失效缺独立注入
+C04	BLOCKED	BLOCKED	-	-	BLOCKED  核对同照归属及方向，缺错误归属、损坏蒙版及方向组合的实机覆盖
+C05	BLOCKED	BLOCKED	-	-	BLOCKED  另四种原片缺失，方形和横宽夹具没有同源全链路证据
+W01	PASS	PASS	-	-	PASS  草鱼稳定画面同投影，受控关光核心无变化，实屏薄亮线与金光可辨，底部有纹理
+W02	PASS	FAIL	-	D05-TEMP	FAIL D05-TEMP 鳜鱼稳定尾鳍完整，但保存直达第76帧后在精细水层到达前出现尾下直角避让
+W03	BLOCKED	BLOCKED	-	-	BLOCKED  受控层和分离测试通过，多框间隙、缺轮廓及无框真实照片未逐类完证
+W04	FAIL	FAIL	D05-DIRECT	D05-DIRECT	FAIL D05-DIRECT 稳定A和B水光延伸至底，未移植结果按钮，保存交接第76帧过渡水纹仍有形态切换
+U01	FAIL	BLOCKED	D05-BAR	-	BLOCKED  lint错误消除，常规顶栏、菜单与恢复路径保留，缺无B及长名完整样本
+U02	FAIL	FAIL	D05-FACT	D05-TIME	FAIL D05-TIME 已填值字重和标签纠正，但360×740字体1.3的时间行省略分钟，长地点及混合空值未完证
+U03	BLOCKED	BLOCKED	-	-	BLOCKED  空态三入口及金线可见，未验证授权的双附件和视频记录
+U04	FAIL	BLOCKED	D05-EDIT	-	BLOCKED  整页和快捷取消不再出现硬边，草鱼保存重开实测另列，黑鱼与故事改写缺证
+U05	BLOCKED	BLOCKED	-	-	BLOCKED  双击、翻面、展开和返回已录，未能精确认证890及255ms边界互斥
+G01	PASS	PASS	-	-	PASS  两条保存各提交与回调一次，两次不完整均拦截，修正后有效，冷开与归属一致
+G02	PASS	PASS	-	-	PASS  原片活动、前移及材质探针核验，十份资源一致，B面无旧鱼静态孔
+G03	PASS	PASS	-	-	PASS  三套背景哈希一致，真实识别单次锁定，汇聚保留
+G04	FAIL	FAIL	D05-DIRECT	D05-DIRECT	FAIL D05-DIRECT 两个结果交接和保存各一次，保存直达第76帧详情临时水面与精细水层仍不一致
+G05	BLOCKED	BLOCKED	-	-	BLOCKED  首页原卡浏览、裁切与相邻返回保持，其他非首页入口未完整复验
+G06	FAIL	FAIL	D05-PREP	D05-PREP	FAIL D05-PREP 准备时间较首轮下降，草鱼2686及鳜鱼2524ms仍高于基线1262及803ms，退场释放更晚，位图峰值缺证

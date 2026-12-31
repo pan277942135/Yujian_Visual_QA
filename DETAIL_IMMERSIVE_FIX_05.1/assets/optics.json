@@ -1,0 +1,10 @@
+{
+ "viewport":[393,872],"photoInterval":[0.43,0.60],
+ "water":{"texture":"water_submerged.png","atlasRect":[1028,631,506,390],"topOffset":-124,"blend":"screen","alpha":0.46,"depthStops":[["line-105","#27ACB0"],["line","#8BE5E4"],["line+75","#B1F2EF"],["0.799H","#CBFAF6"],["H","#8AE3DF"]],"softBand":[-84,56],"field":[40,6],"rail":[7.7,5.6,10,-0.2,1.6,17]},
+ "glint":{"x":322,"dy":2,"angleRadians":-0.43,"radii":[[43,17],[29,1.05],[0.98,12]]},
+ "bubblesXOffsetFromCrestRadius":[[358,49,8.4],[377,76,3],[346,-17,5.1]],
+ "causticsXYScale":[[56,795,1.1],[344,851,0.81],[159,872,0.52],[287,739,0.55],[40,860,0.75],[374,722,0.94],[225,775,0.56]],
+ "maskTrial":{"expand":[1,2],"feather":[4,8]},
+ "buttons":[[14,779,178,57],[201,779,178,57]],"gold":["#FFF0BD","#FFE3A0"],
+ "handoffWarnings":{"jumpPercentagePoints":5,"anchorPx":2}
+}
