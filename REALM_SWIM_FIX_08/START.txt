@@ -1,0 +1,1 @@
+从 pan277942135/Yujian_Visual_QA 的 main 读取 REALM_SWIM_FIX_08/Contract.md 及全套资源，按合同在 Yujian_App_Aistudio 最新 main 实改，仅做一轮自测、一次针对性修复、一轮回归，逐项记成败，无论结果均直推 main，跟踪同 SHA 双 CI 至终态并回报。

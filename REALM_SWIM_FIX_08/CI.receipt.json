@@ -1,0 +1,68 @@
+{
+  "repository": "pan277942135/Yujian_App_Aistudio",
+  "branch": "main",
+  "event": "push",
+  "kit_commit": null,
+  "base_sha": null,
+  "source_sha": null,
+  "head_sha": null,
+  "remote_verified": false,
+  "report_url": null,
+  "workflows": [
+    {
+      "path": ".github/workflows/android.yml",
+      "status": "NOT_STARTED",
+      "conclusion": null,
+      "run_id": null,
+      "url": null,
+      "attempt": null,
+      "queried_at": null,
+      "finished_at": null,
+      "first_failed_job": null,
+      "first_failed_step": null,
+      "reason": null,
+      "evidence": null
+    },
+    {
+      "path": ".github/workflows/control-plane-admission.yml",
+      "status": "NOT_STARTED",
+      "conclusion": null,
+      "run_id": null,
+      "url": null,
+      "attempt": null,
+      "queried_at": null,
+      "finished_at": null,
+      "first_failed_job": null,
+      "first_failed_step": null,
+      "reason": null,
+      "evidence": null
+    }
+  ],
+  "artifact": {
+    "run_id": null,
+    "attempt": null,
+    "head_sha": null,
+    "id": null,
+    "url": null,
+    "zip_sha256": null,
+    "apk_name": null,
+    "apk_sha256": null,
+    "install_evidence": null,
+    "blocked_reason": null
+  },
+  "counts": {
+    "R1": {
+      "PASS": null,
+      "FAIL": null,
+      "BLOCKED": null,
+      "NOT_RUN": null
+    },
+    "R2": {
+      "PASS": null,
+      "FAIL": null,
+      "BLOCKED": null,
+      "NOT_RUN": null
+    }
+  },
+  "release_authorized": false
+}

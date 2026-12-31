@@ -1,0 +1,4 @@
+id	name	file	path	width	height	sha256	bytes
+A	深青水晶	backgrounds/A_deep_teal.png	recognition-ui/src/main/assets/capture_light_03/A_deep_teal.png	724	2172	73b3ba59d63dbda1aa355c9c5ba1dc995291f796353d427000233dacd26e3896	1344570
+B	翡翠天光	backgrounds/B_emerald.png	recognition-ui/src/main/assets/capture_light_03/B_emerald.png	843	1866	54367f96ab83adc287036257c83197918fba6f7fe2721bd4e1a9ab8c44287767	1550315
+C	蓝湾流光	backgrounds/C_blue_bay.png	recognition-ui/src/main/assets/capture_light_03/C_blue_bay.png	724	2172	199e03e79dd539644f0807eee8c12666d48e0cd5e6ea5003351be2cd82d7bd97	1393284

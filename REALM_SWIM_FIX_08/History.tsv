@@ -1,0 +1,11 @@
+item	latest_pass_fail_block_notrun	source	keep_and_open
+01	—	https://github.com/pan277942135/Yujian_Visual_QA/tree/95e7b648b8ea3212fc8bb9738e9dfe62aca5949b/SAVE_INPUT_FIX_01	按原合同及 02、04 读回核对，数字选区、非法小数、HOME/MEMORY 各一次，D08 标题问题保留
+02	8/2/4/0	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/FISH_SWIM_FIX_02/REPORT.md	T03 镜像、-90°及斜放共 4/8 无向，T14 继承 D08。T06、09、10、12 缺证。T01、T02 揭晓 R2 净移 30.7%、31.0%，非 B 面
+03	10/1/6/0	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/CAPTURE_LIGHT_FIX_03/REPORT.md	P16 继承 D08。保三底随机锁定、满幅、四边汇光与真实轮廓
+04	6/1/13/0	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/RESULT_IMMERSIVE_FIX_04/REPORT.md	F01 长名金线偏离，接管逐刷新证据不足。只改实际鱼境交接和入口
+05	7/5/16/0	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/DETAIL_IMMERSIVE_FIX_05/REPORT.md	原成绩不清零，保护原图构图、水光和同卡返回，不重做页面
+05.1	5/2/17/4	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/DETAIL_IMMERSIVE_FIX_05.1/REPORT.md	D05-PREP、D05-DIRECT 已停。D051-CANCEL 和 D05-TIME 仍失败，按原限制，不借旁测销账
+06	4/0/24/0	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/SHUTTER_MOTION_FIX_06/REPORT.md	G02、G04 逐帧缺证。持续呼吸、双波、引光、流化、两条装饰鱼先慢后快、凝字与庆祝均保护
+07	3/1/23/1	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/LOCATION_FIX_07/REPORT.md	L05 大致权限两路 8s 超时，L09 未跑，地图打包配置失败。地点单面板、权限与注册校验保留
+HOME	—	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/HOME_REALM_R21/REPORT.md	第 3 轮巡游 gfx P95 200ms，跳变与重复等视觉遗留不销。保护归档、选择和入场，群游按最新 B 只作相邻回归
+HOME_R3	0/7/26/5	https://github.com/pan277942135/Yujian_App_Aistudio/blob/8a1a26e96ae0019969b74bff2fdde4fb1c57c573/harness/reports/HOME_REALM_R3/REPORT.md	最新复合结论。R311、R317、R318、H06、L01、L03、G03 失败。保护主伴鱼、纹理与触水，只查同源接入。
