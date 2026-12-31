@@ -1,0 +1,8 @@
+path	git_blob
+app/src/androidTest/java/com/yujian/ai/ResultSurfaceR253RuntimeTest.kt	91abff83a90f5c66ce1423c4247f367f809c6ddf
+recognition-result-ui/src/main/java/com/yujian/ai/ui/screens/RecognitionResultScreen.kt	d22e5cacd357aa48373dbc58774b3cedf881fedc
+recognition-result-ui/src/test/java/com/yujian/ai/ui/recognition/result/ResultMetricParityTest.kt	7365206fc5d6ac02f2ca25d165071d1cc18385ac
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/result/RecognitionResultGeometry.kt	c3b3b1dd2884362f2a11e080c3636c1cb5b976e2
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/ImmersiveFields.kt	a2f6fff41abe382cfcb45b0441b09351f2d38f77
+recognition-ui/src/main/java/com/yujian/ai/ui/recognition/v3/ResultSurface.kt	34bb753c867ca984e704a36860642e0d6b0794fe
+recognition-ui/src/main/res/values/rf_feedback.xml	8f4c4dfae359f2361af56c1ed62724e561a7b40e
