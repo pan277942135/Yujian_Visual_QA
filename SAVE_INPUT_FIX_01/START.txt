@@ -1,0 +1,3 @@
+启动 SAVE_INPUT_FIX_01。接续原 Android Main Codex，产品仓 pan277942135/Yujian_App_Aistudio，先同步动态最新 origin/main。按启动消息指定的 pan277942135/Yujian_Visual_QA 固定提交，在产品仓外读取 SAVE_INPUT_FIX_01 全目录。先执行 sha256sum -c SHA256SUMS 与 python3 check.py，阅读 README、Contract、SourceMap、Acceptance、Cases、测试模板和 Receipt。
+
+只改本轮生产代码与必要测试，处理沉浸结果长度重量光标错位、字段纠错、两入口保存及直接相关的键盘和错误布局。按动态 Main 准入，保护其他改动。单一候选只做一轮精准验收。业务通过、失败、阻塞或未测均如实写入，正常推送本次修改到 main，不开分支、不强推、不扩大功能、不追加第二轮。核对远端源码 SHA 和 Android CI 的同 SHA push Run ID、链接及状态，确认触发即回报，后台运行。没有回执就如实报告。不要仅交分析或测试文件，不启动下一专项。
