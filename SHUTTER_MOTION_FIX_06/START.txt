@@ -1,0 +1,1 @@
+执行 Yujian_Visual_QA/main/SHUTTER_MOTION_FIX_06 全包，基于 Yujian_App_Aistudio 最新 main 实改代码，保护 01–05.1。仅一轮自测、针对性修复、一轮回归，成败逐项入仓，无论结果直接 Push main，核实同一 HEAD 的 Android CI 触发并跟至终态，回报链接与 APK。
