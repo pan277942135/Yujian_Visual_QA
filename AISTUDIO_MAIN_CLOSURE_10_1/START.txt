@@ -1,0 +1,1 @@
+AI Studio，执行 pan277942135/Yujian_Visual_QA main 的 AISTUDIO_MAIN_CLOSURE_10_1/README.md，继承 10 全部验收。从 R037 或下一空轮在 Yujian_App_Aistudio 最新 main 直接改码。先修准入、鳜鱼存后鱼境不可达和横漂，再修鱼境面保存突放、切卡错帧及视觉差异。逐轮自测、修复、同包全链回归，成败均记录并及时直推 main，追双 CI 终态，缺真机证据不签收，自动续跑至关键项闭环。
