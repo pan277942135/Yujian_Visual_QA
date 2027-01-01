@@ -1,0 +1,1 @@
+AI Studio，执行 pan277942135/Yujian_Visual_QA main 的 AISTUDIO_MAIN_CLOSURE_10/README.md 及两份正文，在 Yujian_App_Aistudio 最新 main 直接改代码。承接 R035，从下一空轮修保存错卡与空屏、鱼境丢失、鳜鱼横漂。逐轮自测修复、同包全链回归，成败均记录并及时直推 main、追双 CI 终态，自主续跑至关键项闭环，阻塞只报必要配合。

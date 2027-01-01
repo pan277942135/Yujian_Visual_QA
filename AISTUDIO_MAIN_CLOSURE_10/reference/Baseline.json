@@ -1,0 +1,70 @@
+{
+  "task": "AISTUDIO_MAIN_CLOSURE_10",
+  "repository": "pan277942135/Yujian_App_Aistudio",
+  "branch": "main",
+  "snapshot_only": "695ee87430b8a029b699bd09970455e52e35d6b3",
+  "previous": {
+    "revision": "7c09f3cf37bc4203487b1bf50ad4dcc428fdd7b6",
+    "release": false,
+    "report": "harness/reports/MAIN_CLOSURE_09/R035.md",
+    "tested_source": "dfc7eb36d78ea6d317a119a42bd986d3f37835cd",
+    "base": "64a976f49e2a8cee07f822cc98d121ef71adc2b0",
+    "status": "详情回调与无气泡背景开销修正，列表即退和入境重播守档，手势受设备配置阻塞",
+    "contract": "Yujian_Visual_QA@9c33e669d7fc27e7a3da7f9123fc211e0ff40fe0/MAIN_CLOSURE_09",
+    "accepted": false
+  },
+  "reference_qa": "9c33e669d7fc27e7a3da7f9123fc211e0ff40fe0",
+  "workflows": [
+    {
+      "name": "control-plane-admission",
+      "id": 53057341221,
+      "conclusion": "success",
+      "url": "https://github.com/pan277942135/Yujian_App_Aistudio/actions/runs/53057341221"
+    },
+    {
+      "name": "Android CI",
+      "id": 53057341391,
+      "conclusion": "success",
+      "url": "https://github.com/pan277942135/Yujian_App_Aistudio/actions/runs/53057341391"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18370070708,
+      "name": "YuJian_Recognition_Visual_V1_3_QA_695ee87430b8_MODEL_CROP_M1_v0.2.apk",
+      "size": 338322605,
+      "link": "https://github.com/pan277942135/Yujian_App_Aistudio/actions/runs/53057341391/artifacts/18370070708"
+    },
+    {
+      "id": 18369342570,
+      "name": "YuJian-debug-695ee87430b8a029b699bd09970455e52e35d6b3-MODEL_CROP_M1_v0.2",
+      "size": 338323382,
+      "link": "https://github.com/pan277942135/Yujian_App_Aistudio/actions/runs/53057341391/artifacts/18369342570"
+    },
+    {
+      "id": 18369034928,
+      "name": "YuJian-runtime-apks-695ee87430b8a029b699bd09970455e52e35d6b3-MODEL_CROP_M1_v0.2",
+      "size": 346372002,
+      "link": "https://github.com/pan277942135/Yujian_App_Aistudio/actions/runs/53057341391/artifacts/18369034928"
+    },
+    {
+      "id": 18368893478,
+      "name": "YuJian-Full-Surface-695ee87430b8a029b699bd09970455e52e35d6b3-MODEL_CROP_M1_v0.2",
+      "size": 338323697,
+      "link": "https://github.com/pan277942135/Yujian_App_Aistudio/actions/runs/53057341391/artifacts/18368893478"
+    }
+  ],
+  "recordings_build": "UNVERIFIED",
+  "recordings": [
+    {
+      "id": "T1",
+      "seconds": 71.572,
+      "sha256": "4e45792e6ababb0378151a8618800aed400b2d7da1298bd3c5d85f71f7b78d62"
+    },
+    {
+      "id": "T2",
+      "seconds": 62.655,
+      "sha256": "8420295e5856ea982b67e105da8b4ca9ee4ed654b066028b433768158afec41d"
+    }
+  ]
+}
