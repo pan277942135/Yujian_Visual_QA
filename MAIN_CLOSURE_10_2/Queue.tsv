@@ -1,0 +1,47 @@
+id	r039	lane	first_evidence_or_gap	next_check	current	evidence
+C01	PASS	PACKAGE	API36 两个新隔离空间、签名和回读摘要一致，无旧包清理和用户数据变更	仅本地受测包	PENDING	-
+C02	BLOCKED	MIXED	鳜鱼普通入口转平，可编辑，躯干四秒估计推进 28.26%W，缺五窗独立标注与主验机证据	补真机方向和收身	PENDING	-
+C03	BLOCKED	SAVE	18 cm 和 1.6 kg 入档，双击仅新增一条，录制有 462 ms 空档	补忙态与光标逐帧	PENDING	-
+C04	FAIL	HANDOFF	同分钟草鱼 B 入场不再突放，转向时投影仍明显压窄	复核侧转体积与交接连续性	PENDING	-
+C05	BLOCKED	SAVE	草鱼正确落卡，两条记录可选，缺全量首个可交互帧证据	补导航与命中时序	PENDING	-
+C06	BLOCKED	REALM	普通左主选可见独立主体，翻回后 A 保存，48 次入场绘制。邻鱼交界缺真值	补真实源图和腹侧边缘	PENDING	-
+C07	FAIL	DATA	F4 自动揭晓仍为低置信，手选后逆序落卡、原照取景与恢复均成功	需原件、标签和检测裁片对照，不降低置信门槛	PENDING	-
+C08	PASS	REALM	模拟器各两份合格归档与两行一致，四次选中实屏鱼体、场景和缩略图匹配，末行未再压手势栏	限本次两组，真机全链待验	PENDING	-
+C09	BLOCKED	REALM	四条均保留身份、字段和鱼体，详情可翻回，但 T2 关键帧间隔超过 250 ms，未签方向	补实机轨迹与边界	PENDING	-
+C10	BLOCKED	SAVE	快退实录 164 帧未再见空底，再入后 3 条唯一记录。目标就绪仍用 2647 ms，间隔 P99 322 ms	补硬件每帧和遮挡核验	PENDING	-
+C11	BLOCKED	SAVE	取消与无鱼均未新增，三归档共游及重播不增档；未注入同图旧请求晚到的全链反例	补请求代次对照	PENDING	-
+C12	BLOCKED	PACKAGE	待本轮受信 CI 和最终制品	仓外确认	PENDING	-
+S01	BLOCKED	SAVE	双击和实际两种 A 保存各增加一条，缺错误导航置换	补任务栈竞态	PENDING	-
+S02	NOT_RUN	SAVE	尚无后台等完整置换证据	补重建竞争	PENDING	-
+S03	NOT_RUN	SAVE	未注入未知提交及原图受损	按隔离故障矩阵核	PENDING	-
+R01	BLOCKED	REALM	实屏两种 B 均有可播体，缺全时序注入	补各类先后及重建	PENDING	-
+R02	BLOCKED	REALM	首页已恢复两份且冷开一致，未逐项中断或注入坏档	补 stage 及修订冲突	PENDING	-
+R03	BLOCKED	REALM	只验证双鱼普通主选，缺右主、触边与遮挡全组	获得真值再验	PENDING	-
+M01	BLOCKED	POSE_DEFER	四份归档实际像素做 32 个旋转及镜像，未覆盖源 EXIF 到各页	补图像来源和坐标变换	PENDING	-
+M02	BLOCKED	MIXED	草鱼固定跟踪在结果 3.13 秒、详情 2.383 秒后失锁；详情转向末步位移需独立核验	补转向鼻向标注及多窗口追踪	PENDING	-
+V01	BLOCKED	INPUT	A/B 十个文字区没有检测到位移，但 B 面语义树没有表单	定位容器遮挡，补半翻和视觉全窗	PENDING	-
+V02	BLOCKED	HOME	两空间选单末项可点击，缺五尾、全照度和性能真机	补 R3 参照及硬件指标	PENDING	-
+V03	BLOCKED	DETAIL	双详情启动与返回实录，未完整重验 28 条旧断言	核对回位和旧项	PENDING	-
+V04	BLOCKED	DATA	无 F4 原件和可靠分类真值	取得授权原件及标签	PENDING	-
+Z01	NOT_RUN	FINAL	最终受信同包尚未形成	双 CI 后按冻结矩阵执行	PENDING	-
+Z02	NOT_RUN	FINAL	最终受信同包尚未形成	双 CI 后按冻结矩阵执行	PENDING	-
+Z03	NOT_RUN	FINAL	最终受信同包尚未形成	双 CI 后按冻结矩阵执行	PENDING	-
+Z04	NOT_RUN	FINAL	最终受信同包尚未形成	双 CI 后按冻结矩阵执行	PENDING	-
+Z05	NOT_RUN	FINAL	最终受信同包尚未形成	双 CI 后按冻结矩阵执行	PENDING	-
+Z06	NOT_RUN	FINAL	最终受信同包尚未形成	双 CI 后按冻结矩阵执行	PENDING	-
+Z07	NOT_RUN	FINAL	最终受信同包尚未形成	双 CI 后按冻结矩阵执行	PENDING	-
+Z08	NOT_RUN	FINAL	最终受信同包尚未形成	双 CI 后按冻结矩阵执行	PENDING	-
+X01	BLOCKED	PACKAGE	前轮双 CI 同 SHA 成功，本轮待状态提交后仓外补记	核同 SHA 双终态	PENDING	-
+X02	BLOCKED	SAVE	同空间 F1 B 接 F2 A 落卡，缺 F5、全列表及逐一详情	补三连	PENDING	-
+X03	BLOCKED	REALM	四种组合归档独立，首两条完整冷开，后两条未逐条冷开	补归档复验	PENDING	-
+X04	BLOCKED	REALM	合格迟到和旧令牌拒绝单测，缺异主并发及重建	补真实跨代与删除	PENDING	-
+X05	BLOCKED	REALM	低置信档恢复后可播，缺完整故障注入与坏档重建	补失效矩阵	PENDING	-
+X06	BLOCKED	POSE_DEFER	鳜鱼有完整四秒位置估计，缺逐帧头尾标注和真机全窗	补独立标注	PENDING	-
+X07	BLOCKED	POSE_DEFER	16 个 R1 与 16 个 EYE_ONLY，原生像素旋转不等同 EXIF 端到端	补原件	PENDING	-
+X08	BLOCKED	MIXED	无 F5 竖持黄骨鱼原件及原视频	需授权输入	PENDING	-
+X09	FAIL	HANDOFF	宽度初值已改善，仍有背景切换、标题裁切及转向压窄	联合诊断同刻层归属和出平面厚度	PENDING	-
+X10	NOT_RUN	SAVE	本轮两面常规保存优先，未做延迟、降动效及中断矩阵	补准备失败和降级双面	PENDING	-
+X11	BLOCKED	HOME	反拖画面中标题及时间随照片平移，缺异面延迟、命中和逐帧 ID 证据	补慢解码混合面	PENDING	-
+X12	BLOCKED	INPUT	十个文字区零位移，动作文字已切换，表单在 B 树不可见，长名和半翻取消未签收	核真实读屏及翻半中断	PENDING	-
+X13	BLOCKED	HOME	上一轮选择器压栏未重现，仍缺五尾、截边及实机耗时	补三档同屏采样	PENDING	-
+X14	BLOCKED	PACKAGE	本轮未取得受信硬件及最终工作流	核对双工作流、制品和全链	PENDING	-
