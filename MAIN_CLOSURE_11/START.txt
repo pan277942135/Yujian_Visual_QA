@@ -1,0 +1,1 @@
+执行 pan277942135/Yujian_Visual_QA 的 MAIN_CLOSURE_11/README.md 及配套文件。在 Yujian_App_Aistudio 最新 main 从 R041 接续，已授权非姿态重新诊断修复。首页 R3 独立 P0，暂缓 FishPose 和 FishBody 3D。每轮自主实改、三栏逐帧对比、自测修复、同包回归，成败都及时 Push main 并记账，核双 CI 与签名 APK，持续到关键项实证闭环。
