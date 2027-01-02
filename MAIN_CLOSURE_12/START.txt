@@ -1,0 +1,1 @@
+接续 Android main，执行 pan277942135/Yujian_Visual_QA 的 MAIN_CLOSURE_12/README.md，从 R055 后首个空轮实改，先做鳜鱼与草鱼正反序保存。暂缓 FishPose/3D，按 V1.0+V1.1 三栏逐帧、多轮修复、逐批直推 main，CI 后台不等，最终同签同包交叉回归，逐项记成败直至关键闭环，不发布。
